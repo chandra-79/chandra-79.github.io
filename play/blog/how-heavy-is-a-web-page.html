@@ -14,16 +14,16 @@
   <link rel="icon" type="image/svg+xml" href="/play/logo.svg">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/play/icons/apple-touch-icon.png">
-  <script type="module" src="/v/acc1383701/play/hub.js"></script>
-  <script src="/v/acc1383701/play/appearance.js"></script>
-  <script type="module" src="/v/acc1383701/play/settings-boot.js"></script>
-  <script src="/v/acc1383701/play/collection-shell.js"></script>
-  <link rel="stylesheet" href="/v/acc1383701/play/appearance.css">
-  <link rel="stylesheet" href="/v/acc1383701/play/collection-shell.css">
-  <link rel="stylesheet" href="/v/acc1383701/play/blog.css">
-  <link rel="stylesheet" href="/v/acc1383701/play/level-end.css">
-  <link rel="stylesheet" href="/v/acc1383701/play/desktop-read.css">
-  <link rel="stylesheet" href="/v/acc1383701/play/compact.css">
+  <script type="module" src="/v/da8ae09678/play/hub.js"></script>
+  <script src="/v/da8ae09678/play/appearance.js"></script>
+  <script type="module" src="/v/da8ae09678/play/settings-boot.js"></script>
+  <script src="/v/da8ae09678/play/collection-shell.js"></script>
+  <link rel="stylesheet" href="/v/da8ae09678/play/appearance.css">
+  <link rel="stylesheet" href="/v/da8ae09678/play/collection-shell.css">
+  <link rel="stylesheet" href="/v/da8ae09678/play/blog.css">
+  <link rel="stylesheet" href="/v/da8ae09678/play/level-end.css">
+  <link rel="stylesheet" href="/v/da8ae09678/play/desktop-read.css">
+  <link rel="stylesheet" href="/v/da8ae09678/play/compact.css">
   <!-- Ziggle sharing -->
   <meta property="og:title" content="How heavy is a web page? A median phone page is 18 Ziggle pages — Ziggle blog">
   <meta property="og:description" content="Every page here has a weight limit. Here is what it is, and what the rest of the web weighs.">
@@ -71,19 +71,19 @@
 <figure class="fig"><table class="data"><caption>Median mobile homepage weight by content type (HTTP Archive, October 2024)</caption><thead><tr><th scope="col">Content</th><th scope="col">Kilobytes</th></tr></thead><tbody><tr><th scope="row">Images</th><td>900</td></tr><tr><th scope="row">JavaScript</th><td>558</td></tr><tr><th scope="row">Fonts</th><td>111</td></tr><tr><th scope="row">CSS</th><td>73</td></tr><tr><th scope="row">HTML</th><td>18</td></tr></tbody></table><figcaption>Medians for each type are measured separately, so the rows do not add up to the page total of 2,311 KB.</figcaption></figure>
 <p>A median mobile page also makes <strong>66 requests</strong><sup class="cite"><a href="#ref-1" aria-label="Reference 1">[1]</a></sup> (71 on desktop), including about <strong>22 separate JavaScript files</strong>. In 2024 JavaScript overtook images as the most requested kind of file. A Ziggle game page, by comparison, is a handful of files of our own, from our own site, and nothing else.</p>
 <h2 id="why-the-almanac-calls-it-an-accessibility-issue">Why the Almanac calls it an accessibility issue</h2>
-<p>The chapter opens by saying that page weight is an <strong>accessibility issue</strong>: every extra kilobyte costs more for people on slow connections, small data plans or older phones, and it competes with the computing the rest of the internet needs. Its authors also point to the rising demand on data centres. A light page is a courtesy to the reader and a small saving for everyone else.</p>
+<p>The chapter opens by saying that page weight is an <strong>accessibility issue</strong>: every extra kilobyte costs more for people on slow connections, small data plans or older phones, and it competes with the computing the rest of the internet needs. Its authors also point to the rising demand on data centers. A light page is a courtesy to the reader and a small saving for everyone else.</p>
 <aside class="twist"><strong>The twist</strong><p>The median mobile page carries about as many bytes of <em>fonts</em> (111 KB) as most of our pages do of everything: our whole budget for one page, scripts, styles, pictures and all, is 130 KB. We load no web fonts and no third-party scripts at all, which is why a Ziggle page can load before the font on a typical news site has arrived.</p></aside>
 <!--/more-->
 <aside class="rabbit" aria-label="Go further"><p class="rabbit-title">Go down the rabbit hole</p><ul><li><a href="https://almanac.httparchive.org/en/2024/page-weight" rel="noopener noreferrer">HTTP Archive Web Almanac 2024: Page Weight</a> <span>(the full chapter, with every chart)</span></li><li><a href="https://httparchive.org/" rel="noopener noreferrer">HTTP Archive</a> <span>(the monthly crawl behind the numbers)</span></li><li><a href="https://en.wikipedia.org/wiki/Web_performance" rel="noopener noreferrer">Performance budgets, Wikipedia’s web performance overview</a> <span>(why speed is measured at all)</span></li></ul></aside>
 </div>
       <aside class="try-box" aria-label="Try it"><h2>Try it</h2><div class="try-links"><a class="try-link" href="/">Play today’s set →</a></div></aside>
       <section class="sources" aria-labelledby="sources-title"><h2 id="sources-title">References</h2><ol class="refs"><li id="ref-1">HTTP Archive (2024). Web Almanac 2024, Page Weight. Median page weight, JavaScript and images, October 2024 data. <a href="https://almanac.httparchive.org/en/2024/page-weight" rel="noopener noreferrer">link</a></li><li id="ref-2">Ziggle page budget: 130,000 compressed bytes per page, enforced by <code>budget.test.js</code> in the project’s tests.</li></ol><p class="checked">Figures checked against these sources on 23 November 2026.</p></section>
-      <section class="related" aria-labelledby="related-title"><h2 id="related-title">More about behind ziggle</h2><ul><li><a href="/play/blog/contrast-ratios-and-one-in-twelve-men.html"><span class="related-icon" aria-hidden="true">🎨</span><span><strong>One in twelve men and the colours of a puzzle</strong><small>Behind Ziggle · 5 min</small></span></a></li><li><a href="/play/blog/shuffle-52-cards-and-why-sort-is-not-a-shuffle.html"><span class="related-icon" aria-hidden="true">🃏</span><span><strong>52 cards, 80 unvigintillion orders, and why sort() is not a shuffle</strong><small>Behind Ziggle · 6 min</small></span></a></li><li><a href="/play/blog/the-birthday-paradox-and-daily-puzzles.html"><span class="related-icon" aria-hidden="true">🎂</span><span><strong>The birthday paradox, and why daily puzzles are never picked at random</strong><small>Behind Ziggle · 5 min</small></span></a></li></ul></section>
+      <section class="related" aria-labelledby="related-title"><h2 id="related-title">More about behind ziggle</h2><ul><li><a href="/play/blog/contrast-ratios-and-one-in-twelve-men.html"><span class="related-icon" aria-hidden="true">🎨</span><span><strong>One in twelve men and the colors of a puzzle</strong><small>Behind Ziggle · 5 min</small></span></a></li><li><a href="/play/blog/shuffle-52-cards-and-why-sort-is-not-a-shuffle.html"><span class="related-icon" aria-hidden="true">🃏</span><span><strong>52 cards, 80 unvigintillion orders, and why sort() is not a shuffle</strong><small>Behind Ziggle · 6 min</small></span></a></li><li><a href="/play/blog/the-birthday-paradox-and-daily-puzzles.html"><span class="related-icon" aria-hidden="true">🎂</span><span><strong>The birthday paradox, and why daily puzzles are never picked at random</strong><small>Behind Ziggle · 5 min</small></span></a></li></ul></section>
       <nav class="post-pager" aria-label="More posts"><a href="/play/blog/the-rules-of-a-crossword-grid.html"><small>Previous</small>The rules of a crossword grid: who decided 15 by 15?</a><a class="next" href="/play/blog/how-many-words-do-you-know.html"><small>Next</small>How many words do you know? About 42,000, and it depends what you count</a></nav>
     </article>
     <aside class="ad-slot ad-banner" data-ad-slot="banner" aria-label="From Ziggle"></aside>
   </main>
   <footer class="blog-footer"><a class="footer-motto" href="/"><img src="/play/art/still/ziggle.svg" alt="" width="28" height="28"><img class="brand-wordmark" src="/play/wordmark.svg" alt="Ziggle" width="83" height="28"></a><span class="legal-links"><a href="/play/blog.html">Blog</a><a href="/about.html">About</a><a href="/about.html#credits">Credits</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/accessibility.html">Accessibility</a></span><span class="footer-note" hidden><span>Progress saves in this browser</span></span><small>© 2026 AjnaCS · v1.0</small></footer>
-  <script src="/v/acc1383701/play/blog-post.js" defer></script>
+  <script src="/v/da8ae09678/play/blog-post.js" defer></script>
 </body>
 </html>

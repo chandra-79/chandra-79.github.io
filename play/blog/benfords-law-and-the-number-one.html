@@ -14,16 +14,16 @@
   <link rel="icon" type="image/svg+xml" href="/play/logo.svg">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/play/icons/apple-touch-icon.png">
-  <script type="module" src="/v/acc1383701/play/hub.js"></script>
-  <script src="/v/acc1383701/play/appearance.js"></script>
-  <script type="module" src="/v/acc1383701/play/settings-boot.js"></script>
-  <script src="/v/acc1383701/play/collection-shell.js"></script>
-  <link rel="stylesheet" href="/v/acc1383701/play/appearance.css">
-  <link rel="stylesheet" href="/v/acc1383701/play/collection-shell.css">
-  <link rel="stylesheet" href="/v/acc1383701/play/blog.css">
-  <link rel="stylesheet" href="/v/acc1383701/play/level-end.css">
-  <link rel="stylesheet" href="/v/acc1383701/play/desktop-read.css">
-  <link rel="stylesheet" href="/v/acc1383701/play/compact.css">
+  <script type="module" src="/v/da8ae09678/play/hub.js"></script>
+  <script src="/v/da8ae09678/play/appearance.js"></script>
+  <script type="module" src="/v/da8ae09678/play/settings-boot.js"></script>
+  <script src="/v/da8ae09678/play/collection-shell.js"></script>
+  <link rel="stylesheet" href="/v/da8ae09678/play/appearance.css">
+  <link rel="stylesheet" href="/v/da8ae09678/play/collection-shell.css">
+  <link rel="stylesheet" href="/v/da8ae09678/play/blog.css">
+  <link rel="stylesheet" href="/v/da8ae09678/play/level-end.css">
+  <link rel="stylesheet" href="/v/da8ae09678/play/desktop-read.css">
+  <link rel="stylesheet" href="/v/da8ae09678/play/compact.css">
   <!-- Ziggle sharing -->
   <meta property="og:title" content="Why so many numbers begin with 1: Benford’s law — Ziggle blog">
   <meta property="og:description" content="Pick a number from a river, a price list or a newspaper and it starts with 1 about 30% of the time. A bowl of doubling numbers shows why.">
@@ -68,7 +68,7 @@
 <h2 class="depth-title" id="the-deeper-read">The deeper read</h2>
 <p class="depth-note">That was the short version. What follows goes further, with each fact read in its source.</p>
 <h2 id="when-the-law-applies-and-when-it-does-not">When the law applies, and when it does not</h2>
-<p>Benford’s law tends to hold best for data that span <strong>several orders of magnitude</strong><sup class="cite"><a href="#ref-2" aria-label="Reference 2">[2]</a></sup>: river lengths from metres to thousands of kilometres, populations from villages to megacities, prices from pence to millions. It fails when the data are squeezed into a narrow range. The article’s own example: if you count as a “settlement” only villages with a population between 300 and 999, almost every number starts with 3 to 9, and Benford’s law does not apply at all.</p>
+<p>Benford’s law tends to hold best for data that span <strong>several orders of magnitude</strong><sup class="cite"><a href="#ref-2" aria-label="Reference 2">[2]</a></sup>: river lengths from meters to thousands of kilometers, populations from villages to megacities, prices from pence to millions. It fails when the data are squeezed into a narrow range. The article’s own example: if you count as a “settlement” only villages with a population between 300 and 999, almost every number starts with 3 to 9, and Benford’s law does not apply at all.</p>
 <p>The law also makes predictions beyond the first digit. If digits were spread evenly, each would appear about 11.1% of the time; Benford’s law predicts the distribution of second and later digits too, and in 1995 Ted Hill proved<sup class="cite"><a href="#ref-2" aria-label="Reference 2">[2]</a></sup> a result about <em>mixed</em> distributions, which explains why data pooled from many different sources often obey the law even when no single source does.</p>
 <figure class="fig"><svg viewBox="0 0 640 148" role="img" aria-labelledby="fig25t fig25d"><title id="fig25t">First digit: Benford’s law against an even spread</title><desc id="fig25d">Digit 1: 30.1% under Benford against 11.1% for an even spread; digit 9: 4.6% against 11.1%.</desc><text class="lbl" x="158" y="25" text-anchor="end">1: Benford</text><rect class="bar hi" x="168" y="10" width="332.0" height="22" rx="6"/><text class="val" x="508.0" y="25">30.1%</text><text class="lbl" x="158" y="59" text-anchor="end">1: even spread</text><rect class="bar lo" x="168" y="44" width="122.4" height="22" rx="6"/><text class="val" x="298.4" y="59">11.1%</text><text class="lbl" x="158" y="93" text-anchor="end">9: Benford</text><rect class="bar hi" x="168" y="78" width="50.7" height="22" rx="6"/><text class="val" x="226.7" y="93">4.6%</text><text class="lbl" x="158" y="127" text-anchor="end">9: even spread</text><rect class="bar lo" x="168" y="112" width="122.4" height="22" rx="6"/><text class="val" x="298.4" y="127">11.1%</text></svg><figcaption>The even-spread figure is 100% ÷ 9 = 11.1%.</figcaption></figure>
 
@@ -79,13 +79,13 @@
 <figure class="fig"><table class="data"><caption>How closely each set follows Benford’s first digits (computed)</caption><thead><tr><th scope="col">Set</th><th scope="col">Values</th><th scope="col">Share starting with 1</th><th scope="col">Average gap from Benford (points)</th></tr></thead><tbody><tr><th scope="row">Powers of 2 (1,000)</th><td>1,000</td><td>30.1%</td><td>0.07</td></tr><tr><th scope="row">Powers of 3 (1,000)</th><td>1,000</td><td>30.0%</td><td>0.09</td></tr><tr><th scope="row">Factorials 1! to 1,000!</th><td>1,000</td><td>29.3%</td><td>0.59</td></tr><tr><th scope="row">Fibonacci (1,000)</th><td>1,000</td><td>30.1%</td><td>0.08</td></tr><tr><th scope="row">Squares 1² to 1,000²</th><td>1,000</td><td>19.4%</td><td>3.09</td></tr><tr><th scope="row">Primes below 100,000</th><td>9,592</td><td>12.4%</td><td>5.46</td></tr><tr><th scope="row">Whole numbers 300 to 999</th><td>700</td><td>0.0%</td><td>10.60</td></tr></tbody></table><figcaption>The last column is the mean absolute difference between each digit’s share and Benford’s, in percentage points; our own measure, for comparison within the table. Benford’s share for 1 is 30.1%.</figcaption></figure>
 <p>The four growth sequences sit within about 0.6 of a percentage point of the law on average. The squares, the primes below a hundred thousand and the whole numbers from 300 to 999 do not. The last is the article’s own example of data squeezed into a narrow range: none of the numbers starts with a 1 or a 2.
 <h2 id="change-the-units-and-the-law-still-holds">Change the units and the law still holds</h2>
-<p>The article explains that the law is scale invariant: it should not matter whether you measure in metres or feet. We multiplied the same 1,000 powers of 2 by 3.28084, the metres-to-feet factor, and counted again: 30.1% start with 1 and 4.5% with 9, against 30.1% and 4.6% from the law. A set that obeys the law keeps obeying it under any change of unit. The article’s example with real data is the 58 tallest structures: in metres 39.7% of heights start with 1, in feet 25.9%, against 30.1% predicted, a reminder that 58 values are too few for the shares to settle.
+<p>The article explains that the law is scale invariant: it should not matter whether you measure in meters or feet. We multiplied the same 1,000 powers of 2 by 3.28084, the meters-to-feet factor, and counted again: 30.1% start with 1 and 4.5% with 9, against 30.1% and 4.6% from the law. A set that obeys the law keeps obeying it under any change of unit. The article’s example with real data is the 58 tallest structures: in meters 39.7% of heights start with 1, in feet 25.9%, against 30.1% predicted, a reminder that 58 values are too few for the shares to settle.
 <h2 id="who-has-used-it-and-what-is-disputed">Who has used it, and what is disputed</h2>
 <p>Benford’s 1938 paper collected 20,229 observations, including the addresses of the first 342 people in <em>American Men of Science</em> and 418 death rates. The article lists election data, price digits and scientific fraud detection among applications. Walter Mebane first applied a second-digit test to election results, which the article calls a simple but not foolproof way of finding irregularities. A 2011 study argued that the law is problematic and misleading as an indicator of election fraud, and the article states that scientific consensus has not been reached.
 
 <aside class="twist"><strong>The twist</strong><p>The law is a probe, and it works only on data that fit its conditions: values spread over several magnitudes, not squeezed into a band like the villages of 300 to 999 people. Know the conditions and you know when a mismatch means something and when it means nothing.</p></aside>
 <!--/more-->
-<aside class="rabbit" aria-label="Go further"><p class="rabbit-title">Go down the rabbit hole</p><ul><li><a href="https://mathworld.wolfram.com/BenfordsLaw.html" rel="noopener noreferrer">Benford’s law, MathWorld</a> <span>(the maths and the data)</span></li><li><a href="https://en.wikipedia.org/wiki/Benford%27s_law" rel="noopener noreferrer">Benford’s law, Wikipedia</a> <span>(history and applications)</span></li><li><a href="https://en.wikipedia.org/wiki/Stigler%27s_law_of_eponymy" rel="noopener noreferrer">Stigler’s law of eponymy, Wikipedia</a> <span>(why it is not called Newcomb’s law)</span></li></ul></aside>
+<aside class="rabbit" aria-label="Go further"><p class="rabbit-title">Go down the rabbit hole</p><ul><li><a href="https://mathworld.wolfram.com/BenfordsLaw.html" rel="noopener noreferrer">Benford’s law, MathWorld</a> <span>(the math and the data)</span></li><li><a href="https://en.wikipedia.org/wiki/Benford%27s_law" rel="noopener noreferrer">Benford’s law, Wikipedia</a> <span>(history and applications)</span></li><li><a href="https://en.wikipedia.org/wiki/Stigler%27s_law_of_eponymy" rel="noopener noreferrer">Stigler’s law of eponymy, Wikipedia</a> <span>(why it is not called Newcomb’s law)</span></li></ul></aside>
 </div>
       <aside class="try-box" aria-label="Try it"><h2>Try it</h2><div class="try-links"><a class="try-link" href="/play/sums.html">Sum Spark →</a></div></aside>
       <section class="sources" aria-labelledby="sources-title"><h2 id="sources-title">References</h2><ol class="refs"><li id="ref-1">Newcomb, S. (1881). Note on the frequency of use of the different digits in natural numbers. <em>American Journal of Mathematics, 4</em>(1), 39–40. <a href="https://doi.org/10.2307/2369148" rel="noopener noreferrer">doi:10.2307/2369148</a></li><li id="ref-2">Benford, F. (1938). The law of anomalous numbers. <em>Proceedings of the American Philosophical Society, 78</em>(4), 551–572. Observation count as reported in: Benford’s law, Wikipedia. <a href="https://en.wikipedia.org/wiki/Benford%27s_law" rel="noopener noreferrer">link</a></li><li id="ref-3">Benford’s law (the second-digit prediction, sequences that obey it, the 58 tallest structures, the 1938 data, applications and the election dispute). Wikipedia. <a href="https://en.wikipedia.org/wiki/Benford%27s_law" rel="noopener noreferrer">link</a></li></ol><p class="checked">Figures checked against these sources on 23 November 2026.</p></section>
@@ -95,6 +95,6 @@
     <aside class="ad-slot ad-banner" data-ad-slot="banner" aria-label="From Ziggle"></aside>
   </main>
   <footer class="blog-footer"><a class="footer-motto" href="/"><img src="/play/art/still/ziggle.svg" alt="" width="28" height="28"><img class="brand-wordmark" src="/play/wordmark.svg" alt="Ziggle" width="83" height="28"></a><span class="legal-links"><a href="/play/blog.html">Blog</a><a href="/about.html">About</a><a href="/about.html#credits">Credits</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/accessibility.html">Accessibility</a></span><span class="footer-note" hidden><span>Progress saves in this browser</span></span><small>© 2026 AjnaCS · v1.0</small></footer>
-  <script src="/v/acc1383701/play/blog-post.js" defer></script>
+  <script src="/v/da8ae09678/play/blog-post.js" defer></script>
 </body>
 </html>

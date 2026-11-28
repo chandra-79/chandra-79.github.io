@@ -26,7 +26,7 @@ export const LEVELS = Object.freeze([
   { n: 9, name: 'Flags of the world', flags: ['Europe', 'Africa', 'Asia', 'North America', 'South America', 'Oceania', ''], modes: ['flag', 'country', 'capital'], blurb: 'Every country’s flag from every continent, mixed together.' },
   { n: 6, name: 'Codes and sequences', groups: ['smileys-emotion', 'animals-nature', 'food-drink', 'people-body'], modes: ['code', 'build'], blurb: 'Every emoji has a number, and some are built from others.' },
   { n: 7, name: 'Emoji history', groups: ['smileys-emotion', 'people-body', 'animals-nature', 'food-drink', 'objects'], modes: ['first'], blurb: 'Which arrived first? From the 2010 originals to this year’s newcomers.' },
-  { n: 8, name: 'Symbols, arrows and maths', symbols: true, modes: ['symbol'], blurb: 'Arrows, maths, money, music and keyboard symbols, by their Unicode names.' },
+  { n: 8, name: 'Symbols, arrows and math', symbols: true, modes: ['symbol'], blurb: 'Arrows, math, money, music and keyboard symbols, by their Unicode names.' },
   { n: 10, name: 'Mastery', groups: ['smileys-emotion', 'people-body', 'animals-nature', 'food-drink', 'travel-places', 'activities', 'objects', 'symbols'], flags: ['Europe', 'Africa', 'Asia', 'North America', 'South America', 'Oceania', ''], symbols: true, territories: 'too', modes: ['name', 'pick', 'code', 'build', 'first', 'flag', 'capital', 'symbol'], blurb: 'Anything at all, in any order.' },
 ]);
 /** A level by the number it is saved under; an unknown number gives the first level. */

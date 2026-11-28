@@ -401,7 +401,7 @@ function showDetail(item) {
     const [ch, name, hex, family] = item.symbol;
     big.textContent = ch;
     title.textContent = name;
-    lines.push(`U+${hex} · ${family}`, 'A Unicode character, not an emoji: it takes the colour of the text around it.');
+    lines.push(`U+${hex} · ${family}`, 'A Unicode character, not an emoji: it takes the color of the text around it.');
   } else {
     const [ch, name, hex, version, subgroup] = item.record;
     big.textContent = ch;

@@ -1,9 +1,9 @@
 // Ziggle's own twisty-cube engine for every size from 2×2 to 7×7 (no DOM; tested in cube.test.js).
 // Each sticker has a 3D position and a facing; a move turns every sticker in the chosen layers 90°.
-// Coordinates: x to the right, y up, z towards you. Positions run from -(N-1) to N-1 in steps of 2.
+// Coordinates: x to the right, y up, z toward you. Positions run from -(N-1) to N-1 in steps of 2.
 
 export const FACES = Object.freeze(['U', 'R', 'F', 'D', 'L', 'B']);
-/** Colour of each face when solved. Lessons hold yellow on top (white cross underneath); scrambles use the WCA hold, white on top. */
+/** Color of each face when solved. Lessons hold yellow on top (white cross underneath); scrambles use the WCA hold, white on top. */
 export const SCHEMES = Object.freeze({
   lesson: Object.freeze({ U: 'Y', R: 'O', F: 'G', D: 'W', L: 'R', B: 'B' }),
   wca: Object.freeze({ U: 'W', R: 'R', F: 'G', D: 'Y', L: 'O', B: 'B' }),
@@ -63,7 +63,7 @@ export function turn(cube, axis, layers, quarter) {
 
 // ---- Notation --------------------------------------------------------------------------------
 // R U F L D B (outer layer), Rw or r (outer two), 3Rw (outer three), 2R (second layer only),
-// M E S (middle slice, odd sizes), x y z (whole cube); then ' (anticlockwise) or 2 (half turn).
+// M E S (middle slice, odd sizes), x y z (whole cube); then ' (counterclockwise) or 2 (half turn).
 const TOKEN = /^(\d*)([URFDLBurfdlbMESxyz])(w?)('|2'?|)$/;
 export function parseMove(token, n) {
   const m = TOKEN.exec(token);
@@ -106,7 +106,7 @@ export function invert(text) {
 export const validAlg = (text, n) => tokens(text).length > 0 && tokens(text).every(token => parseMove(token, n));
 
 // ---- Reading the cube -----------------------------------------------------------------------
-/** The stickers of one face as rows (top to bottom) of colours, as you'd see the face looking straight at it. */
+/** The stickers of one face as rows (top to bottom) of colors, as you'd see the face looking straight at it. */
 export function faceGrid(cube, face) {
   const n = cube.n, normal = NORMAL[face], k = normal.findIndex(v => v !== 0);
   // Screen axes for each face: [index of the right axis, its sign, index of the down axis, its sign].
@@ -141,14 +141,14 @@ export function layerSolved(cube, depth = 1) {
   }
   return true;
 }
-/** The bottom cross on a 3×3: D edges matching the D centre and their side centres. */
+/** The bottom cross on a 3×3: D edges matching the D center and their side centers. */
 export function crossSolved(cube) {
   if (cube.n !== 3) return false;
   const d = faceGrid(cube, 'D');
   if ([d[0][1], d[1][0], d[1][2], d[2][1]].some(c => c !== d[1][1])) return false;
   return ['F', 'R', 'B', 'L'].every(face => { const g = faceGrid(cube, face); return g[2][1] === g[1][1]; });
 }
-/** Top face all one colour. */
+/** Top face all one color. */
 export const topOriented = cube => new Set(faceGrid(cube, 'U').flat()).size === 1;
 /** Top cross on a 3×3 (edges oriented). */
 export function topCross(cube) { const u = faceGrid(cube, 'U'); return [u[0][1], u[1][0], u[1][2], u[2][1]].every(c => c === u[1][1]); }

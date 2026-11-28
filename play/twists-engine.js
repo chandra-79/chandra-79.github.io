@@ -1,7 +1,7 @@
 // Arrow Twists (2.3): bonus Arrow Escape boards with three new rules. The daily board never uses them.
 //  - Two-headed arrows can leave from either end.
 //  - One-way tiles let an arrow pass only in the tile's direction.
-//  - Colour gates stay shut until every arrow of their colour has left.
+//  - Color gates stay shut until every arrow of their color has left.
 // Removing an arrow never blocks another (gates only open), so a board is solvable exactly when greedily
 // removing any free arrow clears it. Every board here is checked that way.
 
@@ -142,7 +142,7 @@ const TEACH = [
       { id: 2, cells: [[3, 4], [4, 4]], dir: [1, 0], double: false, color: 1 },
       { id: 3, cells: [[0, 1], [0, 0]], dir: [0, -1], double: false, color: 3 },
     ] } },
-  { name: 'Colour gates', rule: 'gate', teach: 'A gate stays shut until every arrow of its colour has left the board.',
+  { name: 'Color gates', rule: 'gate', teach: 'A gate stays shut until every arrow of its color has left the board.',
     board: { size: 5, oneWay: {}, gates: { '3,1': 1, '1,3': 2 }, arrows: [
       { id: 0, cells: [[0, 1], [1, 1], [2, 1]], dir: [1, 0], double: false, color: 0 },
       { id: 1, cells: [[4, 3], [4, 4]], dir: [0, 1], double: false, color: 1 },
@@ -157,7 +157,7 @@ const MIXED = [
   { size: 8, arrows: 18, double: 0.25, oneWay: 0.12, gates: 0.08 }, { size: 8, arrows: 19, double: 0.3, oneWay: 0.15 }, { size: 8, arrows: 19, double: 0.25, oneWay: 0.1, gates: 0.12 },
   { size: 9, arrows: 24, double: 0.25, oneWay: 0.12, gates: 0.08 }, { size: 9, arrows: 25, double: 0.3, oneWay: 0.14, gates: 0.1 }, { size: 10, arrows: 30, double: 0.25, oneWay: 0.12, gates: 0.1 },
 ];
-const NAMES = ['Either way', 'Side streets', 'Locked colours', 'Crossroads', 'Toll booths', 'Double gates', 'Rush hour', 'One-way city', 'Gatekeepers', 'Grand tour', 'Twister', 'The big twist'];
+const NAMES = ['Either way', 'Side streets', 'Locked colors', 'Crossroads', 'Toll booths', 'Double gates', 'Rush hour', 'One-way city', 'Gatekeepers', 'Grand tour', 'Twister', 'The big twist'];
 export const TWIST_COUNT = TEACH.length + MIXED.length;
 /** Every board's name, for the level list (no need to build the boards). */
 export const TWIST_NAMES = Object.freeze([...TEACH.map(item => item.name), ...NAMES]);

@@ -14,16 +14,16 @@
   <link rel="icon" type="image/svg+xml" href="/play/logo.svg">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/play/icons/apple-touch-icon.png">
-  <script type="module" src="/v/acc1383701/play/hub.js"></script>
-  <script src="/v/acc1383701/play/appearance.js"></script>
-  <script type="module" src="/v/acc1383701/play/settings-boot.js"></script>
-  <script src="/v/acc1383701/play/collection-shell.js"></script>
-  <link rel="stylesheet" href="/v/acc1383701/play/appearance.css">
-  <link rel="stylesheet" href="/v/acc1383701/play/collection-shell.css">
-  <link rel="stylesheet" href="/v/acc1383701/play/blog.css">
-  <link rel="stylesheet" href="/v/acc1383701/play/level-end.css">
-  <link rel="stylesheet" href="/v/acc1383701/play/desktop-read.css">
-  <link rel="stylesheet" href="/v/acc1383701/play/compact.css">
+  <script type="module" src="/v/da8ae09678/play/hub.js"></script>
+  <script src="/v/da8ae09678/play/appearance.js"></script>
+  <script type="module" src="/v/da8ae09678/play/settings-boot.js"></script>
+  <script src="/v/da8ae09678/play/collection-shell.js"></script>
+  <link rel="stylesheet" href="/v/da8ae09678/play/appearance.css">
+  <link rel="stylesheet" href="/v/da8ae09678/play/collection-shell.css">
+  <link rel="stylesheet" href="/v/da8ae09678/play/blog.css">
+  <link rel="stylesheet" href="/v/da8ae09678/play/level-end.css">
+  <link rel="stylesheet" href="/v/da8ae09678/play/desktop-read.css">
+  <link rel="stylesheet" href="/v/da8ae09678/play/compact.css">
   <!-- Ziggle sharing -->
   <meta property="og:title" content="Why so many of our buttons are 44 pixels tall — Ziggle blog">
   <meta property="og:description" content="A 1954 experiment about moving a metal stylus explains why small buttons feel hard to hit, and why doubling a button saves exactly one bit.">
@@ -60,7 +60,7 @@
 <figure class="fig"><table class="data"><caption>Fitts’s index of difficulty for a target 300 pixels away</caption><thead><tr><th scope="col">Target width</th><th scope="col">Difficulty (bits)</th><th scope="col">Compared with 44 px</th></tr></thead><tbody><tr><th scope="row">24 px</th><td>4.64</td><td>+0.87 bits</td></tr><tr><th scope="row">44 px</th><td>3.77</td><td>—</td></tr><tr><th scope="row">88 px</th><td>2.77</td><td>−1.00 bits</td></tr></tbody></table><figcaption>Computed from Fitts’s formula. Every doubling of width removes exactly one bit; time per bit depends on the person and the device.</figcaption></figure>
 <h2 id="small-gains-add-up">Small gains add up</h2>
 <p>Going from 24 to 44 pixels removes about 0.9 of a bit; going from 44 to 88 removes a whole bit. That is why the standard stops at 44: beyond that you are paying screen space for ever-smaller gains, and a game board has only so much of it.</p>
-<aside class="twist"><strong>The twist</strong><p>Bigger is not the only trick. WCAG 2.2’s 24-pixel rule also lets <em>spacing</em> stand in for size: a small target is acceptable if it is far enough from its neighbours. Two small buttons packed together are the real hazard on a phone, which is why the title bar in a full-screen game keeps the corner button, Help and More apart and the same size.</p></aside>
+<aside class="twist"><strong>The twist</strong><p>Bigger is not the only trick. WCAG 2.2’s 24-pixel rule also lets <em>spacing</em> stand in for size: a small target is acceptable if it is far enough from its neighbors. Two small buttons packed together are the real hazard on a phone, which is why the title bar in a full-screen game keeps the corner button, Help and More apart and the same size.</p></aside>
 <h2 id="what-this-means-for-a-puzzle">What this means for a puzzle</h2>
 <p>A word search lives and dies by drags and taps. If tiles were 20 pixels wide on a phone, half the errors you made would be the interface’s, not yours. The point of a puzzle is to be stuck for good reasons, and a missed tap is a bad one.</p>
 <!--more-->
@@ -69,7 +69,7 @@
 <h2 id="two-numbers-two-levels">Two numbers, two levels</h2>
 <p>WCAG 2.2 has two target-size rules, and the distance between them has a story. The “Minimum” rule (level AA) asks for 24 × 24 CSS pixels. The “Enhanced” rule (level AAA) asks for 44 × 44. The working group explains that it settled on the smaller figure for the minimum after reviewing the average target size on various high-traffic sites<sup class="cite"><a href="#ref-3" aria-label="Reference 3">[3]</a></sup>, and kept the larger one as the threshold for the stricter version. In other words, 24 is “what the web could realistically be asked to do”, and 44 is “what is comfortable”. We aim for the second wherever the screen allows.</p>
 <h2 id="what-counts-as-a-target">What counts as a target</h2>
-<p>The measurement is concrete: it must be possible to draw a solid 24 × 24 square entirely inside the target<sup class="cite"><a href="#ref-3" aria-label="Reference 3">[3]</a></sup>. A button with large rounded corners can fail it, since the corners leave too little room. The rule is also in CSS pixels, so zooming does not change it. And a target smaller than 24 pixels does not automatically fail. There is a spacing exception: centre an imaginary 24-pixel circle on each undersized target, and it passes if none of those circles touches another target or another circle.</p>
+<p>The measurement is concrete: it must be possible to draw a solid 24 × 24 square entirely inside the target<sup class="cite"><a href="#ref-3" aria-label="Reference 3">[3]</a></sup>. A button with large rounded corners can fail it, since the corners leave too little room. The rule is also in CSS pixels, so zooming does not change it. And a target smaller than 24 pixels does not automatically fail. There is a spacing exception: center an imaginary 24-pixel circle on each undersized target, and it passes if none of those circles touches another target or another circle.</p>
 <figure class="fig"><table class="data"><caption>The spacing exception, as the W3C illustrates it</caption><thead><tr><th scope="col">A row of six icon buttons</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row">24 × 24 pixels</th><td>Pass: big enough</td></tr><tr><th scope="row">20 × 20 pixels with 4 pixels between them</th><td>Pass: the circles do not intersect</td></tr><tr><th scope="row">20 × 20 pixels with no gap</th><td>Fail: the circles intersect</td></tr></tbody></table><figcaption>From the W3C’s Understanding document for Success Criterion 2.5.8.</figcaption></figure>
 <h2 id="the-part-of-fitts-s-law-the-textbooks-warn-about">The part of Fitts’s law the textbooks warn about</h2>
 <p>Fitts’s law has been shown to hold across an astonishing range: hands and feet, a pointing device or a head-mounted sight, underwater, and for young and old users. It is not a perfect law. Because difficulty depends only on the ratio of distance to width, it implies that a target can be scaled up or down without changing the time, which cannot be true. In 1968 Welford proposed<sup class="cite"><a href="#ref-4" aria-label="Reference 4">[4]</a></sup> separating distance and width into their own terms, which predicts movement time better. And, the article notes, distance has a greater impact on the total time than target size does, even though different tasks can share the same difficulty in bits.</p>
@@ -87,6 +87,6 @@
     <aside class="ad-slot ad-banner" data-ad-slot="banner" aria-label="From Ziggle"></aside>
   </main>
   <footer class="blog-footer"><a class="footer-motto" href="/"><img src="/play/art/still/ziggle.svg" alt="" width="28" height="28"><img class="brand-wordmark" src="/play/wordmark.svg" alt="Ziggle" width="83" height="28"></a><span class="legal-links"><a href="/play/blog.html">Blog</a><a href="/about.html">About</a><a href="/about.html#credits">Credits</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/accessibility.html">Accessibility</a></span><span class="footer-note" hidden><span>Progress saves in this browser</span></span><small>© 2026 AjnaCS · v1.0</small></footer>
-  <script src="/v/acc1383701/play/blog-post.js" defer></script>
+  <script src="/v/da8ae09678/play/blog-post.js" defer></script>
 </body>
 </html>

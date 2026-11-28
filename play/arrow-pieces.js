@@ -2,7 +2,7 @@
 // screen readers and explained in words. The rules themselves live in engine.js (canLeave, addPieces).
 // ctx = { board, remaining, identifiers, palette }.
 export const COLOUR_NAMES = Object.freeze(['purple', 'orange', 'green', 'blue', 'pink', 'gold', 'indigo']);
-// Gates are named and marked with a shape as well as a colour, so colour is never the only clue.
+// Gates are named and marked with a shape as well as a color, so color is never the only clue.
 export const COLOUR_MARKS = Object.freeze(['●', '▲', '■', '◆', '★', '✚', '⬟']);
 
 const here = (ctx, id) => ctx.remaining.some(path => path.id === id);
@@ -12,7 +12,7 @@ const gatesOf = ctx => ctx.board.gates || [];
 export function piecesHelp(board) {
   const has = { gates: (board.gates || []).length > 0, locks: board.paths.some(p => p.lock !== undefined), links: board.paths.some(p => p.link !== undefined) };
   if (!has.gates && !has.locks && !has.links) return '';
-  return `<div class="pieces-help"><h3>On this board</h3><ul>${has.gates ? '<li><span class="piece-icon gate-icon" aria-hidden="true">◆</span><p><strong>Gates</strong> sit beyond the picture, in one colour with a shape. An arrow can’t pass a gate until every other arrow of that colour has left. The number shows how many are still to go; matching arrows carry the same shape on their tail.</p></li>' : ''}${has.locks ? '<li><span class="piece-icon lock-icon" aria-hidden="true">1</span><p><strong>Locks and keys.</strong> A dark numbered badge is a lock: that arrow can’t move until the key arrow with the same number (yellow badge) has left.</p></li>' : ''}${has.links ? '<li><span class="piece-icon link-icon" aria-hidden="true">◌</span><p><strong>Linked pairs</strong> wear dotted rings joined by a dashed line. They leave together, so both paths must be clear at once. Tap either one.</p></li>' : ''}</ul><p class="muted">A tap that a gate, lock or link refuses costs a heart, like any blocked arrow, and the message says what is in the way.</p></div>`;
+  return `<div class="pieces-help"><h3>On this board</h3><ul>${has.gates ? '<li><span class="piece-icon gate-icon" aria-hidden="true">◆</span><p><strong>Gates</strong> sit beyond the picture, in one color with a shape. An arrow can’t pass a gate until every other arrow of that color has left. The number shows how many are still to go; matching arrows carry the same shape on their tail.</p></li>' : ''}${has.locks ? '<li><span class="piece-icon lock-icon" aria-hidden="true">1</span><p><strong>Locks and keys.</strong> A dark numbered badge is a lock: that arrow can’t move until the key arrow with the same number (yellow badge) has left.</p></li>' : ''}${has.links ? '<li><span class="piece-icon link-icon" aria-hidden="true">◌</span><p><strong>Linked pairs</strong> wear dotted rings joined by a dashed line. They leave together, so both paths must be clear at once. Tap either one.</p></li>' : ''}</ul><p class="muted">A tap that a gate, lock or link refuses costs a heart, like any blocked arrow, and the message says what is in the way.</p></div>`;
 }
 
 /** Plain words for why an arrow can't leave. */
@@ -37,7 +37,7 @@ export function pieceWords(ctx, path) {
   return bits.length ? `, ${bits.join(', ')}` : '';
 }
 
-/** Marks on an arrow's tail: its gate colour's shape, a lock or a key with its number, a link ring. */
+/** Marks on an arrow's tail: its gate color's shape, a lock or a key with its number, a link ring. */
 export function pieceBadges(ctx, path, points, step) {
   const [tx, ty] = points[0], r = Math.max(6.5, step * 0.42), out = [];
   const locked = path.lock !== undefined && here(ctx, path.lock);
@@ -64,7 +64,7 @@ export function piecesSvg(ctx, { offset, step, geometry }) {
   return { gates, ties };
 }
 
-/** Gates that open once these arrows are gone (no other arrows of their colour left). */
+/** Gates that open once these arrows are gone (no other arrows of their color left). */
 export function gatesOpenedBy(ctx, leaving) {
   const ids = new Set(leaving.map(p => p.id));
   return gatesOf(ctx).filter(g => ctx.remaining.some(p => ids.has(p.id) && p.color === g.color) && !ctx.remaining.some(p => !ids.has(p.id) && p.color === g.color));

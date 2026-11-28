@@ -55,11 +55,11 @@ export function flagSvg(flag, { title = '' } = {}) {
       const [cx, cy, r, color, points = 5, rotate = 0, inner] = a;
       parts.push(`<polygon points="${starPoints(X(cx), Y(cy), R(r), points, rotate, inner)}" fill="${color}"/>`);
     } else if (kind === 'crescent') {
-      // A disc with a second, offset disc of the background colour over it.
+      // A disc with a second, offset disc of the background color over it.
       const [cx, cy, r, dx, r2, color, background] = a;
       parts.push(`<circle cx="${X(cx)}" cy="${Y(cy)}" r="${R(r)}" fill="${color}"/><circle cx="${fmt(X(cx) + R(dx))}" cy="${Y(cy)}" r="${R(r2)}" fill="${background}"/>`);
     } else if (kind === 'cross') {
-      // A cross centred at x (fraction of width) and y (fraction of height), bars t flag-heights thick.
+      // A cross centered at x (fraction of width) and y (fraction of height), bars t flag-heights thick.
       const [x, y, t, color] = a;
       parts.push(`<rect x="${fmt(X(x) - R(t) / 2)}" y="0" width="${R(t)}" height="${H}" fill="${color}"/><rect x="0" y="${fmt(Y(y) - R(t) / 2)}" width="${W}" height="${R(t)}" fill="${color}"/>`);
     } else if (kind === 'saltire') {
@@ -77,7 +77,7 @@ export function flagSvg(flag, { title = '' } = {}) {
       }
     } else if (kind === 'shape') {
       // An emblem drawn by Ziggle in a 100×100 box placed at [x, y, w, h] (fractions of the flag), optionally
-      // turned by `rotate` degrees about its centre, filled or (with `stroke`, in flag heights) outlined.
+      // turned by `rotate` degrees about its center, filled or (with `stroke`, in flag heights) outlined.
       const [[x, y, w, h], d, color, { rotate = 0, stroke = 0 } = {}] = a;
       const sx = fmt((w * W) / 100), sy = fmt((h * H) / 100), cx = fmt(X(x) + (w * W) / 2), cy = fmt(Y(y) + (h * H) / 2);
       const paint = stroke ? `fill="none" stroke="${color}" stroke-width="${R(stroke)}" stroke-linejoin="round" vector-effect="non-scaling-stroke"` : `fill="${color}"`;
@@ -95,7 +95,7 @@ export function artSvg(art, { title = '' } = {}) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${art.slice(0, at)}" width="90" height="60" role="img"${title ? '' : ' aria-hidden="true"'} class="flag-svg">${label}${art.slice(at + 1)}</svg>`;
 }
 
-/** Every colour a flag uses, for tests and the colour hint. */
+/** Every color a flag uses, for tests and the color hint. */
 export function flagColors(flag) {
   const colors = new Set();
   const visit = value => { if (typeof value === 'string' && HEX.test(value)) colors.add(value.toLowerCase()); else if (Array.isArray(value)) value.forEach(visit); };

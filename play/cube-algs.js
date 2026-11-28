@@ -3,9 +3,9 @@
 
 /** The beginner (layer-by-layer) method, white cross underneath. */
 export const BEGINNER = Object.freeze([
-  { id: 'cross', name: 'The white cross', goal: 'cross', tip: 'Find a white edge, turn it above the centre of its other colour, then turn that face twice (F2) to drop it in. Work one edge at a time.', alg: '' },
+  { id: 'cross', name: 'The white cross', goal: 'cross', tip: 'Find a white edge, turn it above the center of its other color, then turn that face twice (F2) to drop it in. Work one edge at a time.', alg: '' },
   { id: 'corners', name: 'White corners', goal: 'layer1', tip: 'Turn the top until a white corner sits above its slot at the front right. Repeat R U R’ U’ until it drops in, white side down.', alg: "R U R' U'" },
-  { id: 'edges', name: 'Middle edges', goal: 'layer2', tip: 'Find a top edge with no yellow. Match its front colour to a centre. If it goes right: U R U’ R’ U’ F’ U F. If left: U’ L’ U L U F U’ F’.', alg: "U R U' R' U' F' U F", alt: "U' L' U L U F U' F'" },
+  { id: 'edges', name: 'Middle edges', goal: 'layer2', tip: 'Find a top edge with no yellow. Match its front color to a center. If it goes right: U R U’ R’ U’ F’ U F. If left: U’ L’ U L U F U’ F’.', alg: "U R U' R' U' F' U F", alt: "U' L' U L U F U' F'" },
   { id: 'top-cross', name: 'Yellow cross', goal: 'top-cross', tip: 'Hold a yellow line sideways, or the L shape at back left, then F R U R’ U’ F’. A dot takes it three times at most.', alg: "F R U R' U' F'" },
   { id: 'top-face', name: 'Yellow face', goal: 'top-face', tip: 'With one yellow corner on top, hold it at the front left and do R U R’ U R U2 R’ (the Sune). Repeat until the top is all yellow.', alg: "R U R' U R U2 R'" },
   { id: 'top-corners', name: 'Yellow corners in place', goal: 'top-corners', tip: 'Find two corners on one side that match each other (headlights), hold them at the back, then R’ F R’ B2 R F’ R’ B2 R2.', alg: "R' F R' B2 R F' R' B2 R2" },

@@ -61,7 +61,7 @@ function build() {
     <div class="settings-tabs" role="tablist" aria-label="Settings sections">${TABS.map(([id, label]) => `<button type="button" role="tab" id="settings-tab-${id}" data-settings-tab="${id}" aria-controls="settings-body" aria-selected="false">${label}</button>`).join('')}</div>
     </div><div id="settings-body" role="tabpanel">
     <fieldset class="settings-group" data-tab="look"><legend>Theme</legend><div class="mode-options">${MODES.map(mode => `<label class="mode-option"><input type="radio" name="appearance" value="${mode.id}">${mode.icon}<span>${mode.name}</span></label>`).join('')}</div></fieldset>
-    <fieldset class="settings-group" data-tab="look"><legend>Colour</legend><div id="look-options" class="skin-options"></div></fieldset>
+    <fieldset class="settings-group" data-tab="look"><legend>Color</legend><div id="look-options" class="skin-options"></div></fieldset>
     <fieldset class="settings-group" data-tab="look" data-needs-hub><legend>Board style <small>Longer streaks unlock more.</small></legend><div id="skin-options" class="skin-options"></div></fieldset>
     <fieldset class="settings-group switches" data-tab="play" data-needs-hub id="sound-settings"><legend class="sr-only">Sound, motion and help</legend>
       ${check('sound-fx', 'Sound', 'Pops and dings as you play.')}
@@ -81,10 +81,10 @@ function build() {
       <details class="settings-more"><summary>How Ziggle plays your way</summary>
       <ul class="a11y-list">
         <li><strong>Keyboard, mouse or touch</strong> for every game. Letter Lock and Word Cloud take typing; Arrow Escape lets you type an arrow’s ID; Sudoku uses arrow keys and 1–9.</li>
-        <li><strong>Never colour alone.</strong> Letter Lock tiles carry ✓ and •, Word Cloud clues are labelled, and Sudoku conflicts are outlined.</li>
+        <li><strong>Never color alone.</strong> Letter Lock tiles carry ✓ and •, Word Cloud clues are labeled, and Sudoku conflicts are outlined.</li>
         <li><strong>Calmer motion</strong> above, and Ziggle follows your device’s reduced-motion setting too.</li>
         <li><strong>Share in words</strong> above writes results as sentences a screen reader can read.</li>
-        <li><strong>Every colour look</strong>, light and dark, is checked so it stays easy to read, and text is never tiny.</li>
+        <li><strong>Every color look</strong>, light and dark, is checked so it stays easy to read, and text is never tiny.</li>
         <li><strong>No timers that pressure.</strong> Pause any game; the streak forgives a missed day with rest days.</li>
       </ul><p class="settings-note"><a href="/accessibility.html">Accessibility in full</a></p></details>
     </fieldset>

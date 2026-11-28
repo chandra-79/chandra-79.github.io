@@ -14,16 +14,16 @@
   <link rel="icon" type="image/svg+xml" href="/play/logo.svg">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/play/icons/apple-touch-icon.png">
-  <script type="module" src="/v/acc1383701/play/hub.js"></script>
-  <script src="/v/acc1383701/play/appearance.js"></script>
-  <script type="module" src="/v/acc1383701/play/settings-boot.js"></script>
-  <script src="/v/acc1383701/play/collection-shell.js"></script>
-  <link rel="stylesheet" href="/v/acc1383701/play/appearance.css">
-  <link rel="stylesheet" href="/v/acc1383701/play/collection-shell.css">
-  <link rel="stylesheet" href="/v/acc1383701/play/blog.css">
-  <link rel="stylesheet" href="/v/acc1383701/play/level-end.css">
-  <link rel="stylesheet" href="/v/acc1383701/play/desktop-read.css">
-  <link rel="stylesheet" href="/v/acc1383701/play/compact.css">
+  <script type="module" src="/v/da8ae09678/play/hub.js"></script>
+  <script src="/v/da8ae09678/play/appearance.js"></script>
+  <script type="module" src="/v/da8ae09678/play/settings-boot.js"></script>
+  <script src="/v/da8ae09678/play/collection-shell.js"></script>
+  <link rel="stylesheet" href="/v/da8ae09678/play/appearance.css">
+  <link rel="stylesheet" href="/v/da8ae09678/play/collection-shell.css">
+  <link rel="stylesheet" href="/v/da8ae09678/play/blog.css">
+  <link rel="stylesheet" href="/v/da8ae09678/play/level-end.css">
+  <link rel="stylesheet" href="/v/da8ae09678/play/desktop-read.css">
+  <link rel="stylesheet" href="/v/da8ae09678/play/compact.css">
   <!-- Ziggle sharing -->
   <meta property="og:title" content="Sudoku, arrows and the joy of the next obvious move — Ziggle blog">
   <meta property="og:description" content="A retired architect, a Japanese name change, and 6.67 sextillion grids. Why logic puzzles feel so good to finish.">
@@ -91,13 +91,13 @@
 <ol class="timeline"><li><b>1979</b><span>Dell Magazines prints Number Place. The designer is most likely Howard Garns, then 74 (born 2 March 1905), a retired architect and freelance puzzle constructor from Connersville, Indiana (age computed).</span></li><li><b>April 1984</b><span>Maki Kaji of Nikoli runs it in Monthly Nikolist as 数字は独身に限る, “the digits must be single”, where dokushin also means an unmarried person.</span></li><li><b>1989</b><span>Garns dies, having never seen the craze.</span></li><li><b>1997</b><span>Wayne Gould, a retired Hong Kong judge, sees a puzzle book in a Tokyo bookshop and spends six years writing a program to make and rate puzzles.</span></li><li><b>September 2004</b><span>The <em>Conway Daily Sun</em> of New Hampshire becomes the first newspaper outside Japan to print one.</span></li><li><b>12 November 2004</b><span><em>The Times</em> of London launches it as “Su Doku”.</span></li><li><b>2005</b><span>Will Shortz notices Garns’s name in the contributor lists of the Dell issues that had Number Place and nowhere else.</span></li></ol>
 <p>The article says Kaji made the short name by keeping the first character of each word, and that Nikoli claims trademark rights to “sudoku” in Japan. The article’s introduction dates the shortening to 1986, while its history section gives April 1984 for the first Nikoli publication and no date for the short name. Wikipedia adds one detail from <em>The Times</em>: its first letter about the puzzle, on 13 November, was from a reader who said it had made him miss his stop on the tube.
 <h2 id="the-6-67-sextillion-taken-apart">The 6.67 sextillion, taken apart</h2>
-<p>Wikipedia’s article on the mathematics lists the transformations that keep a grid valid: relabelling the nine digits, rearranging rows within a band, rearranging the three bands, the same for columns, and reflecting along a diagonal.
+<p>Wikipedia’s article on the mathematics lists the transformations that keep a grid valid: relabeling the nine digits, rearranging rows within a band, rearranging the three bands, the same for columns, and reflecting along a diagonal.
 <figure class="fig"><table class="data"><caption>How big the symmetry group is (computed with exact arithmetic)</caption><thead><tr><th scope="col">Step</th><th scope="col">Size</th></tr></thead><tbody><tr><th scope="row">Ways to rearrange rows (3! within each of three bands, and the three bands: 6<sup>4</sup>)</th><td>1,296</td></tr><tr><th scope="row">Rows × columns × the transpose (1,296 × 1,296 × 2)</th><td>3,359,232</td></tr><tr><th scope="row">Times the 9! ways to relabel the digits</th><td>1,218,998,108,160</td></tr></tbody></table><figcaption>The group orders match the figures in Wikipedia’s article, 1,296, 3,359,232 and 1,218,998,108,160.</figcaption></figure>
 <p>Divide the 6,670,903,752,021,072,936,960 grids by that group and you get about 5,472,447,994 (computed). The published count of essentially different grids, found by Russell and Jarvis with Burnside’s lemma, is 5,472,730,538. The two differ by 282,544, or 0.005% (computed). Our reading: the plain division slightly undercounts because some grids have symmetries of their own, and Wikipedia says the 26 kinds of symmetry appear in only about 0.005% of grids, the same size as the gap.
 <h2 id="the-smaller-boards">The smaller boards</h2>
 <figure class="fig"><table class="data"><caption>Complete grids and fewest clues, by board size</caption><thead><tr><th scope="col">Board</th><th scope="col">Complete grids</th><th scope="col">Fewest clues in a proper puzzle</th></tr></thead><tbody><tr><th scope="row">4 × 4 (2 × 2 boxes)</th><td>288</td><td>4</td></tr><tr><th scope="row">6 × 6 (2 × 3 boxes)</th><td>28,200,960</td><td>8 (Russell, 2006)</td></tr><tr><th scope="row">8 × 8 (2 × 4 boxes)</th><td>29,136,487,207,403,520</td><td>14 (Lass, November 2011)</td></tr><tr><th scope="row">9 × 9 (3 × 3 boxes)</th><td>6,670,903,752,021,072,936,960</td><td>17 (McGuire, Tugemann and Civario)</td></tr></tbody></table><figcaption>The 4 × 4 count is computed here by search. The rest are from the table in McGuire, Tugemann and Civario’s paper; we also recounted the 6 × 6 grids once, by search, in about 20 seconds, and got the same number.</figcaption></figure>
 <h2 id="how-the-16-clue-proof-was-done">How the 16-clue proof was done</h2>
-<p>The paper says the search was exhaustive and proved that no proper puzzle has 16 clues. Their method was to go through the catalogue of essentially different grids and, for each, look for 16-clue puzzles contained in it using hitting-set enumeration, a problem that is one of Karp’s 21 classic NP-complete problems. The year-long search ran at the Irish Centre for High-End Computing in Dublin. An earlier checker, from 2006, was estimated to need more than 300,000 processor-years; the improved algorithm took about 800, which is 375 times less (computed).
+<p>The paper says the search was exhaustive and proved that no proper puzzle has 16 clues. Their method was to go through the catalog of essentially different grids and, for each, look for 16-clue puzzles contained in it using hitting-set enumeration, a problem that is one of Karp’s 21 classic NP-complete problems. The year-long search ran at the Irish Centre for High-End Computing in Dublin. An earlier checker, from 2006, was estimated to need more than 300,000 processor-years; the improved algorithm took about 800, which is 375 times less (computed).
 <p>The paper adds some background. People had by then collected close to 50,000 different 17-clue puzzles, 49,151 on Gordon Royle’s list, with at most 29 of them hiding in any one grid. Nikoli’s own rule is that none of its puzzles has more than 32 clues. Wikipedia’s mathematics article adds that a proper puzzle must give at least eight of the nine digits, since two missing digits could be swapped throughout a solution to give a second one.
 <h2 id="a-puzzle-you-can-t-solve-quickly-in-general">A puzzle you can’t solve quickly in general</h2>
 <p>Wikipedia’s article also says that deciding whether a sudoku has a solution, in the general <em>n</em><sup>2</sup> × <em>n</em><sup>2</sup> version, is NP-complete. A solver can also treat it as an exact-cover problem: one set for every placement of a digit in a cell, 9 × 9 × 9 = 729 of them (computed), each covering four conditions, which makes 324 conditions in all, 81 for each of four kinds: the cell itself, and the digit in its row, its column and its box.
@@ -112,6 +112,6 @@
     <aside class="ad-slot ad-banner" data-ad-slot="banner" aria-label="From Ziggle"></aside>
   </main>
   <footer class="blog-footer"><a class="footer-motto" href="/"><img src="/play/art/still/ziggle.svg" alt="" width="28" height="28"><img class="brand-wordmark" src="/play/wordmark.svg" alt="Ziggle" width="83" height="28"></a><span class="legal-links"><a href="/play/blog.html">Blog</a><a href="/about.html">About</a><a href="/about.html#credits">Credits</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/accessibility.html">Accessibility</a></span><span class="footer-note" hidden><span>Progress saves in this browser</span></span><small>© 2026 AjnaCS · v1.0</small></footer>
-  <script src="/v/acc1383701/play/blog-post.js" defer></script>
+  <script src="/v/da8ae09678/play/blog-post.js" defer></script>
 </body>
 </html>

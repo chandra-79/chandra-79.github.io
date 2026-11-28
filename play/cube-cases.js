@@ -3,7 +3,7 @@
 import { solved, clone, apply, invert, tokens, faceGrid, isSolved, layerSolved, crossSolved, topCross, topOriented, beginnerStage } from './cube-engine.js';
 import { F2L_TRIGGERS, OLL, PLL, TWO_LOOK, BEGINNER } from './cube-algs.js';
 
-/** Tidy a move list: join and cancel neighbouring turns of the same face (U U → U2, U U' → nothing). */
+/** Tidy a move list: join and cancel neighboring turns of the same face (U U → U2, U U' → nothing). */
 export function simplify(text) {
   const out = [];
   const amount = token => (token.endsWith("'") ? 3 : token.endsWith('2') ? 2 : 1);
@@ -26,7 +26,7 @@ function pairKey(cube) {
   for (const s of cube.stickers) {
     const onCorner = s.pos.filter(v => Math.abs(v) === 2).length === 3, onEdge = s.pos.filter(v => Math.abs(v) === 2).length === 2;
     if (!onCorner && !onEdge) continue;
-    // Find the colours of this sticker's piece.
+    // Find the colors of this sticker's piece.
     const piece = cube.stickers.filter(o => o.pos.every((v, i) => v === s.pos[i])).map(o => o.color).sort().join('');
     if ((onCorner && piece === [...PAIR.corner].sort().join('')) || (onEdge && piece === [...PAIR.edge].sort().join(''))) parts.push(`${s.color}${s.pos.join(',')}/${s.normal.join(',')}`);
   }
@@ -115,7 +115,7 @@ export const COLORS = Object.freeze({ W: '#ffffff', Y: '#ffd500', R: '#c41e3a', 
 export const COLOR_NAMES = Object.freeze({ W: 'white', Y: 'yellow', R: 'red', O: 'orange', B: 'blue', G: 'green' });
 /**
  * A last-layer picture: the top face with the top row of each side around it.
- * mode 'oll' greys out everything but yellow, so the shape stands out.
+ * mode 'oll' grays out everything but yellow, so the shape stands out.
  */
 export function llDiagram(cube, { mode = 'pll', letters = false } = {}) {
   const n = cube.n, cell = 20, pad = 8, size = n * cell + 2 * pad + 2 * (cell * 0.45);

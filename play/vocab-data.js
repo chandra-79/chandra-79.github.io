@@ -1,5 +1,5 @@
 // Word Builder data (2.23): a trimmed selection from Open English WordNet 2024 (CC BY 4.0, derived from Princeton WordNet 3.0); see play/OEWN-NOTICE.txt.
-// Entry: [word, part of speech (n v a r), short definition, example sentence, synonyms, opposite, tier 1-3] (no pronunciations: their source licence was unclear, 2.41.1). Built by vocab-build.mjs.
+// Entry: [word, part of speech (n v a r), short definition, example sentence, synonyms, opposite, tier 1-3] (no pronunciations: their source license was unclear, 2.41.1). Built by vocab-build.mjs.
 export const VOCAB = Object.freeze([["abundant","a","present in great quantity","an abundant supply of water",[],
 ["scarce"],1],
 ["adapt","v","make fit for, or change to suit a new purpose","Adapt our native cuisine to the available food resources of the new country",["accommodate"],

@@ -14,16 +14,16 @@
   <link rel="icon" type="image/svg+xml" href="/play/logo.svg">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/play/icons/apple-touch-icon.png">
-  <script type="module" src="/v/acc1383701/play/hub.js"></script>
-  <script src="/v/acc1383701/play/appearance.js"></script>
-  <script type="module" src="/v/acc1383701/play/settings-boot.js"></script>
-  <script src="/v/acc1383701/play/collection-shell.js"></script>
-  <link rel="stylesheet" href="/v/acc1383701/play/appearance.css">
-  <link rel="stylesheet" href="/v/acc1383701/play/collection-shell.css">
-  <link rel="stylesheet" href="/v/acc1383701/play/blog.css">
-  <link rel="stylesheet" href="/v/acc1383701/play/level-end.css">
-  <link rel="stylesheet" href="/v/acc1383701/play/desktop-read.css">
-  <link rel="stylesheet" href="/v/acc1383701/play/compact.css">
+  <script type="module" src="/v/da8ae09678/play/hub.js"></script>
+  <script src="/v/da8ae09678/play/appearance.js"></script>
+  <script type="module" src="/v/da8ae09678/play/settings-boot.js"></script>
+  <script src="/v/da8ae09678/play/collection-shell.js"></script>
+  <link rel="stylesheet" href="/v/da8ae09678/play/appearance.css">
+  <link rel="stylesheet" href="/v/da8ae09678/play/collection-shell.css">
+  <link rel="stylesheet" href="/v/da8ae09678/play/blog.css">
+  <link rel="stylesheet" href="/v/da8ae09678/play/level-end.css">
+  <link rel="stylesheet" href="/v/da8ae09678/play/desktop-read.css">
+  <link rel="stylesheet" href="/v/da8ae09678/play/compact.css">
   <!-- Ziggle sharing -->
   <meta property="og:title" content="Seventeen clues, 800 processor-years: the hunt for the smallest Sudoku — Ziggle blog">
   <meta property="og:description" content="How few numbers can a Sudoku start with and still have only one solution? Proving the answer took one of the biggest puzzle searches ever run.">
@@ -69,12 +69,12 @@
 <h2 id="why-you-cannot-go-lower-than-eight-digits">Why you cannot go lower than eight digits</h2>
 <p>Before any supercomputer, there is a short argument that a proper Sudoku must show at least <strong>eight of the nine digits</strong><sup class="cite"><a href="#ref-3" aria-label="Reference 3">[3]</a></sup>. Suppose two digits, say 3 and 7, appeared nowhere among the clues. Then swap every 3 for a 7 and every 7 for a 3 throughout a finished solution. Every row, column and box still holds each digit once, and no clue is disturbed, so the puzzle would have a second solution. The same reasoning for the general <em>n</em>² × <em>n</em>² grid gives at least <em>n</em>² − 1 different digits. It is a floor of 8 for the rule that has to be satisfied before the hard question even starts, and it makes the actual answer of 17 look large.</p>
 <h2 id="how-many-sudoku-grids-are-there">How many Sudoku grids are there?</h2>
-<p>The number of filled grids is <strong>6,670,903,752,021,072,936,960</strong><sup class="cite"><a href="#ref-3" aria-label="Reference 3">[3]</a></sup>, about 6.671 × 10<sup>21</sup>. That is a pleasing round figure to say: more than six sextillion. Most of them are the same grid in disguise. There is a group of moves that keep a grid valid: shuffling rows within a band, columns within a stack, swapping the bands or stacks, reflecting the grid, and relabelling the digits. The count of those moves is built up from small pieces:</p>
-<figure class="fig"><table class="data"><caption>How the Sudoku symmetry group is counted (computed from the Wikipedia derivation)</caption><thead><tr><th scope="col">Step</th><th scope="col">Count</th></tr></thead><tbody><tr><th scope="row">Row shuffles: 3! to the fourth power</th><td>1,296</td></tr><tr><th scope="row">Rows and columns together, with transposing</th><td>3,359,232</td></tr><tr><th scope="row">Relabelling the digits (9!)</th><td>362,880</td></tr><tr><th scope="row">All the moves together</th><td>1,218,998,108,160</td></tr></tbody></table><figcaption>Dividing the number of grids by the full group gives 5,472,447,994, close to the 5,472,730,538 “essentially different” grids (not exactly equal, because a few grids are unchanged by some moves).</figcaption></figure>
-<p>Counting the grids that cannot be told apart this way gives <strong>5,472,730,538</strong> essentially different solutions<sup class="cite"><a href="#ref-3" aria-label="Reference 3">[3]</a></sup>, a result first computed by Russell and Jarvis in 2005. That is the size of the world the search was organised around: about 5.5 billion grids that are genuinely different, not 6.7 sextillion. (The search was announced in 2012, and the paper appeared in 2014.)</p>
+<p>The number of filled grids is <strong>6,670,903,752,021,072,936,960</strong><sup class="cite"><a href="#ref-3" aria-label="Reference 3">[3]</a></sup>, about 6.671 × 10<sup>21</sup>. That is a pleasing round figure to say: more than six sextillion. Most of them are the same grid in disguise. There is a group of moves that keep a grid valid: shuffling rows within a band, columns within a stack, swapping the bands or stacks, reflecting the grid, and relabeling the digits. The count of those moves is built up from small pieces:</p>
+<figure class="fig"><table class="data"><caption>How the Sudoku symmetry group is counted (computed from the Wikipedia derivation)</caption><thead><tr><th scope="col">Step</th><th scope="col">Count</th></tr></thead><tbody><tr><th scope="row">Row shuffles: 3! to the fourth power</th><td>1,296</td></tr><tr><th scope="row">Rows and columns together, with transposing</th><td>3,359,232</td></tr><tr><th scope="row">Relabeling the digits (9!)</th><td>362,880</td></tr><tr><th scope="row">All the moves together</th><td>1,218,998,108,160</td></tr></tbody></table><figcaption>Dividing the number of grids by the full group gives 5,472,447,994, close to the 5,472,730,538 “essentially different” grids (not exactly equal, because a few grids are unchanged by some moves).</figcaption></figure>
+<p>Counting the grids that cannot be told apart this way gives <strong>5,472,730,538</strong> essentially different solutions<sup class="cite"><a href="#ref-3" aria-label="Reference 3">[3]</a></sup>, a result first computed by Russell and Jarvis in 2005. That is the size of the world the search was organized around: about 5.5 billion grids that are genuinely different, not 6.7 sextillion. (The search was announced in 2012, and the paper appeared in 2014.)</p>
 <h2 id="almost-no-grid-is-symmetric">Almost no grid is symmetric</h2>
 <p>Some grids map onto themselves under some of these moves. There are 26 kinds of such symmetry in all, but they occur in only about <strong>0.005%</strong> of filled grids<sup class="cite"><a href="#ref-3" aria-label="Reference 3">[3]</a></sup>. Symmetric <em>puzzles</em> are also constrained: the fewest clues in a Sudoku with 180° rotational symmetry is believed to be 18, one more than the unconstrained minimum of 17, though that is a belief and not a proof.</p>
-<aside class="twist"><strong>The twist</strong><p>Sudoku has a deeper identity as a famous problem. It can be written as colouring the 81 cells of a graph with nine colours, or as an exact-cover problem with 324 conditions to satisfy (every cell filled, and every digit placed once in each row, column and box). Setting a good puzzle is closely related to a problem called ANOTHER SOLUTION, which asks whether a second solution exists, and that problem is complete in its class. The puzzle you solve in five minutes belongs to a family that mathematicians study in earnest.</p></aside>
+<aside class="twist"><strong>The twist</strong><p>Sudoku has a deeper identity as a famous problem. It can be written as coloring the 81 cells of a graph with nine colors, or as an exact-cover problem with 324 conditions to satisfy (every cell filled, and every digit placed once in each row, column and box). Setting a good puzzle is closely related to a problem called ANOTHER SOLUTION, which asks whether a second solution exists, and that problem is complete in its class. The puzzle you solve in five minutes belongs to a family that mathematicians study in earnest.</p></aside>
 <!--/more-->
 <aside class="rabbit" aria-label="Go further"><p class="rabbit-title">Go down the rabbit hole</p><ul><li><a href="https://en.wikipedia.org/wiki/Mathematics_of_Sudoku" rel="noopener noreferrer">Mathematics of Sudoku, Wikipedia</a> <span>(the grid counts and the clue question)</span></li><li><a href="https://arxiv.org/abs/1201.0749" rel="noopener noreferrer">The paper on arXiv</a> <span>(free to read in full)</span></li><li><a href="https://mathworld.wolfram.com/Sudoku.html" rel="noopener noreferrer">Sudoku, MathWorld</a> <span>(more of the mathematics)</span></li></ul></aside>
 </div>
@@ -86,6 +86,6 @@
     <aside class="ad-slot ad-banner" data-ad-slot="banner" aria-label="From Ziggle"></aside>
   </main>
   <footer class="blog-footer"><a class="footer-motto" href="/"><img src="/play/art/still/ziggle.svg" alt="" width="28" height="28"><img class="brand-wordmark" src="/play/wordmark.svg" alt="Ziggle" width="83" height="28"></a><span class="legal-links"><a href="/play/blog.html">Blog</a><a href="/about.html">About</a><a href="/about.html#credits">Credits</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/accessibility.html">Accessibility</a></span><span class="footer-note" hidden><span>Progress saves in this browser</span></span><small>© 2026 AjnaCS · v1.0</small></footer>
-  <script src="/v/acc1383701/play/blog-post.js" defer></script>
+  <script src="/v/da8ae09678/play/blog-post.js" defer></script>
 </body>
 </html>

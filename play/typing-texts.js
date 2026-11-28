@@ -23,7 +23,7 @@ export const SENTENCES = Object.freeze([
   'Never trust a squirrel that looks you straight in the eye.',
   'The bus was late, so we invented a dance to pass the time.',
   'Each mistake is just the cube telling you where to look next.',
-  'He alphabetised his spice rack and then could not find the salt.',
+  'He alphabetized his spice rack and then could not find the salt.',
   'The best ideas arrive in the shower, far away from any pen.',
   'Two ducks argued over a crust of bread until a third duck took it.',
   'Our holiday photos are mostly blurry pictures of excellent sandwiches.',
@@ -36,7 +36,7 @@ export const SENTENCES = Object.freeze([
   'I meant to read one chapter, and suddenly it was two in the morning.',
   'Puzzles are tiny adventures that fit neatly inside a lunch break.',
   'The hiking trail promised a view and delivered a very steep staircase.',
-  'My neighbour waves at everyone, including the postbox.',
+  'My neighbor waves at everyone, including the postbox.',
   'The cookies were for the party, but the party started early in the kitchen.',
   'A curious mind is the best travel companion you can pack.',
   'The juggler dropped one ball, bowed, and got the biggest cheer of the night.',
@@ -44,7 +44,7 @@ export const SENTENCES = Object.freeze([
   'Five quiet minutes of focus can beat an hour of busy scrolling.',
   'The goalkeeper sneezed at the exact wrong moment.',
   'We followed the recipe exactly and still made something mysterious.',
-  'Jazz musicians practise scales for years so they can sound effortless.',
+  'Jazz musicians practice scales for years so they can sound effortless.',
   'Keep your fingers relaxed, your eyes on the screen, and your shoulders down.',
 ]);
 

@@ -35,7 +35,7 @@ export function mountCube(host, { onMove = () => {}, label = 'Virtual cube' } = 
 
   function describe() {
     const faces = ['U', 'F', 'R', 'B', 'L', 'D'].map(f => `${{ U: 'Top', F: 'Front', R: 'Right', B: 'Back', L: 'Left', D: 'Bottom' }[f]}: ${faceGrid(cube, f).map(r => r.map(c => COLOR_NAMES[c]).join(' ')).join(', ')}`);
-    wrap.setAttribute('aria-label', `${label}, ${cube.n} by ${cube.n}. Type U D L R F B to turn a face (Shift for anticlockwise), M E S for slices, X Y Z to turn the whole cube.`);
+    wrap.setAttribute('aria-label', `${label}, ${cube.n} by ${cube.n}. Type U D L R F B to turn a face (Shift for counterclockwise), M E S for slices, X Y Z to turn the whole cube.`);
     said.textContent = faces.join('. ');
   }
   function build() {

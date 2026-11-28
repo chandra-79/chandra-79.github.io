@@ -51,7 +51,7 @@ function todayCard() {
   return el('section', { class: `today-card${lit ? ' lit' : ''}`, 'aria-label': 'Today’s word' },
     el('span', { class: 'atlas-kicker', text: 'TODAY’S WORD' }), el('h3', { text: word }),
     el('p', { text: todayEntry.def.charAt(0).toUpperCase() + todayEntry.def.slice(1) + '.' }),
-    el('div', { class: 'actions-row' }, button, el('a', { class: 'today-link', href: '/play/vocab.html', text: 'Practise it in Word Builder' })),
+    el('div', { class: 'actions-row' }, button, el('a', { class: 'today-link', href: '/play/vocab.html', text: 'Practice it in Word Builder' })),
     lit ? null : el('p', { class: 'note', text: 'Light it up to add it to your map. A new word arrives at midnight.' }));
 }
 function lightToday() {

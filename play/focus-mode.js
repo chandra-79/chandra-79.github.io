@@ -20,7 +20,7 @@ if (bar) {
   mark.href = '/'; mark.className = 'bar-brand'; mark.setAttribute('aria-label', 'Ziggle home'); logo.src = '/play/art/still/ziggle.svg'; logo.alt = ''; logo.width = logo.height = 38; mark.append(logo);
   Object.assign(mark.style, { display: 'none', flex: 'none', alignItems: 'center', marginRight: '8px' }); bar.prepend(mark);
   let leftFullScreen = false;
-  // Less on screen while you play (2.61): maximised, the level and puzzle pickers and the daily route move into More (the drawer), and come
+  // Less on screen while you play (2.61): maximized, the level and puzzle pickers and the daily route move into More (the drawer), and come
   // back when the header is shown again. They are moved, not copied, so every button keeps working.
   // 2.77: Arrow Escape keeps only hearts, Paths and Hint by the board; its level picker, Restart, Style, Fit and Grid wait under More.
   const STOW = '.word-shell .puzzle-settings,.sudoku-main .puzzle-controls,#daily-route,.game-shell .game-heading,.game-shell .board-zoom-controls,.game-shell #grid-button,.game-shell .game-panel>.tools';

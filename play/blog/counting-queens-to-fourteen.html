@@ -14,16 +14,16 @@
   <link rel="icon" type="image/svg+xml" href="/play/logo.svg">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/play/icons/apple-touch-icon.png">
-  <script type="module" src="/v/acc1383701/play/hub.js"></script>
-  <script src="/v/acc1383701/play/appearance.js"></script>
-  <script type="module" src="/v/acc1383701/play/settings-boot.js"></script>
-  <script src="/v/acc1383701/play/collection-shell.js"></script>
-  <link rel="stylesheet" href="/v/acc1383701/play/appearance.css">
-  <link rel="stylesheet" href="/v/acc1383701/play/collection-shell.css">
-  <link rel="stylesheet" href="/v/acc1383701/play/blog.css">
-  <link rel="stylesheet" href="/v/acc1383701/play/level-end.css">
-  <link rel="stylesheet" href="/v/acc1383701/play/desktop-read.css">
-  <link rel="stylesheet" href="/v/acc1383701/play/compact.css">
+  <script type="module" src="/v/da8ae09678/play/hub.js"></script>
+  <script src="/v/da8ae09678/play/appearance.js"></script>
+  <script type="module" src="/v/da8ae09678/play/settings-boot.js"></script>
+  <script src="/v/da8ae09678/play/collection-shell.js"></script>
+  <link rel="stylesheet" href="/v/da8ae09678/play/appearance.css">
+  <link rel="stylesheet" href="/v/da8ae09678/play/collection-shell.css">
+  <link rel="stylesheet" href="/v/da8ae09678/play/blog.css">
+  <link rel="stylesheet" href="/v/da8ae09678/play/level-end.css">
+  <link rel="stylesheet" href="/v/da8ae09678/play/desktop-read.css">
+  <link rel="stylesheet" href="/v/da8ae09678/play/compact.css">
   <!-- Ziggle sharing -->
   <meta property="og:title" content="Counting queens up to 14: the sequence, its ratios and a formula that is far off — Ziggle blog">
   <meta property="og:description" content="We counted every n-queens solution up to a 14 × 14 board. The numbers climb about fivefold per step, and the formula for large boards says something else for small ones.">
@@ -80,7 +80,7 @@
 <h2 id="the-large-n-law-tested-at-every-size">The large-n law, tested at every size</h2>
 <p>In 2021 Michael Simkin proved that the count is about (0.143 n)<sup>n</sup>. More precisely, it is (n e<sup>−α</sup>)<sup>n</sup> where the constant α lies between 1.939 and 1.945, which makes e<sup>−α</sup> about 0.143.
 <figure class="fig"><table class="data"><caption>The count against the formula, and the base it implies</caption><thead><tr><th scope="col">n</th><th scope="col">True count</th><th scope="col">(0.143 n)^n</th><th scope="col">True ÷ formula</th><th scope="col">True count^(1/n) ÷ n</th></tr></thead><tbody><tr><th scope="row">8</th><td>92</td><td>2.93e+0</td><td>31.4</td><td>0.220</td></tr><tr><th scope="row">12</th><td>14,200</td><td>6.52e+2</td><td>21.8</td><td>0.185</td></tr><tr><th scope="row">16</th><td>14,772,512</td><td>5.64e+5</td><td>26.2</td><td>0.175</td></tr><tr><th scope="row">20</th><td>39,029,188,884</td><td>1.34e+9</td><td>29.1</td><td>0.169</td></tr><tr><th scope="row">24</th><td>227,514,171,973,736</td><td>7.13e+12</td><td>31.9</td><td>0.165</td></tr><tr><th scope="row">27</th><td>234,907,967,154,122,528</td><td>6.93e+15</td><td>33.9</td><td>0.163</td></tr></tbody></table><figcaption>Computed. The last column is the base the true count implies; Simkin’s law says it settles at about 0.143.</figcaption></figure>
-<p>The last column shows why the formula is far out at small sizes: the implied base is 0.220 at n = 8, 0.178 at 14, 0.163 at 27, and falling slowly towards 0.143. Even at the edge of what has been counted the formula is about 34 times too low.
+<p>The last column shows why the formula is far out at small sizes: the implied base is 0.220 at n = 8, 0.178 at 14, 0.163 at 27, and falling slowly toward 0.143. Even at the edge of what has been counted the formula is about 34 times too low.
 <h2 id="one-solution-without-any-search">One solution without any search</h2>
 <p>Solutions exist for every board except 2 × 2 and 3 × 3. For any n of 4 or more, the article gives a recipe that needs no search. Write the even numbers up to n, then the odd numbers; if n leaves remainder 2 on division by 6, swap 1 and 3 in the odd list and move 5 to the end; if it leaves remainder 3, move 2 to the end of the evens and 1 and 3 to the end of the odds. Put the queen in each column at the listed row. For n = 8 it gives 2, 4, 6, 8, 3, 1, 7, 5. We ran the recipe for every n from 4 to 200 and checked every pair of queens: all 197 placements are valid (computed).
 <h2 id="cousins-of-the-puzzle">Cousins of the puzzle</h2>
@@ -102,6 +102,6 @@
     <aside class="ad-slot ad-banner" data-ad-slot="banner" aria-label="From Ziggle"></aside>
   </main>
   <footer class="blog-footer"><a class="footer-motto" href="/"><img src="/play/art/still/ziggle.svg" alt="" width="28" height="28"><img class="brand-wordmark" src="/play/wordmark.svg" alt="Ziggle" width="83" height="28"></a><span class="legal-links"><a href="/play/blog.html">Blog</a><a href="/about.html">About</a><a href="/about.html#credits">Credits</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/accessibility.html">Accessibility</a></span><span class="footer-note" hidden><span>Progress saves in this browser</span></span><small>© 2026 AjnaCS · v1.0</small></footer>
-  <script src="/v/acc1383701/play/blog-post.js" defer></script>
+  <script src="/v/da8ae09678/play/blog-post.js" defer></script>
 </body>
 </html>

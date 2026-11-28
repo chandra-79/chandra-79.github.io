@@ -33,7 +33,7 @@ export const LAST_NAMES = Object.freeze(`Abara Adler Banks Barros Bello Brandt C
 export const EVENTS = Object.freeze([
   'A penguin opens a bakery', 'The first sock with three toes is knitted', 'A town paints every door yellow', 'Giraffes learn to tap dance', 'The moon gets its own postcode',
   'A pirate returns all the treasure', 'Pancakes are declared a national flag', 'A dragon wins a spelling bee', 'The world’s longest sandwich is eaten by ants', 'A clock starts running backwards',
-  'Snowmen go on strike', 'A cat is elected harbour master', 'The first bicycle built for twelve', 'A lighthouse falls in love with a ship', 'Dolphins publish a newspaper',
+  'Snowmen go on strike', 'A cat is elected harbor master', 'The first bicycle built for twelve', 'A lighthouse falls in love with a ship', 'Dolphins publish a newspaper',
   'A volcano erupts with popcorn', 'Every umbrella in the city turns inside out', 'A king trades his crown for a kite', 'A library lends out thunderstorms', 'Tortoises win a relay race',
   'A wizard forgets his own name', 'Bees invent a new dance', 'A balloon carries a piano across the sea', 'The first underwater orchestra plays', 'A rainbow appears at midnight',
   'Robots learn to knit scarves', 'A village swaps its church bell for a gong', 'A goat climbs the tallest tower', 'Owls open a night school', 'A cheese wheel rolls into the history books',

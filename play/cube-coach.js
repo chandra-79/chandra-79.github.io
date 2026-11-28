@@ -12,7 +12,7 @@ const key = pos => pos.join(',');
 const COLOR_WORD = { W: 'white', Y: 'yellow', R: 'red', O: 'orange', B: 'blue', G: 'green' };
 const FACE_WORD = { U: 'top', D: 'bottom', F: 'front', B: 'back', R: 'right', L: 'left' };
 
-/** Which face each centre colour is on (3×3). */
+/** Which face each center color is on (3×3). */
 export function centres(cube) {
   const out = {};
   for (const s of cube.stickers) if (s.pos.filter(v => v !== 0).length === 1) out[s.color] = faceAt(s.normal);
@@ -24,12 +24,12 @@ function pieces(cube) {
   for (const s of cube.stickers) { const k = key(s.pos); if (!map.has(k)) map.set(k, []); map.get(k).push(s); }
   return [...map.values()];
 }
-/** A piece is home when every sticker faces the centre of its own colour. */
+/** A piece is home when every sticker faces the center of its own color. */
 const home = (piece, at) => piece.every(s => same(s.normal, NORMAL[at[s.color]]));
 const colours = piece => piece.map(s => s.color);
 
 // ---- The beginner steps, measured -----------------------------------------------------------------------
-/** The colour on the bottom and top centres. */
+/** The color on the bottom and top centers. */
 const ends = at => ({ down: Object.keys(at).find(c => at[c] === 'D'), up: Object.keys(at).find(c => at[c] === 'U') });
 function groups(cube, at) {
   const { down, up } = ends(at), all = pieces(cube);
@@ -171,7 +171,7 @@ export function coach(cube) {
   if (stage === null) return null;
   if (stage === -1) {
     const turnTo = ['x2', "x'", 'x', 'z', "z'"].find(r => centres(apply(clone(cube), r)).W === 'D');
-    return { stage, name: 'Hold white underneath', progress: '', moves: turnTo, why: 'Every step here is told with the white centre on the bottom and yellow on top.', text: `Turn the whole cube so the white centre is on the bottom: ${turnTo}.` };
+    return { stage, name: 'Hold white underneath', progress: '', moves: turnTo, why: 'Every step here is told with the white center on the bottom and yellow on top.', text: `Turn the whole cube so the white center is on the bottom: ${turnTo}.` };
   }
   if (stage === 7) return { stage, name: 'Solved', progress: '', moves: '', why: '', text: 'Solved! Nicely done.' };
   const step = STEPS[stage], m = measure(cube);

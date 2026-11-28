@@ -6,7 +6,7 @@ export const PROMOS = [
   { href: '/play/weaver.html', title: 'Word Cloud', line: 'Flip the clue clouds and type the hidden word.', art: '☁️', go: 'Play' },
   { href: '/play/lock.html', title: 'Letter Lock', line: 'Crack today’s five-letter lock in six tries.', art: '🔐', go: 'Play' },
   { href: '/play/index.html', title: 'Arrow escape', line: 'Send every arrow out the way it points.', art: '➡️', go: 'Play' },
-  { href: '/play/twists.html', title: 'Arrow Escape: Twist boards', line: 'Two-headed arrows, one-way tiles and colour gates.', art: '🔀', go: 'Play' },
+  { href: '/play/twists.html', title: 'Arrow Escape: Twist boards', line: 'Two-headed arrows, one-way tiles and color gates.', art: '🔀', go: 'Play' },
   { href: '/play/memory.html', title: 'Memory Mischief', line: 'Six friends, a sneaky shuffle. Who went where?', art: '✨', go: 'Play' },
   { href: '/play/sudoku.html', title: 'Sudoku', line: 'Classic, Addoku, diagonal, mini and even-or-odd.', art: '🔢', go: 'Play' },
   { href: '/play/sums.html', title: 'Sum Spark', line: 'Chain number tiles to hit today’s three targets.', art: '➕', go: 'Play' },
@@ -21,7 +21,7 @@ export const PROMOS = [
 // Blog posts that go with each game (2.6.1): under a game, the banner can show the posts about that game.
 const POSTS = {
   'what-word-games-train': ['What word games are really training', '🔤'], 'tip-of-the-tongue': ['It’s on the tip of my tongue', '👅'],
-  'the-unfinished-crossword': ['Why the unfinished crossword nags you', '✏️'], 'the-maths-of-a-good-guess': ['Letter Lock and the maths of a good guess', '🔐'],
+  'the-unfinished-crossword': ['Why the unfinished crossword nags you', '✏️'], 'the-maths-of-a-good-guess': ['Letter Lock and the math of a good guess', '🔐'],
   'the-next-obvious-move': ['Sudoku, arrows and the joy of the next obvious move', '🔢'], 'what-chess-masters-see': ['What chess masters see that you don’t (yet)', '♟️'],
   'the-forgetting-curve': ['The forgetting curve is real, and it’s beatable', '📉'], 'the-memory-palace': ['The 2,500-year-old memory trick that still works', '🏛️'],
   'the-85-percent-sweet-spot': ['The sweet spot: getting it right about 85% of the time', '🎯'], 'the-hard-way-works': ['Why the hard way feels worse and works better', '🧗'],
