@@ -24,10 +24,10 @@ export const LEVELS = Object.freeze([
   { n: 16, name: 'Flags of Oceania', flags: ['Oceania'], modes: ['flag', 'country', 'capital'], blurb: 'Australia, New Zealand and the Pacific island countries.' },
   { n: 13, name: 'Flags of islands and territories', flags: ['Europe', 'Africa', 'Asia', 'North America', 'South America', 'Oceania', ''], territories: 'only', modes: ['flag', 'country'], blurb: 'Greenland, Bermuda, Hong Kong and other places with a flag of their own.' },
   { n: 9, name: 'Flags of the world', flags: ['Europe', 'Africa', 'Asia', 'North America', 'South America', 'Oceania', ''], modes: ['flag', 'country', 'capital'], blurb: 'Every country’s flag from every continent, mixed together.' },
-  { n: 6, name: 'Codes and sequences', groups: ['smileys-emotion', 'animals-nature', 'food-drink', 'people-body'], modes: ['code', 'build'], blurb: 'Every emoji has a number, and some are built from others.' },
+  { n: 6, name: 'Emoji built from others', groups: ['smileys-emotion', 'animals-nature', 'food-drink', 'people-body'], modes: ['build'], blurb: 'Some emoji are glued together from two or three others.' },
   { n: 7, name: 'Emoji history', groups: ['smileys-emotion', 'people-body', 'animals-nature', 'food-drink', 'objects'], modes: ['first'], blurb: 'Which arrived first? From the 2010 originals to this year’s newcomers.' },
   { n: 8, name: 'Symbols, arrows and math', symbols: true, modes: ['symbol'], blurb: 'Arrows, math, money, music and keyboard symbols, by their Unicode names.' },
-  { n: 10, name: 'Mastery', groups: ['smileys-emotion', 'people-body', 'animals-nature', 'food-drink', 'travel-places', 'activities', 'objects', 'symbols'], flags: ['Europe', 'Africa', 'Asia', 'North America', 'South America', 'Oceania', ''], symbols: true, territories: 'too', modes: ['name', 'pick', 'code', 'build', 'first', 'flag', 'capital', 'symbol'], blurb: 'Anything at all, in any order.' },
+  { n: 10, name: 'Mastery', groups: ['smileys-emotion', 'people-body', 'animals-nature', 'food-drink', 'travel-places', 'activities', 'objects', 'symbols'], flags: ['Europe', 'Africa', 'Asia', 'North America', 'South America', 'Oceania', ''], symbols: true, territories: 'too', modes: ['name', 'pick', 'build', 'first', 'flag', 'capital', 'symbol'], blurb: 'Anything at all, in any order.' },
 ]);
 /** A level by the number it is saved under; an unknown number gives the first level. */
 export const levelInfo = n => LEVELS.find(level => level.n === n) || LEVELS[0];
@@ -60,6 +60,15 @@ function distractors(answer, pool, near, random, count = 3, same = (a, b) => a =
 /** An emoji record: [emoji, name, hexcode, version, subgroup]. */
 export const emojiId = record => `e:${record[2]}`;
 export const codeLabel = hex => hex.split('-').filter(part => part !== 'FE0F').map(part => `U+${part}`).join(' ');
+/** A flag emoji's code points (2.95): two regional-indicator letters, or for England, Scotland and Wales a black flag
+ *  with hidden tag letters. Same hyphenated form as an emoji record's hexcode. */
+export function flagHex(code) {
+  if (/^[A-Z]{2}$/.test(code)) return [...code].map(ch => (0x1F1E6 + ch.charCodeAt(0) - 65).toString(16).toUpperCase()).join('-');
+  return ['1F3F4', ...[...code.replace('-', '').toLowerCase()].map(ch => (0xE0000 + ch.charCodeAt(0)).toString(16).toUpperCase()), 'E007F'].join('-');
+}
+export const flagEmoji = code => String.fromCodePoint(...flagHex(code).split('-').map(part => parseInt(part, 16)));
+/** The same character written for a web page, e.g. &#x1F600; (keeps FE0F so the colour picture shows). */
+export const htmlCode = hex => hex.split('-').map(part => `&#x${part};`).join('');
 export const isSequence = record => record[2].includes('200D');
 /** The emoji a ZWJ sequence is built from, as characters. */
 export function sequenceParts(record) {
@@ -71,12 +80,12 @@ export function sequenceParts(record) {
 function nameQuestion(record, pool, random) {
   const others = distractors(record, pool, item => item[4] === record[4], random, 3, (a, b) => a[1] === b[1]);
   const options = shuffle([record, ...others], random);
-  return { id: emojiId(record), mode: 'name', prompt: { kind: 'emoji', value: record[0] }, question: 'What is this emoji called?', options: options.map(item => ({ kind: 'text', value: item[1] })), answer: options.indexOf(record), explain: `${record[0]} ${record[1]} · ${codeLabel(record[2])} · ${versionLabel(record[3])}` };
+  return { id: emojiId(record), mode: 'name', prompt: { kind: 'emoji', value: record[0] }, question: 'What is this emoji called?', options: options.map(item => ({ kind: 'text', value: item[1] })), answer: options.indexOf(record), explain: `${record[0]} ${record[1]} · ${versionLabel(record[3])}` };
 }
 function pickQuestion(record, pool, random) {
   const others = distractors(record, pool, item => item[4] === record[4], random, 3, (a, b) => a[0] === b[0]);
   const options = shuffle([record, ...others], random);
-  return { id: emojiId(record), mode: 'pick', prompt: { kind: 'text', value: record[1] }, question: 'Which emoji is this?', options: options.map(item => ({ kind: 'emoji', value: item[0], label: `Option: ${item[1]}` })), answer: options.indexOf(record), explain: `${record[0]} ${record[1]} · ${codeLabel(record[2])}` };
+  return { id: emojiId(record), mode: 'pick', prompt: { kind: 'text', value: record[1] }, question: 'Which emoji is this?', options: options.map(item => ({ kind: 'emoji', value: item[0], label: `Option: ${item[1]}` })), answer: options.indexOf(record), explain: `${record[0]} ${record[1]}.` };
 }
 function codeQuestion(record, pool, random) {
   const others = distractors(record, pool, item => item[4] === record[4], random, 3, (a, b) => a[0] === b[0]);
@@ -101,7 +110,7 @@ function buildQuestion(record, pool, random) {
   }
   const correct = parts.join(' + ');
   const options = shuffle([correct, ...wrongs], random);
-  return { id: `${emojiId(record)}:build`, mode: 'build', prompt: { kind: 'emoji', value: record[0] }, question: `Which emoji are joined to make ${record[1]}?`, options: options.map(value => ({ kind: 'emoji-text', value })), answer: options.indexOf(correct), explain: `${record[0]} is ${correct}, glued with invisible zero-width joiners (U+200D).` };
+  return { id: `${emojiId(record)}:build`, mode: 'build', prompt: { kind: 'emoji', value: record[0] }, question: `Which emoji are joined to make ${record[1]}?`, options: options.map(value => ({ kind: 'emoji-text', value })), answer: options.indexOf(correct), explain: `${record[0]} is ${correct}, glued together with invisible joiners.` };
 }
 function firstQuestion(pool, random) {
   for (let tries = 0; tries < 50; tries++) {
@@ -134,7 +143,7 @@ function flagQuestion(flag, flags, random, mode) {
 function symbolQuestion(symbol, symbols, random) {
   const others = distractors(symbol, symbols, item => item[3] === symbol[3], random, 3, (a, b) => a[0] === b[0]);
   const options = shuffle([symbol, ...others], random);
-  return { id: `s:${symbol[2]}`, mode: 'symbol', prompt: { kind: 'text', value: symbol[1] }, question: 'Which symbol has this Unicode name?', options: options.map(item => ({ kind: 'symbol', value: item[0], label: `Option: ${item[1]}` })), answer: options.indexOf(symbol), explain: `${symbol[0]} is ${symbol[1]}, U+${symbol[2]} (${symbol[3].toLowerCase()}).` };
+  return { id: `s:${symbol[2]}`, mode: 'symbol', prompt: { kind: 'text', value: symbol[1] }, question: 'Which symbol has this Unicode name?', options: options.map(item => ({ kind: 'symbol', value: item[0], label: `Option: ${item[1]}` })), answer: options.indexOf(symbol), explain: `${symbol[0]} is ${symbol[1]} (${symbol[3].toLowerCase()}).` };
 }
 
 /**
@@ -179,11 +188,13 @@ export function buildRound(n, data, { seed = 1, count = ROUND, review = [], revi
 }
 function reviewQuestion(id, info, data, records, flags, symbols, random) {
   const [kind, code, mode] = id.split(':');
-  if (kind === 'e') { const record = records.find(item => item[2] === code); if (!record) return null; if (mode === 'code') return codeQuestion(record, records, random); return info.modes.includes('pick') && random() < 0.5 ? pickQuestion(record, records, random) : info.modes.includes('name') ? nameQuestion(record, records, random) : null; }
+  if (kind === 'e') { const record = records.find(item => item[2] === code); if (!record) return null; if (mode === 'code') return null; return info.modes.includes('pick') && random() < 0.5 ? pickQuestion(record, records, random) : info.modes.includes('name') ? nameQuestion(record, records, random) : null; }
   if (kind === 'f') { const flag = flags.find(item => item.code === code); return flag ? flagQuestion(flag, flags, random, mode || 'flag') : null; }
   if (kind === 's') { const symbol = symbols.find(item => item[2] === code); return symbol ? symbolQuestion(symbol, symbols, random) : null; }
   return null;
 }
+// 2.95: the quiz never gives the Unicode away. No level asks code questions any more; old
+// code cards are left in saves (never dropped) but are not asked again. Codes live in Browse only.
 /** Modes whose answers feed spaced review (the others are one-off puzzles about an emoji). */
 export const CARD_MODES = Object.freeze(['name', 'pick', 'code', 'flag', 'country', 'capital', 'symbol']);
 /** A stable number for a date, so the Daily 10 is the same for everyone. */

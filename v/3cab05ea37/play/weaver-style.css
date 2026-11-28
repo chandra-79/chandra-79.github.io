@@ -343,3 +343,25 @@ html[data-cloud-keys][data-play-focus] body .sparks-meter span{clip:rect(0 0 0 0
 html[data-cloud-keys][data-play-focus] body .sparks-meter:before{content:"✦";color:var(--accent);font-size:16px}
 }
 @media (width<=650px) and (orientation:portrait) and (height<=660px){.weave-keys{gap:3px;margin-top:4px}.weave-keys .key-row{gap:3px}.weave-keys .key{min-height:38px}html[data-cloud-keys][data-play-focus]:not([data-play-keyboard]) body #weave-sky{padding-block:6px!important;gap:6px 10px!important}html[data-cloud-keys][data-play-focus] body .weave-tools{margin-top:4px!important}}
+
+/* 2.96: phones held sideways type with Ziggle's letter keys: the sky (two columns, the word cloud in the middle) on the left, the keys,
+   hint buttons and sparks on the right. The category moves into the word cloud's title, so the row above the sky is put away. */
+@media (max-height:520px) and (orientation:landscape) and (min-width:651px){
+html[data-play-focus][data-cloud-keys] body .weave-card{grid-template-columns:minmax(0,1fr) minmax(290px,46%)!important;grid-template-rows:auto auto auto minmax(0,1fr)!important;align-items:start!important;gap:6px 12px!important}
+html[data-play-focus][data-cloud-keys] body .weave-top{display:none!important}
+html[data-play-focus][data-cloud-keys] body #weave-sky{grid-area:1/1/span 5!important;align-self:stretch!important;grid-template-columns:1fr 1fr!important;align-content:space-evenly!important;gap:6px 8px!important;padding:8px 10px!important}
+html[data-play-focus][data-cloud-keys] body #weave-sky #weave-form{grid-area:2/1/auto/-1!important;padding:8px 12px!important}
+html[data-play-focus][data-cloud-keys] body #weave-sky .cloud.slot-0{grid-area:1/1/auto/-1!important}
+html[data-play-focus][data-cloud-keys] body #weave-sky .cloud.slot-1{grid-area:3/1!important}
+html[data-play-focus][data-cloud-keys] body #weave-sky .cloud.slot-2{grid-area:3/2!important}
+html[data-play-focus][data-cloud-keys] body #weave-sky .cloud.slot-3{grid-area:4/1!important}
+html[data-play-focus][data-cloud-keys] body #weave-sky .cloud.slot-4{grid-area:4/2!important}
+html[data-play-focus][data-cloud-keys] body #weave-sky .cloud-face{min-height:40px!important;padding:5px 8px!important}
+html[data-play-focus][data-cloud-keys] body .weave-keys{grid-area:2/2!important;width:100%!important;margin:0!important;gap:4px!important}
+html[data-play-focus][data-cloud-keys] body .weave-keys .key-row{gap:3px!important}
+html[data-play-focus][data-cloud-keys] body .weave-keys .key{min-height:36px!important;font-size:14px!important}
+html[data-play-focus][data-cloud-keys] body .weave-card>.weave-message{grid-area:1/2!important;min-height:16px!important}
+html[data-play-focus][data-cloud-keys] body .weave-tools{grid-area:3/2!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important}
+html[data-play-focus][data-cloud-keys] body .weave-tools button{padding:4px!important;font-size:11px!important;min-height:36px!important;line-height:1.15!important}
+html[data-play-focus][data-cloud-keys] body .sparks-meter{grid-area:4/2!important;padding:4px 10px!important;min-height:0!important}
+}
