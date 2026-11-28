@@ -363,7 +363,7 @@ dialog.level-end[open]{animation:none}
 :root[data-motion=calm] dialog.level-end[open]{animation:none}
 .game-bar .bar-help{border:1px solid var(--stroke);background:var(--surface);width:36px;height:36px;color:var(--accent);font:inherit;cursor:pointer;border-radius:50%;flex:none;place-items:center;font-size:17px;font-weight:800;display:grid}
 body>.collection-header,body>footer,body>main,body>main.has-ad-rail{box-sizing:border-box;width:100%!important;max-width:var(--shell)!important;padding-left:var(--shell-pad)!important;padding-right:var(--shell-pad)!important;margin-left:auto!important;margin-right:auto!important}
-body>.collection-header{z-index:60;background:var(--paper);border-image:linear-gradient(var(--paper) calc(100% - 1px),var(--stroke) 0) fill 0/0/0 100vmax;align-items:center;gap:14px;margin-bottom:14px;display:flex;position:sticky;top:0;height:var(--header-h)!important;border:0!important;box-shadow:0 3px 10px -7px var(--relief-shadow);background-color:var(--surface);box-shadow:0 2px 12px var(--shadow)}
+body>.collection-header{z-index:60;background:var(--surface);align-items:center;gap:14px;margin-bottom:14px;display:flex;position:sticky;top:0;height:var(--header-h)!important;border:0!important;box-shadow:0 2px 12px var(--shadow)}
 body>.collection-header .brand{flex:none}
 body>.collection-header .collection-header-actions{flex:none;margin-left:auto}
 body .collection-header .collection-nav{flex:0 auto;align-items:center;gap:4px;min-width:0;border:0!important;width:auto!important;height:auto!important;margin:0 0 0 8px!important;padding:0!important;display:flex!important;position:static!important;overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important}

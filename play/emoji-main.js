@@ -1,5 +1,5 @@
 import { registerHowTo } from './howto-boot.js';
-import { LEVELS, ROUND, CARD_MODES, levelInfo, levelNumber, nextLevel, flagHome, buildRound, passed as roundPassed, dateSeed, codeLabel, versionLabel, isSequence, sequenceParts } from './unicode-engine.js';
+import { LEVELS, ROUND, CARD_MODES, levelInfo, levelNumber, nextLevel, flagHome, buildRound, passed as roundPassed, dateSeed, codeLabel, versionLabel, flagHex, flagEmoji, htmlCode, isSequence, sequenceParts } from './unicode-engine.js';
 import { renderPager } from './pager.js';
 import { newCard, review, dueCards, mastery } from './review-core.js';
 import { flagSvg, artSvg } from './flags.js';
@@ -92,7 +92,8 @@ const roundFlags = questions => questions.flatMap(q => [q.prompt, ...q.options])
 
 // ---- State ---------------------------------------------------------------------------
 let mode = 'level', round = null, roundRequest = 0;
-const dueIds = () => dueCards(Object.values(save.cards), Date.now(), 200).map(card => card.id);
+// Code cards from before 2.95 stay saved but are never asked, so they are not counted as due.
+const dueIds = () => dueCards(Object.values(save.cards).filter(card => !card.id.endsWith(':code')), Date.now(), 200).map(card => card.id);
 
 function setMode(next) {
   roundRequest++;
@@ -381,37 +382,58 @@ async function drawBrowse() {
 }
 let resizeTimer = 0;
 window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { if (mode === 'browse' && pageSize($('browse-grid')) !== browseSize) drawBrowse(); }, 150); });
+// The name card shows each thing’s real codes (2.95): the Unicode code
+// points, the same thing written for a web page, a flag's country code, and a button that copies the emoji itself.
+function codeRow(label, value) {
+  const li = document.createElement('li'); li.className = 'code-row';
+  const code = document.createElement('code'); code.textContent = value;
+  li.append(`${label}: `, code);
+  return li;
+}
 function showDetail(item) {
   const box = $('browse-detail');
   const big = document.createElement('div'); big.className = 'detail-big'; big.setAttribute('aria-hidden', 'true');
   const title = document.createElement('h3');
   const lines = [];
+  let hex = '', char = '';
   if (item.kind === 'flag') {
     const flag = item.flag;
     big.innerHTML = flagPicture(flag); big.classList.add('flag');
     title.textContent = flag.name;
+    hex = flagHex(flag.code); char = flagEmoji(flag.code);
+    lines.push(codeRow(flag.code.length === 2 ? 'Country code' : 'Region code', flag.code));
     if (flag.capital) lines.push(`Capital: ${flag.capital}`);
     if (flag.continent) lines.push(`Continent: ${flag.continent}`); else if (!flag.territory) lines.push('Spans Europe and Asia');
     if (flag.territory) lines.push('Not a country of its own, but it has a flag in Unicode.');
     if (flag.same) lines.push(`It flies the flag of ${flagByCode[flag.same].name}.`);
     if (!shown(flag).art) lines.push(`Shape: ${flag.ratio[0]}:${flag.ratio[1]}`);
     if (flag.note) lines.push(flag.note);
-    lines.push(`As an emoji, this flag is ${flag.code.length === 2 ? `two letters, ${flag.code.split('').join(' + ')}` : 'a black flag with hidden letters'}, which each device draws its own way.`);
+    lines.push(flag.code.length === 2 ? `As an emoji it is two letters, ${flag.code.split('').join(' + ')}, which each device draws its own way.` : 'As an emoji it is a black flag with hidden letters, which each device draws its own way.');
   } else if (item.kind === 'symbol') {
-    const [ch, name, hex, family] = item.symbol;
-    big.textContent = ch;
+    const [ch, name, code, family] = item.symbol;
+    big.textContent = ch; hex = code; char = ch;
     title.textContent = name;
-    lines.push(`U+${hex} · ${family}`, 'A Unicode character, not an emoji: it takes the color of the text around it.');
+    lines.push(family, 'A Unicode character, not an emoji: it takes the color of the text around it.');
   } else {
-    const [ch, name, hex, version, subgroup] = item.record;
-    big.textContent = ch;
+    const [ch, name, code, version, subgroup] = item.record;
+    big.textContent = ch; hex = code; char = ch;
     title.textContent = name;
-    lines.push(codeLabel(hex), versionLabel(version), `Filed under ${SUBGROUPS[subgroup] || 'its group'}`);
+    lines.push(versionLabel(version), `Filed under ${SUBGROUPS[subgroup] || 'its group'}`);
     if (isSequence(item.record)) lines.push(`Built from ${sequenceParts(item.record).join(' + ')} with zero-width joiners.`);
   }
+  lines.splice(item.kind === 'flag' ? 1 : 0, 0, codeRow('Code', codeLabel(hex)), codeRow('HTML', htmlCode(hex)));
   const list = document.createElement('ul');
-  list.replaceChildren(...lines.map(line => Object.assign(document.createElement('li'), { textContent: line })));
-  box.replaceChildren(big, title, list);
+  list.replaceChildren(...lines.map(line => (typeof line === 'string' ? Object.assign(document.createElement('li'), { textContent: line }) : line)));
+  const copy = document.createElement('button');
+  copy.type = 'button'; copy.className = 'detail-copy';
+  copy.textContent = item.kind === 'symbol' ? 'Copy symbol' : 'Copy emoji';
+  const said = document.createElement('span'); said.className = 'detail-said'; said.setAttribute('role', 'status');
+  copy.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(char); said.textContent = 'Copied'; }
+    catch { said.textContent = 'Copy didn’t work here'; }
+  });
+  const tools = document.createElement('div'); tools.className = 'detail-tools'; tools.append(copy, said);
+  box.replaceChildren(big, title, list, tools);
   // On a phone the name card sits under the grid: bring it into view so a tap always shows its answer.
   box.scrollIntoView({ block: 'nearest' });
 }
