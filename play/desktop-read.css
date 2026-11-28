@@ -48,3 +48,4 @@ html body .post+.ad-banner{margin:24px 0 32px}
 .ad-slot.ad-banner .promo{grid-template-columns:44px minmax(0,1fr);align-content:center;gap:10px 12px;display:grid}
 .ad-slot.ad-banner .promo-art{grid-row:1/3;align-self:start}
 .ad-slot.ad-banner .promo-go{grid-column:2;justify-self:start}}
+body>.collection-header::before{content:"";position:absolute;inset:auto 0 100%;height:100vh;background:inherit;pointer-events:none}

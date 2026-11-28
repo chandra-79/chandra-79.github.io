@@ -383,12 +383,12 @@ img.game-art,.game-card img.game-art{object-fit:contain}
 .earlier-close{border:1px solid var(--stroke);background:var(--surface-soft);width:44px;height:44px;color:var(--ink);cursor:pointer;border-radius:50%;flex:none;padding:0;font-size:22px;line-height:1}
 .earlier-dialog .section-lede{margin:0 0 12px}
 .earlier-dialog .archive-links .today-art{border-radius:9px;flex:none}
-@media (width<=650px){.look-back{grid-template-columns:auto minmax(0,1fr);gap:12px 14px;margin-top:20px;padding:14px}
+@media (width<=650px){.look-back{grid-template-columns:minmax(0,1fr);gap:12px 14px;margin-top:20px;padding:14px}
 .look-streak{border:0;grid-column:1/-1;align-items:baseline;gap:4px 8px;padding:0;display:flex;flex-wrap:wrap}
 .look-streak .stat-icon{align-self:center;width:22px;height:22px}
 .look-streak strong{font-size:26px}
 .look-streak-label{font-size:14px}
-.look-back .activity{gap:3px;width:168px}
+.look-back .activity{gap:3px;width:min(100%,264px)}
 .look-count{font-size:19px}
 .look-nudge{font-size:12px}
 .look-text .activity-key{display:none}
