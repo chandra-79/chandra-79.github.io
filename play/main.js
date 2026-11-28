@@ -441,12 +441,12 @@ function win(){
   }saveSession();updateHud();
   {const n=ladder()?.place;if((state.mode==='daily'||state.mode==='climb')&&n&&!n.daily)buildAhead('climb',dateKey(),n.tier,n.index,n.count);else if(state.mode==='levels'||state.mode==='endless')buildAhead('level',state.level+1);}
   const earnedPoints=dailyStats(saved).points-previousPoints;
-  const credits=['levels','endless','tour'].includes(state.mode)||(state.mode==='climb'&&!state.climb.daily)?(ziggle()?.earnLevel?.()||0):0; // earned credits
+  const credits=['levels','endless','tour'].includes(state.mode)||(state.mode==='climb'&&!state.climb.daily)?(ziggle()?.earnLevel?.()||0):0;
   const final=state.mode==='levels'&&state.level===11;
   const bestKey=state.mode==='levels'?`l${state.level}`:state.mode==='endless'?`e${state.level-11}`:state.mode==='tour'?`t-${state.tour}`:null;
   const previousBest=bestKey?saved.best?.[bestKey]:undefined,newBest=bestKey&&state.elapsed>0&&(!previousBest||state.elapsed<previousBest);
   if(newBest){saved.best={...saved.best,[bestKey]:state.elapsed};save();}
-  const posts=state.mode==='daily'||(state.mode==='climb'&&state.climb.daily);
+  const posts=state.mode==='daily'||(state.mode==='climb'&&state.climb.daily),lb=posts&&ziggle()?.boards?.();
   const nextLabel=state.mode==='climb'&&ladder()?`Next: ${ladder().label} →`:state.mode==='daily'?'Next puzzle →':final||state.mode==='tour'?'Explore your puzzles':state.mode==='endless'?'Next endless board →':'Next puzzle →';
   const nextRun=()=>{if(state.mode==='archive')location.href='/play/index.html';else if(state.mode==='climb'&&ladder())startLevel(0,'climb');else if(state.mode==='daily')startPractice();else if(final||state.mode==='tour')showLevels();else startLevel(state.level+1,state.mode);};
   const generation=state.generation,open=()=>{if(generation!==state.generation)return;fxConfetti();
@@ -458,10 +458,10 @@ function win(){
     title:'You found your flow.',
     praise:`${credits?`+${credits} ✦ · `:''}${final?'All 12 puzzles cleared. That’s a beautiful kind of focus.':state.mode==='daily'?`Daily complete. ${earnedPoints?`+${earnedPoints} points earned.`:'Your score for this day is already saved.'} A fresh escape awaits tomorrow.`:'A clear board. A clear mind. Ready for another little escape?'}`,
     stats:[['time',formatTime(state.elapsed)+(newBest&&previousBest?' · new best!':'')],...(bestKey&&previousBest&&!newBest?[['your best',formatTime(previousBest)]]:[]),['arrows freed',state.board.paths.length],['hearts kept',`${state.lives} / 3`]],
-    note:posts&&state.lifeUsed?'Rescued with a life · not posted to the leaderboard.':undefined,
+    note:lb&&state.lifeUsed?'Rescued with a life · not posted to the leaderboard.':undefined,
     actions:[{id:'next',label:nextLabel,primary:true,run:nextRun},...(state.mode==='daily'&&ladder()?[{id:'ladder',label:`More of today: ${ladder().label}`,run:()=>startLevel(0,'climb')}]:[]),{id:'again',label:'Play again',run:()=>startLevel()},
       ...(posts?[{id:'share',label:'Share result',keepOpen:true,run:async()=>(await ziggle()?.share?.('arrows',dailyResult,activeDailyDate))||''}]:[]),
-      ...(posts&&!state.lifeUsed&&!ziggle()?.kids?.()?[{id:'post',label:'Post to leaderboard',keepOpen:true,run:()=>{postScore(dailyResult,document.querySelector('dialog.level-end .le-status'));}}]:[])],
+      ...(lb&&!state.lifeUsed?[{id:'post',label:'Post to leaderboard',keepOpen:true,run:()=>{postScore(dailyResult,document.querySelector('dialog.level-end .le-status'));}}]:[])],
     onDismiss:()=>{},focus:()=>$('continue-arrow')}).then(endResult);};
   // Ripple, then the popup.
   if(calmNow())open();else{import('./arrow-extras.js').then(m=>m.ripple($('board-fly'),state.board)).catch(()=>{});setTimeout(open,950);}
@@ -504,7 +504,7 @@ function showDaily(){
 }
 async function postScore(result,status=$('share-status')){
   const hub=ziggle();
-  if(!hub||hub.kids()){status.textContent='Leaderboards are off in kids mode.';return;}
+  if(!hub?.boards?.())return;
   if(!hub.profile().nickname){
     status.innerHTML='<form id="nickname-form" class="nickname-form"><label for="nickname-input">Leaderboard name (shown publicly, not your real name)</label><input id="nickname-input" maxlength="20" autocomplete="off" required><button class="primary-button" type="submit">Save and post</button></form>';
     $('nickname-input').focus();

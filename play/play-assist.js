@@ -2,6 +2,7 @@ import { showLevelEnd } from './level-end.js';
 import { journeyActive, continueAction, journeyGame } from './daily-journey.js';
 import { registerHowTo } from './howto-boot.js';
 const Z = () => globalThis.Ziggle;
+const place = () => Z()?.boards?.() ? ' and no leaderboard place' : '';
 let dialog, config, opener, resume, resultCard, coach;
 let milestoneResume;
 const pauseMilestone=()=>{if(!milestoneResume&&config?.suspend)milestoneResume=config.suspend();};
@@ -13,7 +14,7 @@ function close() { dialog.close(); resume?.(); resume = null; opener?.focus({ pr
 function result() {
   if (!resultCard) {
     resultCard = document.createElement('section'); resultCard.className = 'guided-completion';
-    resultCard.innerHTML = '<h2>Finished with help</h2><p>You saw the answer. Your own moves are still here. This does not count as a win, so there are no points and no leaderboard place.</p><div></div>';
+    resultCard.innerHTML = `<h2>Finished with help</h2><p>You saw the answer. Your own moves are still here. This does not count as a win, so there are no points${place()}.</p><div></div>`;
     document.querySelector('.game-bar').after(resultCard);
   }
   for (const el of document.querySelector('main').children) if (el !== resultCard && !el.matches('.game-bar,.daily-route,#game-drawer,.drawer-backdrop')) el.setAttribute('data-guided-hidden', '');
@@ -35,7 +36,7 @@ async function open(worked = false, lead = '') {
     document.body.append(dialog);
   }
   dialog.querySelector('h2').textContent = `${name()} · Help`;
-  dialog.querySelector('.assist-note').textContent = 'Stuck? Try a hint, or see the answer. Seeing the answer is free and keeps your streak, but gives no points and no leaderboard place. A hint bought with a life counts as help too.';
+  dialog.querySelector('.assist-note').textContent = `Stuck? Try a hint, or see the answer. Seeing the answer is free and keeps your streak, but gives no points${place()}. A hint bought with a life counts as help too.`;
   const list = dialog.querySelector('ol'); list.hidden = true; list.replaceChildren();
   const status = dialog.querySelector('.assist-status'); status.textContent = '';
   const actions = dialog.querySelector('.assist-actions'); actions.replaceChildren();
@@ -56,7 +57,7 @@ async function open(worked = false, lead = '') {
   }
   const reveal = button('Show me the answer', async () => {
     try {
-    // Mark before revealing; later direct score posts and offline queuing are blocked for this daily.
+    // Mark first: later posts and queued posts for this daily are blocked.
     if (config.isDaily?.()) Z()?.markGuided?.(gameId(), false, date());
     const steps = await config.steps();
     list.replaceChildren(...steps.map(text => { const li = document.createElement('li'); li.textContent = text; return li; }));
@@ -65,7 +66,7 @@ async function open(worked = false, lead = '') {
       const finish = button('Finish with help', () => {
         if (config.isDaily?.()) Z()?.markGuided?.(gameId(), true, date());
         close(); result();
-        showLevelEnd({ outcome: 'win', title: 'Finished with help', symbol: '✦', praise: 'Here it is. Good luck with the next one: it is a fresh start.', note: 'Answer shown · your streak is safe · no points or leaderboard entry.', focus: () => resultCard?.querySelector('button'), actions: [journeyActive() ? continueAction() : { id: 'home', label: 'Choose another puzzle →', primary: true, run: () => { location.href = '/#today'; } }, { id: 'review', label: 'Review my puzzle', run: review }] });
+        showLevelEnd({ outcome: 'win', title: 'Finished with help', symbol: '✦', praise: 'Here it is. Good luck with the next one: it is a fresh start.', note: `Answer shown · your streak is safe · no points${Z()?.boards?.() ? ' or leaderboard entry' : ''}.`, focus: () => resultCard?.querySelector('button'), actions: [journeyActive() ? continueAction() : { id: 'home', label: 'Choose another puzzle →', primary: true, run: () => { location.href = '/#today'; } }, { id: 'review', label: 'Review my puzzle', run: review }] });
       }); finish.dataset.finishGuided = ''; finish.className = 'primary-button'; finish.focus();
     }
   } catch { status.textContent = 'Could not show the answer. Your moves are safe. Try again, or go back to the games.'; }
