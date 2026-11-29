@@ -1,4 +1,4 @@
-// Ad spaces: a banner under the play area, slots on the home page and blog, and a rail beside the game on wide screens.
+// Ad spaces: a banner under the play area, slots on the home page and blog, a rail beside the game on wide screens.
 // They show Ziggle's own cards; never in kids mode and never over a board. Nothing is loaded from other sites.
 // <meta name="ziggle-ads" content="house|off"> picks the mode (house by default).
 
@@ -25,7 +25,7 @@ async function fill() {
     slot.replaceChildren();
     if (off) return;
     const kind = slot.dataset.adSlot;
-    const size = kind === 'rail' ? '160x600' : matchMedia('(max-width: 650px)').matches ? '320x50' : '728x90';
+    const size = kind === 'rail' ? '160x600' : kind === 'side' ? '300x250' : matchMedia('(max-width: 650px)').matches ? '320x50' : '728x90';
     slot.dataset.size = size;
     const label = document.createElement('span');
     label.className = 'ad-label';
@@ -41,7 +41,7 @@ async function fill() {
       slot.dataset.rows = String(rows); slot.dataset.cols = String(cols);
       slot.classList.add('ad-grows');
     } else {
-      const sponsor = pickSponsor(path, day, index), count = kind === 'rail' ? 3 : 1;
+      const sponsor = pickSponsor(path, day, index), count = kind === 'rail' ? 3 : kind === 'side' ? 2 : 1;
       promos = sponsor ? [sponsor, ...pickPromos(path, day, index, count - 1)] : pickPromos(path, day, index, count);
     }
     label.textContent = promos.some(promo => promo.external) ? 'Ad · From Ziggle & friends' : 'From Ziggle';
