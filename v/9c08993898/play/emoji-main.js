@@ -281,7 +281,7 @@ function renderSide() {
     const passed = save.passed.includes(info.n), current = info.n === save.level && mode === 'level';
     button.className = `level${passed ? ' passed' : ''}${current ? ' current' : ''}`;
     button.innerHTML = '<span class="lv-mark" aria-hidden="true"></span><span class="lv-name"></span><span class="lv-goal"></span>';
-    button.querySelector('.lv-mark').textContent = passed ? '★' : String(levelNumber(info.n));
+    button.querySelector('.lv-mark').textContent = passed ? '' : String(levelNumber(info.n));
     button.querySelector('.lv-name').textContent = info.name;
     button.querySelector('.lv-goal').textContent = save.best[info.n] ? `${save.best[info.n]}/10` : '';
     button.setAttribute('aria-label', `Level ${levelNumber(info.n)}, ${info.name}${passed ? ', star earned' : ''}${save.best[info.n] ? `, best ${save.best[info.n]} of 10` : ''}`);
