@@ -90,3 +90,5 @@ dialog p{font-size:15px;line-height:1.5}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 :root[data-motion=calm] *{animation:none!important;transition:none!important}
 .atlas-layout:not(:has(>aside:not(.frame-drawer))){grid-template-columns:minmax(0,1fr)!important}
+/* Numbers and symbols in round badges sit on the centre of the capital letters, whatever the font (29 Nov 2026). */
+@supports (text-box:trim-both cap alphabetic){.circle-button:not(.dialog-close){display:block;line-height:1;text-box:trim-both cap alphabetic;align-content:center;padding-block:0}}

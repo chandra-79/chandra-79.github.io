@@ -1,0 +1,10 @@
+/* Full screen on computers and tablets (2.96, play/focus-mode.js sets data-full). Loaded only when a player chooses Full screen. */
+html[data-full] body .weave-card{display:flex;flex-wrap:wrap;align-items:center;column-gap:12px}
+html[data-full] body .weave-card>*{flex:1 0 100%}
+html[data-full] body .weave-card>.weave-tools{flex:1 1 auto;margin-block:0}
+html[data-full] body .weave-card>.sparks-meter{flex:0 1 300px;margin-block:0}
+@media (width>=651px) and (height>520px){html[data-full] body #weave-sky{min-height:min(600px,max(340px,var(--room) - 150px))}}
+html[data-full] body .weave-top{align-items:center;min-height:0;margin-block:0 10px}
+html[data-full] body .weave-top>div:first-child>:not(h2){display:none}
+html[data-full] body .weave-top h2{margin:0;font-size:20px}
+@media (width>=651px) and (height>520px){html[data-full][data-cloud-keys] body #weave-sky{min-height:min(600px,max(220px,var(--room) - 178px))}}

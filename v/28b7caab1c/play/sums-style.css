@@ -136,3 +136,6 @@ dialog li{margin-bottom:6px;font-size:15px;line-height:1.5}
 }
 :root[data-motion=calm] :is(.tile,.tile.hinted,.meter-fill,.now){transition:none;animation:none}
 .howto-equation{grid-column:1/-1;text-align:center;font-size:14px}
+/* Numbers and symbols in round badges sit on the centre of the capital letters, whatever the font (29 Nov 2026). */
+@supports (text-box:trim-both cap alphabetic){.tool-count{height:18px;line-height:1;text-box:trim-both cap alphabetic;align-content:center}}
+.now{position:relative}.now[data-empty]:after{content:"";position:absolute;inset:0;width:.42em;height:.13em;margin:auto;background:currentColor;border-radius:.05em}

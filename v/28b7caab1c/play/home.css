@@ -178,9 +178,8 @@ img.game-art,.game-card img.game-art{object-fit:contain}
 .archive-links{gap:6px;margin:0;padding:0;list-style:none;display:grid}
 .archive-links a{background:var(--surface-soft);border-radius:12px;align-items:center;gap:10px;min-height:44px;padding:8px 12px;font-size:15px;font-weight:700;display:flex}
 .archive-links a:hover{background:var(--accent-soft)}
-.archive-check{border:2px solid var(--stroke);border-radius:50%;width:18px;height:18px}
-.archive-links a.done .archive-check{border-color:var(--mint-ink);background:var(--mint-ink)}
-.archive-links a.done .archive-check:after{content:"✓";height:100%;color:var(--surface);place-items:center;font-size:11px;font-weight:900;display:grid}
+.archive-check{border:2px solid var(--stroke);border-radius:50%;place-items:center;width:18px;height:18px;display:grid}
+.archive-links a.done .archive-check{border-color:var(--mint-ink);background:var(--mint-ink);color:var(--surface)}
 .archive-state{color:var(--muted);margin-left:auto;font-size:13px;font-weight:600}
 .archive-empty{color:var(--muted);margin:0;font-size:14px}
 .archive-empty[hidden]{display:none}
@@ -492,3 +491,5 @@ html[data-opening=on] .brand :is(.brand-symbol,.brand-love){animation-play-state
 .first-week-dots li{background:var(--surface-soft);border:1px solid var(--stroke);border-radius:50%;width:12px;height:12px}
 .first-week-dots li.on{background:var(--accent);border-color:var(--accent)}
 .share-row{margin:12px 0 0}
+/* Round markers draw their tick (29 Nov 2026): a typed symbol sits where each font puts it, off centre in its ring. Same rule in home, word, typing, emoji, cube and palace styles. */
+.today-list a.done .today-check:after,.archive-links a.done .archive-check:after{content:"";width:72%;aspect-ratio:1;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 8.5 6 12l7.5-8' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 50%/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 8.5 6 12l7.5-8' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 50%/contain no-repeat}

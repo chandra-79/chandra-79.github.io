@@ -124,7 +124,7 @@ function renderLearn() {
   const start = (label, run, primary = true) => h('button', { type: 'button', class: primary ? 'primary-button' : 'secondary-button', onclick: run }, label);
   if (info.n === 1) actions.push(start('Start the notation drill', () => notationRound()));
   if (info.n === 2) {
-    actions.push(h('ol', { class: 'stage-list' }, ...BEGINNER.map((stage, i) => h('li', {}, h('button', { type: 'button', class: `stage${save.stages.includes(stage.id) ? ' done' : ''}`, onclick: () => stagePractice(i) }, h('span', { class: 'stage-mark', 'aria-hidden': 'true' }, save.stages.includes(stage.id) ? '✓' : String(i + 1)), h('span', {}, stage.name), save.stages.includes(stage.id) ? h('span', { class: 'sr-only' }, ' (practiced)') : null)))));
+    actions.push(h('ol', { class: 'stage-list' }, ...BEGINNER.map((stage, i) => h('li', {}, h('button', { type: 'button', class: `stage${save.stages.includes(stage.id) ? ' done' : ''}`, onclick: () => stagePractice(i) }, h('span', { class: 'stage-mark', 'aria-hidden': 'true' }, save.stages.includes(stage.id) ? '' : String(i + 1)), h('span', {}, stage.name), save.stages.includes(stage.id) ? h('span', { class: 'sr-only' }, ' (practiced)') : null)))));
     actions.push(start('Full solve with the coach', () => fullSolve(), false));
   }
   if (info.n === 3) actions.push(start('Start a 2×2 round', () => caseRound(3)));
@@ -259,7 +259,7 @@ function stagePractice(index) {
     $('stage-status').textContent = `✓ ${stage.name} done.${index < 6 ? ' On to the next step.' : ' The cube is solved!'}`;
     if (stage.goal === 'solved') celebrateSolve(); else flash(true);
     const button = document.querySelector(`.stage-list li:nth-child(${index + 1}) .stage`);
-    if (button) { button.classList.add('done'); button.querySelector('.stage-mark').textContent = '✓'; }
+    if (button) { button.classList.add('done'); button.querySelector('.stage-mark').textContent = ''; }
     if (BEGINNER.every(b => save.stages.includes(b.id))) earn(2);
   };
   view.focus();
@@ -567,7 +567,7 @@ function renderSide() {
   $('level-list').replaceChildren(...LEVELS.map(info => {
     const passed = save.passed.includes(info.n), current = info.n === save.level && tab === 'learn';
     return h('li', {}, h('button', { type: 'button', class: `level${passed ? ' passed' : ''}${current ? ' current' : ''}`, 'aria-current': current ? 'true' : null, 'aria-label': `Level ${info.n}, ${info.name}${passed ? ', star earned' : ''}`, 'data-tip': info.blurb, 'aria-description': info.blurb, onclick: () => { save.level = info.n; persist(); setTab('learn'); } },
-      h('span', { class: 'lv-mark', 'aria-hidden': 'true' }, passed ? '★' : String(info.n)), h('span', { class: 'lv-name' }, info.name)));
+      h('span', { class: 'lv-mark', 'aria-hidden': 'true' }, passed ? '' : String(info.n)), h('span', { class: 'lv-name' }, info.name)));
   }));
   const rows = SIZES.map(n => { const list = save.times[n] || []; if (!list.length) return null; return h('li', {}, h('span', {}, `${n}×${n}`), h('strong', {}, formatTime(Math.min(...list.map(effective)))), h('small', {}, `ao5 ${formatTime(average(list, 5))}`)); }).filter(Boolean);
   $('records').replaceChildren(...(rows.length ? rows : [h('li', { class: 'empty' }, 'Your best times will show here.')]));
