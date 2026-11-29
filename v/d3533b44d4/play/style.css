@@ -41,7 +41,7 @@ h1 span{color:var(--accent)}
 .board-hud{justify-content:space-between;align-items:center;margin:18px 22px 0;display:flex;position:relative}
 .pause-button{color:#76668f;background:#f4f0fa;border-radius:11px;width:35px;min-width:35px;height:35px}
 .pause-button svg{width:13px;height:13px}
-.hearts{gap:7px;display:flex;position:absolute;left:50%;transform:translate(-50%)}
+.hearts{gap:7px;display:flex}
 .heart{color:#ed7e93}
 .heart svg{fill:currentColor;stroke:none;width:19px;height:19px}
 .heart.lost{color:#e9e4ec}

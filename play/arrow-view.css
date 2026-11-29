@@ -37,7 +37,7 @@
 .arrow-maximized .board-view .board-wrap{height:min(65dvh,620px)}
 .arrow-maximized .side-panel{flex:none}
 }
-@media (height<=540px) and (width>=761px){.arrow-maximized .puzzle-column{min-height:460px}
+@media (height<600px) and (width>=761px){.arrow-maximized :is(.game-panel,.board-view){flex:none}
 }
 @media (width>=1000px) and (height>=600px){body .game-shell .game-panel{padding-bottom:12px;grid-template:"hud hud""board tools""board controls"minmax(0,1fr)"keys keys"/minmax(0,1fr) 176px!important;column-gap:16px!important}
 body .game-shell .game-panel>.board-hud{grid-area:hud;align-items:center;gap:14px;padding:12px 18px 6px;display:flex}
