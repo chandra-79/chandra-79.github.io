@@ -28,17 +28,26 @@
 .letter-cell.hinted{background:var(--citrus);color:var(--citrus-ink);box-shadow:inset 0 0 0 2px #8baf31}
 .letter-cell:focus-visible{outline-color:var(--accent)}
 .crossword-grid{background:var(--stroke)}
-.crossword-cell{background:var(--surface);color:var(--ink)}
-/* Blocks stand out from answer cells in every look (2.42; they were about 1.1:1 in dark): the muted ink colour in light,
-   softened 70% toward the cells in dark so they do not glare. word-ui.test.js holds both to 3:1 against cells. */
-.crossword-block{background:var(--muted)}
-:root[data-appearance="dark"] .crossword-block{background:color-mix(in srgb,var(--muted) 70%,var(--surface))}
+/* Crossword squares are tiles (2.98.5), like Word Search's letters: each answer square is its own rounded tile with an edge,
+   set apart by an even gap (a see-through border), and the spaces between words are left empty, so the board shows the words, not a sheet of filler.
+   In dark the tiles are lifted toward the ink. word-ui.test.js holds the tile edge to 3:1 against the card (WCAG 1.4.11),
+   letters to 4.5:1 on a tile and on the selected word, and the empty squares to see-through. (2.42 to 2.98.4 painted blocks.) */
+:root{--cw-cell:color-mix(in srgb,#ffffff 70%,var(--surface));--cw-word:var(--accent-soft);--cw-edge:color-mix(in srgb,var(--ink) 55%,var(--surface));--cw-block:transparent}
+:root[data-appearance="dark"]{--cw-cell:color-mix(in srgb,var(--ink) 20%,var(--surface));--cw-word:color-mix(in srgb,var(--accent) 24%,var(--cw-cell));--cw-edge:color-mix(in srgb,var(--ink) 50%,var(--surface))}
+html body .word-shell .word-board.crossword-grid{background:transparent;box-shadow:none;padding:0;border-radius:0;gap:0}
+/* The gap between tiles is a see-through border on each square, so the grid keeps its exact shape and squares stay square. */
+.crossword-grid .crossword-cell{border:clamp(1.5px,.2vw,3px) solid transparent;background-clip:padding-box;border-radius:clamp(4px,.55vw,8px);box-shadow:inset 0 0 0 1px var(--cw-edge),inset 0 -2px 0 var(--cw-edge)}
+.crossword-cell{background:var(--cw-cell);color:var(--ink)}
+.crossword-block{background:var(--cw-block)}
 .cell-number{color:var(--muted)}
-.crossword-cell.active-word{background:var(--accent-soft)}
-.crossword-cell.active-cell,.crossword-cell:focus-within{background:var(--accent-soft);box-shadow:inset 0 0 0 2px var(--accent)}
+:root[data-appearance="dark"] .crossword-cell .cell-number{color:var(--ink)}
+.crossword-cell.active-word{background:var(--cw-word)}
+.crossword-cell.active-cell,.crossword-cell:focus-within{background:var(--cw-word);box-shadow:inset 0 0 0 2px var(--accent)}
 .crossword-cell.correct{background:var(--mint-soft);color:var(--mint-ink)}
 .crossword-cell.incorrect{color:var(--danger);background:var(--danger-soft);box-shadow:inset 0 -3px 0 var(--danger)}
 .crossword-cell.correct.active-cell,.crossword-cell.incorrect.active-cell{box-shadow:inset 0 0 0 2px var(--accent)}
+:root[data-appearance="dark"] .crossword-cell.correct{background:color-mix(in srgb,var(--mint-ink) 22%,var(--cw-cell));color:var(--ink)}
+:root[data-appearance="dark"] .crossword-cell.incorrect{background:color-mix(in srgb,var(--danger) 22%,var(--cw-cell));color:var(--ink)}
 .pause-overlay{background:var(--surface)}
 .active-clue{background:var(--accent-soft);color:var(--ink)}
 .active-clue strong{color:var(--accent)}
@@ -111,3 +120,19 @@
 .word-shell #puzzle-title{background:color-mix(in srgb,var(--theme-color,var(--accent-soft)) 26%,var(--surface));border-radius:14px;align-items:center;gap:10px;margin-top:6px;padding:6px 16px 6px 12px;font-size:26px;font-weight:700;display:inline-flex;box-shadow:inset 0 -3px 0 color-mix(in srgb,var(--theme-color,var(--accent)) 55%,transparent)}
 .word-shell #puzzle-title[data-emoji]:before{content:attr(data-emoji);font-size:.9em;line-height:1}
 html[data-play-focus] .word-shell #puzzle-title{padding:2px 10px 2px 8px;box-shadow:none}
+/* Crossword clue lists on every screen (2.99): flat rows in a list, the selected clue tinted, not a stack of raised cards. */
+html body .clue-group .clue-button{margin:0;border-radius:9px;box-shadow:none;border:0;background:none}
+html body .clue-group .clue-button.active{background:var(--accent-soft)}
+html body .clue-group .clue-button:not(.active):hover{background:var(--surface-soft)}
+/* Crossword on computers (2.99): the current clue sits in a slim bar right above the board, and the side panel is a tidy list,
+   flat rows instead of a stack of raised cards, wide enough that most clues take one or two lines. Squares stop growing at 56 px, as Word Search's tiles do. */
+@media (min-width:1100px) and (hover:hover) and (pointer:fine){
+html:not([data-play-focus]) body .word-shell .collection-layout:has(>.words-sidebar .clue-group){grid-template-columns:minmax(0,1fr) minmax(320px,400px)!important}
+html body .word-shell .puzzle-card>.active-clue{font-size:16px;line-height:1.4;font-weight:700;margin:0 18px 10px;padding:9px 14px;border-radius:12px;min-height:22px}
+html body .words-sidebar .clue-group .clue-button{font-size:15px;line-height:1.4;padding:7px 10px;gap:10px}
+html body .words-sidebar .clue-group .clue-number{font-size:15px;min-width:22px;text-align:right}
+html body .words-sidebar .clue-group+.clue-group{margin-top:12px}
+html body .words-sidebar .clue-group h3{margin:0 0 4px}
+html body .word-shell .words-sidebar:has(.clue-group){padding-top:0}
+html body .word-shell .puzzle-card:has(.active-clue:not([hidden])) .word-board.crossword-grid{max-width:min(max(240px,calc((var(--room) - 172px) * var(--cols,10)/ var(--rows,10))),calc(var(--cols,10) * 56px + 2px))}
+}

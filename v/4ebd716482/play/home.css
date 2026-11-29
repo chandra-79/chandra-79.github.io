@@ -37,13 +37,13 @@
 .streak-row small{color:var(--muted);font-size:12px;line-height:1.3;display:block}
 .today-note{color:var(--muted);margin:12px 0 0;font-size:13px;line-height:1.45}
 .home-section-title{letter-spacing:var(--ls,-.6px);margin:0 0 16px;font-size:22px;font-weight:700}
-.game-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0;padding:0;list-style:none;display:grid}
-.game-card{border:1px solid var(--stroke);background:var(--surface);height:100%;box-shadow:0 4px 0 var(--stroke);border-radius:22px;flex-direction:column;gap:6px;padding:16px 16px 14px;transition:transform .14s,box-shadow .14s,border-color .14s;display:flex}
+.game-grid{grid-template-columns:repeat(8,minmax(0,1fr));gap:14px;margin:0;padding:0;list-style:none;display:grid}
+.game-card{border:1px solid var(--stroke);background:var(--surface);height:100%;box-shadow:0 4px 0 var(--stroke);text-align:center;border-radius:22px;flex-direction:column;align-items:center;gap:8px;padding:18px 8px 16px;transition:transform .14s,box-shadow .14s,border-color .14s;display:flex}
 .game-card:hover{box-shadow:0 7px 0 var(--stroke);border-color:var(--accent);transform:translateY(-3px)}
 .game-art{width:100%;height:108px;color:var(--ink);border-radius:16px;margin-bottom:8px;padding:12px}
 img.game-art,.game-card img.game-art{object-fit:contain}
 .game-card img.game-art{background:none;box-shadow:none}
-@media (width>650px){.game-card img.game-art{height:128px;padding:2px}}
+@media (width>650px){.game-card img.game-art{width:72px;height:72px;padding:0;margin:0;border-radius:0}.game-card .game-card-title{letter-spacing:0;font-size:16px;line-height:1.2}}
 .today-art{grid-row:1/3;border-radius:9px}
 .training-tile{background:none;border-radius:15px;box-shadow:none;width:52px;height:52px}
 .game-card--search .game-art{background:var(--accent-soft)}
@@ -109,11 +109,11 @@ img.game-art,.game-card img.game-art{object-fit:contain}
 .home-notes strong{color:var(--ink);font-size:15px;display:block}
 .home-footer{border-top:1px solid var(--stroke);color:var(--muted);flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:40px;padding-top:18px;padding-bottom:28px;font-size:13px;display:flex}
 .ziggle-home :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:14px}
-@media (width<=1100px){.game-grid,.trophy-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (width<=1100px){.trophy-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.game-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media (width<=900px){.home-hero{grid-template-columns:minmax(0,1fr);padding:28px}
 .your-grid{grid-template-columns:minmax(0,1fr)}
-.game-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.game-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media (width<=650px){.home-shell,.home-footer{padding:0 16px}
 .home-footer{padding-top:18px;padding-bottom:24px}
@@ -233,7 +233,7 @@ img.game-art,.game-card img.game-art{object-fit:contain}
 @media (width<=1100px) and (width>=900px){.game-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .game-grid .game-card p{font-size:13px}
 }
-@media (width<=899px) and (width>=561px){.game-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (width<=899px) and (width>=561px){.game-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 .season-explain{max-width:72ch;color:var(--muted);margin:-2px 0 12px;font-size:14px;line-height:1.5}
 .hero-copy .hero-notes{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:26px 0 0;padding:0;list-style:none;display:grid}
@@ -493,3 +493,17 @@ html[data-opening=on] .brand :is(.brand-symbol,.brand-love){animation-play-state
 .share-row{margin:12px 0 0}
 /* Round markers draw their tick (29 Nov 2026): a typed symbol sits where each font puts it, off centre in its ring. Same rule in home, word, typing, emoji, cube and palace styles. */
 .today-list a.done .today-check:after,.archive-links a.done .archive-check:after{content:"";width:72%;aspect-ratio:1;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 8.5 6 12l7.5-8' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 50%/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 8.5 6 12l7.5-8' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 50%/contain no-repeat}
+/* 2.99: game tiles wear the same card as the Train a skill tiles in every look */
+:root:root .game-grid .game-card.game-card{border:1px solid var(--stroke);box-shadow:0 4px 0 var(--stroke)}
+:root:root .game-grid .game-card.game-card:hover{box-shadow:0 7px 0 var(--stroke);border-color:var(--accent)}
+:root:root .game-grid .game-card img.game-art{filter:none}
+/* 2.99: the Surprises shelf uses the same tile size as the game and Train a skill tiles */
+#egg-grid{grid-template-columns:repeat(8,minmax(0,1fr));gap:14px}
+#egg-grid .trophy[data-egg]{height:100%;box-sizing:border-box;align-content:start;justify-items:center;text-align:center;gap:6px;padding:18px 8px 16px;border-width:1px;border-radius:22px}
+:root[data-look]:not([data-look="contrast"]) #egg-grid .trophy[data-egg]{border-radius:min(var(--r-card),18px)}
+#egg-grid .trophy-icon{font-size:40px;line-height:1.1}
+#egg-grid .trophy-name{font-size:16px;line-height:1.2}
+#egg-grid .trophy-detail{font-size:13px;line-height:1.3}
+@media (width<=1100px){#egg-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (width<=650px){#egg-grid{gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}#egg-grid .trophy[data-egg]{padding:12px 4px;border-radius:14px}#egg-grid .trophy-icon{font-size:30px}#egg-grid .trophy-name{font-size:13px}#egg-grid .trophy-detail{font-size:11px}}
+@media(max-width:359px){#egg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
