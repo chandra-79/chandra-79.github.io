@@ -19,7 +19,7 @@ if (bar) {
   const mark = document.createElement('a'), logo = document.createElement('img');
   mark.href = '/'; mark.className = 'bar-brand'; mark.setAttribute('aria-label', 'Ziggle home'); logo.src = '/play/art/still/ziggle.svg'; logo.alt = ''; logo.width = logo.height = 38; mark.append(logo);
   Object.assign(mark.style, { display: 'none', flex: 'none', alignItems: 'center', marginRight: '8px' }); bar.prepend(mark);
-  let leftFullScreen = false;
+  let leftFullScreen = false, full = false;
   // Less on screen while you play (2.61): maximized, the level and puzzle pickers and the daily route move into More (the drawer), and come
   // back when the header is shown again. They are moved, not copied, so every button keeps working.
   // 2.77: Arrow Escape keeps only hearts, Paths and Hint by the board; its level picker, Restart, Style, Fit and Grid wait under More.
@@ -27,15 +27,19 @@ if (bar) {
   const homes = new Map();
   // Arrow Escape's phone layout is only needed here, so its stylesheet loads with this script (same site, no inline styles).
   if (document.getElementById('board-viewport')) { const sheet = document.createElement('link'); sheet.rel = 'stylesheet'; sheet.href = '/play/arrow-phone.css'; document.head.append(sheet); }
+  // Full screen on computers and tablets (2.96): only the pickers and headings above the board wait under More; the game's own tools stay.
+  const WIDE_STOW = '.word-shell .puzzle-settings,.sudoku-main .puzzle-controls,#daily-route,.game-shell .game-heading';
+  // Headings and the how-it-works strip are put away while full screen; the puzzle's own clues and word lists stay.
+  const WIDE_HIDE = '.sudoku-main .puzzle-head,.memory-shell .adventure-topline,.word-shell .puzzle-heading,main .play-instructions,main .how-it-works';
   const stow = on => {
     const drawer = document.getElementById('game-drawer'), head = drawer?.querySelector('.drawer-head');
     if (!head) return;
-    for (const el of document.querySelectorAll(STOW)) {
+    for (const el of document.querySelectorAll(full ? WIDE_STOW : STOW)) {
       if (on && !homes.has(el)) { const mark = document.createComment('stowed'); el.before(mark); homes.set(el, mark); head.after(el); el.dataset.stowed = ''; if (el.id === 'daily-route') el.open = true; }
       else if (!on && homes.has(el)) { homes.get(el).replaceWith(el); homes.delete(el); delete el.dataset.stowed; if (el.id === 'daily-route') el.open = false; }
     }
   };
-  new MutationObserver(() => { if (root.hasAttribute('data-focused')) stow(true); }).observe(bar.parentElement, { childList: true });
+  new MutationObserver(() => { if (root.hasAttribute('data-focused') || full) stow(true); }).observe(bar.parentElement, { childList: true });
   new MutationObserver(() => { if (root.hasAttribute('data-focused')) set(true); }).observe(root, { attributes: true, attributeFilter: ['data-daily-run'] });
   const set = on => {
     const tight = innerWidth < 320;
@@ -65,9 +69,35 @@ if (bar) {
     button.title = button.getAttribute('aria-label'); button.innerHTML = icon(on);
     dispatchEvent(new Event('resize'));
   };
-  const sync = () => { button.hidden = !compact.matches; set(compact.matches && !leftFullScreen); };
-  button.addEventListener('click', () => { leftFullScreen = root.hasAttribute('data-focused'); set(!leftFullScreen); });
-  addEventListener('keydown', event => { if (event.key === 'Escape' && root.hasAttribute('data-focused') && !document.querySelector('dialog[open]') && !document.getElementById('game-drawer')?.classList.contains('open')) { leftFullScreen = true; set(false); } });
+  // Full screen on computers and tablets (2.96): the same button, labelled, puts the
+  // site header, the footer and the pickers above the board away (data-full), and asks the browser for real full screen where it allows it.
+  // Escape, the browser's own exit, or the button again bring everything back. Boards grow by themselves (--fit-top in fit.js).
+  const wideLabel = on => `${icon(on)}<span>${on ? 'Exit full screen' : 'Full screen'}</span>`;
+  const setWide = on => {
+    if (on === full) return;
+    if (on && !document.querySelector('link[href="/play/full-screen.css"]')) { const sheet = document.createElement('link'); sheet.rel = 'stylesheet'; sheet.href = '/play/full-screen.css'; document.head.append(sheet); }
+    full = on; root.toggleAttribute('data-full', on);
+    for (const el of [document.querySelector('body>.collection-header'), document.querySelector('body>footer'), ...hidden(), ...document.querySelectorAll(WIDE_HIDE)]) el?.style.setProperty('display', on ? 'none' : '', on ? 'important' : '');
+    root.style.setProperty('--header-h', on ? '0px' : '');
+    if (on) stow(true); else { full = true; stow(false); full = false; }
+    if (on && typeof root.requestFullscreen === 'function' && !document.fullscreenElement) root.requestFullscreen().catch(() => {});
+    if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    button.setAttribute('aria-pressed', String(on));
+    button.setAttribute('aria-label', on ? 'Exit full screen (Escape)' : 'Full screen: hide the page header while you play');
+    button.title = button.getAttribute('aria-label'); button.innerHTML = wideLabel(on);
+    scrollTo(0, 0); dispatchEvent(new Event('resize'));
+  };
+  document.addEventListener('fullscreenchange', () => { if (full && !document.fullscreenElement) setWide(false); });
+  const sync = () => {
+    button.hidden = false;
+    if (compact.matches) { setWide(false); button.style.marginInlineStart = ''; set(!leftFullScreen); }
+    else { if (root.hasAttribute('data-focused')) set(false); button.style.marginInlineStart = 'auto'; button.setAttribute('aria-pressed', String(full)); button.setAttribute('aria-label', full ? 'Exit full screen (Escape)' : 'Full screen: hide the page header while you play'); button.title = button.getAttribute('aria-label'); button.innerHTML = wideLabel(full); }
+  };
+  button.addEventListener('click', () => { if (!compact.matches) { setWide(!full); return; } leftFullScreen = root.hasAttribute('data-focused'); set(!leftFullScreen); });
+  addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || document.querySelector('dialog[open]') || document.getElementById('game-drawer')?.classList.contains('open') || document.body.classList.contains('arrow-maximized')) return;
+    if (full) setWide(false); else if (root.hasAttribute('data-focused')) { leftFullScreen = true; set(false); }
+  });
   compact.addEventListener('change', sync); sideways.addEventListener('change', sync);
   // Real full screen (2.60): on touch phones whose browser allows it (Android; iPhones do not for web pages), the first tap on the
   // puzzle also hides the browser's own bars. The corner button, the Back button or Escape leave it, and after that it is not asked again
@@ -83,7 +113,7 @@ if (bar) {
     document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && filled) { filled = false; declined = true; } dispatchEvent(new Event('resize')); });
     button.addEventListener('click', () => { if (!root.hasAttribute('data-focused') && document.fullscreenElement) document.exitFullscreen().catch(() => {}); else if (root.hasAttribute('data-focused')) declined = false; });
   }
-  bar.insertBefore(button, bar.querySelector('.drawer-button'));
+  bar.insertBefore(button, bar.querySelector('.assist-open,[data-help-bar]') || bar.querySelector('.drawer-button'));
   sync();
 }
 

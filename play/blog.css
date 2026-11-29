@@ -187,3 +187,4 @@ ul.try-links li{margin:0}
 @media(width<=400px){table.data{font-size:14px}table.data th,table.data td{padding:6px}}
 @media(width<=340px){.blog-hello{padding:12px;gap:8px}.blog-hello-words{min-width:0}.blog-hello-actions>*{white-space:normal}}
 html body .post+.ad-banner{margin:28px auto 36px}
+.maker{display:flex;align-items:center;gap:12px;font-weight:700}
