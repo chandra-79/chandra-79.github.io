@@ -345,7 +345,7 @@ dialog.level-end[open]{animation:.32s cubic-bezier(.2,.8,.3,1.2) le-in}
 .level-end .le-stats>div{background:var(--surface-soft);border-radius:14px;min-width:86px;padding:10px 12px;display:grid}
 .level-end .le-stats dd{color:var(--ink);font-variant-numeric:tabular-nums;margin:0;font-size:20px;font-weight:800}
 .level-end .le-stats dt{color:var(--muted);font-size:12px}
-.level-end .le-note{background:var(--surface-soft);text-align:left;border-radius:12px;margin:0 0 14px;padding:10px 12px;font-size:14px}
+.level-end .le-note{background:var(--surface-soft);text-align:left;white-space:pre-line;border-radius:12px;margin:0 0 14px;padding:10px 12px;font-size:14px}
 .level-end .le-note[hidden]{display:none}
 .level-end .le-lives{color:var(--muted);flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 8px;margin:0 0 12px;font-size:13px;display:flex}
 .level-end .le-lives[hidden]{display:none}
