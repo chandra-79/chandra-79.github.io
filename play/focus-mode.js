@@ -28,7 +28,7 @@ if (bar) {
   // Arrow Escape's phone layout is only needed here, so its stylesheet loads with this script (same site, no inline styles).
   if (document.getElementById('board-viewport')) { const sheet = document.createElement('link'); sheet.rel = 'stylesheet'; sheet.href = '/play/arrow-phone.css'; document.head.append(sheet); }
   // Full screen on computers and tablets (2.96): only the pickers and headings above the board wait under More; the game's own tools stay.
-  const WIDE_STOW = '.word-shell .puzzle-settings,.sudoku-main .puzzle-controls,#daily-route,.game-shell .game-heading';
+  const WIDE_STOW = '#daily-route,.game-shell .game-heading';
   // Headings and the how-it-works strip are put away while full screen; the puzzle's own clues and word lists stay.
   const WIDE_HIDE = '.sudoku-main .puzzle-head,.memory-shell .adventure-topline,.word-shell .puzzle-heading,main .play-instructions,main .how-it-works';
   const stow = on => {
@@ -41,6 +41,8 @@ if (bar) {
   };
   new MutationObserver(() => { if (root.hasAttribute('data-focused') || full) stow(true); }).observe(bar.parentElement, { childList: true });
   new MutationObserver(() => { if (root.hasAttribute('data-focused')) set(true); }).observe(root, { attributes: true, attributeFilter: ['data-daily-run'] });
+  // A Help or More button that arrives after the bar was set up gets the same size as the rest.
+  new MutationObserver(list => { if (root.hasAttribute('data-focused') && list.some(r => [...r.addedNodes].some(n => n.matches?.('.assist-open,.drawer-button')))) set(true); }).observe(bar, { childList: true });
   const set = on => {
     const tight = innerWidth < 320;
     on = on && compact.matches; mark.style.display = on ? 'flex' : 'none';
@@ -48,13 +50,16 @@ if (bar) {
     const put = (el, rules) => { for (const [key, value] of Object.entries(rules)) { if (on && value) el.style.setProperty(key, value, 'important'); else el.style.removeProperty(key); } };
     // Arrow Escape's three-way switch (Today, Practice, Twists) takes a row of its own on an upright phone, so the labels never squeeze.
     const three = !sideways.matches && !!bar.querySelector('.mode-switch[data-three]');
-    put(bar, { display: 'flex', 'flex-wrap': three ? 'wrap' : 'nowrap', 'align-items': 'center', gap: tight ? '2px' : '6px', padding: sideways.matches ? '0 8px' : tight ? '5px 3px' : '5px 8px', 'min-height': sideways.matches ? '44px' : '56px', height: sideways.matches || three ? 'auto' : '', 'max-height': three ? 'none' : '', 'margin-bottom': sideways.matches ? '4px' : '', 'max-width': '100%', 'box-sizing': 'border-box', overflow: 'hidden' });
+    // 2.98: slim on every phone. Upright: 44 px, the buttons keep their 44 px touch height. Sideways, where height is scarce: 36 px, 32 px buttons.
+    const low = sideways.matches, tall = low ? '32px' : '44px';
+    put(bar, { display: 'flex', 'flex-wrap': three ? 'wrap' : 'nowrap', 'align-items': 'center', gap: tight ? '2px' : '6px', padding: three ? '4px 8px' : tight ? '0 3px' : low ? '0 6px' : '0 8px', 'min-height': low ? '36px' : '44px', height: 'auto', 'max-height': three ? 'none' : '', 'margin-bottom': low ? '2px' : '4px', 'max-width': '100%', 'box-sizing': 'border-box', overflow: 'hidden' });
     for (const el of bar.children) {
-      if (el === mark) put(el, { flex: 'none', margin: tight ? '0' : '0 2px 0 0' });
-      else if (el.matches('.focus-toggle,.assist-open,.drawer-button')) put(el, { flex: 'none', margin: '0', width: 'auto', height: '44px', 'min-height': '44px', 'min-width': 'max-content', padding: tight ? '0 3px' : innerWidth <= 340 ? '0 6px' : '0 12px', 'font-size': '14px', 'box-sizing': 'border-box' });
+      if (el === mark) { put(el, { flex: 'none', margin: tight ? '0' : '0 2px 0 0' }); logo.width = logo.height = low ? 28 : 38; }
+      else if (el.matches('.focus-toggle,.assist-open,.drawer-button')) put(el, { flex: 'none', margin: '0', width: 'auto', height: tall, 'min-height': tall, 'min-width': 'max-content', padding: tight ? '0 3px' : innerWidth <= 340 ? '0 6px' : '0 12px', 'font-size': '14px', 'box-sizing': 'border-box' });
       else if (el.matches('.mode-switch')) put(el, three ? { flex: '1 0 100%', order: '9', 'min-width': '0', margin: '0' } : { flex: '0 1 auto', order: '', 'min-width': '0', margin: '0 auto 0 0' }); // 2.59: its own width, not stretched across the bar (Arrow Escape)
       else if (el.matches('h1')) put(el, { flex: '1 1 0', 'min-width': '0', margin: '0' });
     }
+    for (const el of bar.querySelectorAll('.mode-switch button')) put(el, { 'min-height': low ? '26px' : '36px', height: low ? '26px' : '36px' });
     // With the logo in the bar the title gives way: it shortens with … , and it is left to screen readers when the bar also holds the Today / Practice
     // switch (the row would be too crowded on a phone). The game's name is still the page's h1.
     const title = bar.querySelector('h1'), crowded = !three && [...bar.querySelectorAll('.mode-switch,[data-url-switch]')].some(el => el.getClientRects().length); // a hidden switch (the daily route) leaves room for the name
@@ -87,9 +92,22 @@ if (bar) {
     button.title = button.getAttribute('aria-label'); button.innerHTML = wideLabel(on);
     scrollTo(0, 0); dispatchEvent(new Event('resize'));
   };
+  // Computers and tablets (2.98): a slimmer site header, and the level and puzzle pickers sit in the game bar instead of above the board,
+  // with the puzzle heading put away, so the board starts higher. They go back to their place on a phone-sized window.
+  const PICK = '.word-shell .puzzle-settings,.sudoku-main .puzzle-controls', docked = new Map(), roomy = matchMedia('(min-width:1200px)'); // narrower windows keep the pickers above the board, so the bar stays one row
+  const dock = on => {
+    if (trainer) return;
+    if (on && !document.querySelector('link[href="/play/wide-bar.css"]')) { const sheet = document.createElement('link'); sheet.rel = 'stylesheet'; sheet.href = '/play/wide-bar.css'; sheet.onload = () => dispatchEvent(new Event('resize')); document.head.append(sheet); }
+    root.toggleAttribute('data-wide-bar', on);
+    for (const el of document.querySelectorAll(PICK)) {
+      if (on && roomy.matches && !docked.has(el) && !el.closest('#game-drawer')) { const mark = document.createComment('docked'); el.before(mark); docked.set(el, mark); const after = bar.querySelector(':scope>.game-bar-items,:scope>.mode-switch'); if (after) after.after(el); else bar.append(el); }
+      else if ((!on || !roomy.matches) && docked.has(el)) { docked.get(el).replaceWith(el); docked.delete(el); }
+    }
+  };
   document.addEventListener('fullscreenchange', () => { if (full && !document.fullscreenElement) setWide(false); });
   const sync = () => {
     button.hidden = false;
+    dock(!compact.matches);
     if (compact.matches) { setWide(false); button.style.marginInlineStart = ''; set(!leftFullScreen); }
     else { if (root.hasAttribute('data-focused')) set(false); button.style.marginInlineStart = 'auto'; button.setAttribute('aria-pressed', String(full)); button.setAttribute('aria-label', full ? 'Exit full screen (Escape)' : 'Full screen: hide the page header while you play'); button.title = button.getAttribute('aria-label'); button.innerHTML = wideLabel(full); }
   };
@@ -98,7 +116,7 @@ if (bar) {
     if (event.key !== 'Escape' || document.querySelector('dialog[open]') || document.getElementById('game-drawer')?.classList.contains('open') || document.body.classList.contains('arrow-maximized')) return;
     if (full) setWide(false); else if (root.hasAttribute('data-focused')) { leftFullScreen = true; set(false); }
   });
-  compact.addEventListener('change', sync); sideways.addEventListener('change', sync);
+  compact.addEventListener('change', sync); roomy.addEventListener('change', sync); sideways.addEventListener('change', sync);
   // Real full screen (2.60): on touch phones whose browser allows it (Android; iPhones do not for web pages), the first tap on the
   // puzzle also hides the browser's own bars. The corner button, the Back button or Escape leave it, and after that it is not asked again
   // on this visit. The installed app has no browser bars, so it is left alone.
