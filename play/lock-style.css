@@ -116,3 +116,4 @@ html body #lock-level-note{font-size:18px;line-height:1.4}
 .lock-shell .done-actions>button[hidden]+button{grid-column:1/-1}
 /* 2.96: phones held sideways: the title and hint sit beside the board, above the keys, so the board takes the whole height. */
 @media (max-height:520px) and (orientation:landscape) and (min-width:651px){html body .lock-shell .lock-top{grid-area:1/2}html body .lock-shell .lock-board{grid-area:1/1/span 4}}
+:root{--bar-art:url(/play/art/lock.svg);--bar-still:url(/play/art/still/lock.svg);--game:#f0b429;--gl:#7f5b09;--gls:#fcefcf;--gd:#f0b429;--gds:#4d3d1a}

@@ -507,3 +507,4 @@ html[data-opening=on] .brand :is(.brand-symbol,.brand-love){animation-play-state
 @media (width<=1100px){#egg-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (width<=650px){#egg-grid{gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}#egg-grid .trophy[data-egg]{padding:12px 4px;border-radius:14px}#egg-grid .trophy-icon{font-size:30px}#egg-grid .trophy-name{font-size:13px}#egg-grid .trophy-detail{font-size:11px}}
 @media(max-width:359px){#egg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (width>650px){.today-list a{box-shadow:inset 4px 0 0 var(--g,transparent)}.today-list a[data-game=search]{--g:#1f8a7c}.today-list a[data-game=crossword]{--g:#1d4f91}.today-list a[data-game=weaver]{--g:#2d7fd3}.today-list a[data-game=lock]{--g:#f0b429}.today-list a[data-game=arrows]{--g:#e2584a}.today-list a[data-game=memory]{--g:#d9506f}.today-list a[data-game=sudoku]{--g:#3e8e4f}.today-list a[data-game=sums]{--g:#e8602c}}

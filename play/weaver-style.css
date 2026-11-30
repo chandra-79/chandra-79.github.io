@@ -370,3 +370,4 @@ html[data-play-focus][data-cloud-keys] body .sparks-meter{grid-area:4/2!importan
 .sky.settling .cloud-face{transition:none!important}
 @media (prefers-reduced-motion:reduce){.cloud-face{transition-delay:0s!important}}
 :root[data-motion=calm] .cloud-face{transition-delay:0s!important}
+:root{--bar-art:url(/play/art/weaver.svg);--bar-still:url(/play/art/still/weaver.svg);--game:#2d7fd3;--gl:#2364a7;--gls:#cfe5fc;--gd:#6ca6e0;--gds:#1a334d}

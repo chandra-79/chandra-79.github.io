@@ -6,7 +6,7 @@ import './game-frame.js';
 import './ad-slots.js';
 import { readKeys, saveKeys, keyboardHere } from './shortcuts.js';
 // The version number players see (package.json publicVersion; npm run bump -- X.Y.Z --public N.N keeps it in step).
-const SHOWN_VERSION = '1.0';
+const SHOWN_VERSION = '1.1';
 
 const hub = () => globalThis.Ziggle;
 const LOOKS = Object.freeze([

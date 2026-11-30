@@ -1,7 +1,7 @@
 // Memory Mischief is an original Ziggle game. All rounds are generated locally.
 export const BUDDIES = Object.freeze([
   Object.freeze({ id: 'star', name: 'Star', emoji: '⭐', color: '#e9b949' }),
-  Object.freeze({ id: 'moon', name: 'Moon', emoji: '🌙', color: '#a797dc' }),
+  Object.freeze({ id: 'moon', name: 'Moon', emoji: '🌙', color: '#6fb7c9' }),
   Object.freeze({ id: 'leaf', name: 'Leaf', emoji: '🌿', color: '#75ad82' }),
   Object.freeze({ id: 'berry', name: 'Berry', emoji: '🍓', color: '#dc8093' }),
   Object.freeze({ id: 'cloud', name: 'Cloud', emoji: '☁️', color: '#75abc6' }),
@@ -15,18 +15,84 @@ const DAY_FRIENDS = Object.freeze({
   science: '🔬 Microscope|🧪 Test tube|🧲 Magnet|🧬 DNA|🔭 Telescope|💡 Bulb',
   animals: '🦁 Lion|🐘 Elephant|🦒 Giraffe|🐼 Panda|🦊 Fox|🐧 Penguin',
   nature: '🌲 Pine|🍄 Mushroom|🏔️ Mountain|🍂 Leaf|🦋 Butterfly|🌈 Rainbow',
-  ocean: '🐙 Octopus|🐬 Dolphin|🦀 Crab|🐠 Fish|🐳 Whale|🐚 Shell',
+  ocean: '🦐 Shrimp|🐬 Dolphin|🦀 Crab|🐠 Fish|🐳 Whale|🐚 Shell',
   art: '🎨 Palette|🖌️ Brush|🖼️ Painting|✏️ Pencil|🎭 Masks|🧵 Thread',
   garden: '🌻 Sunflower|🐝 Bee|🌷 Tulip|🐞 Ladybird|🥕 Carrot|🐌 Snail',
   music: '🎸 Guitar|🥁 Drum|🎹 Piano|🎺 Trumpet|🎻 Violin|🎤 Mic',
   kitchen: '☕ Coffee|🍳 Pan|🥄 Spoon|🧁 Cupcake|🫖 Teapot|🥐 Croissant',
-  festivals: '🎃 Pumpkin|👻 Ghost|🦇 Bat|🕷️ Spider|🍬 Sweet|🧙 Wizard',
+  festivals: '🎃 Pumpkin|👻 Ghost|🦇 Bat|🕷️ Spider|🍬 Sweet|🧹 Broom',
   weather: '❄️ Snowflake|⛄ Snowman|🌧️ Rain|☀️ Sun|🌈 Rainbow|⚡ Lightning',
   movies: '🎬 Clapper|🍿 Popcorn|🎥 Camera|🎟️ Ticket|⭐ Star|📽️ Projector',
 });
 export const DAY_FRIEND_THEMES = Object.freeze(Object.keys(DAY_FRIENDS));
 /** The six friends for a day theme as [[picture, name], …], or null for no theme (the six usual friends). */
 export const dayFriends = theme => (Object.hasOwn(DAY_FRIENDS, theme) ? DAY_FRIENDS[theme].split('|').map(row => { const at = row.indexOf(' '); return [row.slice(0, at), row.slice(at + 1)]; }) : null);
+
+// A new six every day (2.101, 30 Nov 2026): on a day with no special theme, Today's friends come from one of
+// these sets, the same for everyone that day. Pictures and names only: the trail, the shuffle, the seed and the score
+// are untouched. `classic` is the six drawn friends, one set among the rest. No purple pictures.
+const DAILY_SETS = Object.freeze({
+  classic: null,
+  bakery: '🥐 Croissant|🧁 Cupcake|🥨 Pretzel|🍩 Donut|🍪 Cookie|🥞 Pancakes',
+  pets: '🐱 Cat|🐶 Dog|🐰 Rabbit|🐹 Hamster|🐢 Turtle|🐠 Goldfish',
+  farm: '🐄 Cow|🐖 Pig|🐑 Sheep|🐓 Rooster|🐴 Horse|🦆 Duck',
+  fruit: '🍎 Apple|🍌 Banana|🍒 Cherries|🍉 Watermelon|🍍 Pineapple|🍋 Lemon',
+  veggies: '🥕 Carrot|🥦 Broccoli|🌽 Corn|🍅 Tomato|🥔 Potato|🥒 Cucumber',
+  sports: '⚽ Soccer ball|🏀 Basketball|🎾 Tennis ball|🏈 Football|⚾ Baseball|🏓 Ping-pong',
+  wheels: '🚗 Car|🚌 Bus|🚂 Train|✈️ Plane|🚲 Bike|⛵ Sailboat',
+  safari: '🦁 Lion|🦓 Zebra|🦒 Giraffe|🐘 Elephant|🦛 Hippo|🦏 Rhino',
+  bugs: '🐝 Bee|🐞 Ladybug|🦋 Butterfly|🐜 Ant|🐛 Caterpillar|🦗 Cricket',
+  birds: '🦉 Owl|🦜 Parrot|🐧 Penguin|🦩 Flamingo|🦅 Eagle|🦢 Swan',
+  toys: '🧸 Teddy|🪀 Yo-yo|🪁 Kite|🎈 Balloon|🧩 Puzzle|🎲 Dice',
+  beach: '🏖️ Beach|🐚 Shell|🦀 Crab|🍦 Ice cream|🌴 Palm tree|🕶️ Sunglasses',
+  snacks: '🍕 Pizza|🍔 Burger|🌭 Hot dog|🍟 Fries|🌮 Taco|🍿 Popcorn',
+  sweets: '🍫 Chocolate|🍭 Lollipop|🍮 Pudding|🍰 Cake|🍯 Honey|🥧 Pie',
+  camping: '⛺ Tent|🔥 Campfire|🔦 Flashlight|🧭 Compass|🌲 Pine tree|🎒 Backpack',
+  toolbox: '🔨 Hammer|🔧 Wrench|✂️ Scissors|🔩 Bolt|📏 Ruler|🧰 Toolbox',
+  school: '✏️ Pencil|📚 Books|📐 Triangle|🖍️ Crayon|🔔 Bell|🎨 Paints',
+  deep: '🦈 Shark|🐬 Dolphin|🦑 Squid|🐡 Pufferfish|🦞 Lobster|🐳 Whale',
+  forest: '🦊 Fox|🦔 Hedgehog|🦌 Deer|🐿️ Squirrel|🦇 Bat|🍄 Mushroom',
+  flowers: '🌻 Sunflower|🌷 Tulip|🌹 Rose|🌸 Blossom|🌼 Daisy|🌵 Cactus',
+  sky: '☀️ Sun|🌙 Moon|⭐ Star|☁️ Cloud|🌈 Rainbow|⚡ Lightning',
+  band: '🎸 Guitar|🥁 Drum|🎹 Piano|🎺 Trumpet|🎻 Violin|🎷 Sax',
+  space: '🚀 Rocket|🪐 Saturn|🛸 UFO|🌍 Earth|☄️ Comet|👽 Alien',
+  legends: '🐉 Dragon|🏰 Castle|🦖 T. rex|🦕 Long-neck|🧞 Genie|🧜 Mermaid',
+  breakfast: '🥚 Egg|🥓 Bacon|🧇 Waffle|🥯 Bagel|🥛 Milk|☕ Coffee',
+  closet: '👕 T-shirt|👖 Jeans|🧢 Cap|🧣 Scarf|🧤 Gloves|👟 Sneaker',
+  party: '🎉 Popper|🎁 Gift|🎂 Birthday cake|🎈 Balloon|🎊 Confetti|🕯️ Candle',
+  home: '🛋️ Couch|🛏️ Bed|🚪 Door|🪑 Chair|🕰️ Clock|💡 Lamp',
+  champions: '🏆 Trophy|🥇 Medal|🛹 Skateboard|⛸️ Skate|🎳 Bowling|🏹 Bow',
+  scaly: '🐢 Turtle|🐸 Frog|🦎 Lizard|🐊 Crocodile|🐍 Snake|🦖 Dino',
+});
+export const DAILY_SET_NAMES = Object.freeze(Object.keys(DAILY_SETS));
+/** Days before this keep the six drawn friends, so the archive shows what was played then. */
+export const DAILY_SETS_FROM = '2026-11-30';
+const rows = text => text.split('|').map(row => { const at = row.indexOf(' '); return [row.slice(0, at), row.slice(at + 1)]; });
+const dayIndex = date => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(date)); return m ? Math.floor(Date.UTC(+m[1], +m[2] - 1, +m[3]) / 86400000) : null; };
+const cycleOrder = cycle => shuffle(DAILY_SET_NAMES, randomFor(`memory-sets|${cycle}`));
+/**
+ * The set for a day with no special theme: every set once per cycle, in a seeded order (Fisher–Yates), so the same
+ * set never comes round two days running, even where one cycle meets the next. Null before DAILY_SETS_FROM.
+ */
+export function dailySetName(date) {
+  const day = dayIndex(date);
+  if (day === null || !(date >= DAILY_SETS_FROM)) return null;
+  const count = DAILY_SET_NAMES.length, cycle = Math.floor(day / count), place = day - cycle * count;
+  const order = cycleOrder(cycle);
+  if (order[0] === cycleOrder(cycle - 1).at(-1)) [order[0], order[1]] = [order[1], order[0]];
+  return order[place];
+}
+/** Today's six as [[picture, name], …]: a special day's friends first, else the day's set; null means the six drawn friends. */
+export function dailyFriends(date, theme = null) {
+  if (theme && Object.hasOwn(DAY_FRIENDS, theme)) return dayFriends(theme);
+  const name = dailySetName(date);
+  return name && DAILY_SETS[name] ? rows(DAILY_SETS[name]) : null;
+}
+
+// The practice catalog is frozen once released, so its two purple pictures are swapped as they are shown.
+const NOT_PURPLE = Object.freeze({ '🐙': ['🦐', 'Shrimp'], '☂️': ['🌊', 'Wave'] });
+/** A practice set's rows with any purple picture swapped for a friendlier one (pictures and names only). */
+export const withoutPurple = list => (Array.isArray(list) ? list.map(row => (Array.isArray(row) && Object.hasOwn(NOT_PURPLE, row[0]) ? [...NOT_PURPLE[row[0]]] : row)) : list);
 
 const mode = (label, description, lengths, reverseRounds, watchMs) => Object.freeze({
   label, description, lengths: Object.freeze(lengths),

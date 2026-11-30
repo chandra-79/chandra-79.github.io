@@ -188,3 +188,4 @@ html body #arrow-completion button{flex:0 1 auto;min-width:150px;min-height:44px
 @media (width<=650px){html body #arrow-completion{grid-template-columns:1fr;padding:10px 12px}html body #arrow-completion h2{font-size:18px}html body #arrow-completion button{flex:1;min-width:0}}
 #board[inert]{opacity:.9}
 #board[inert] :is(.gates,.ties){display:none}
+:root{--bar-art:url(/play/art/arrows.svg);--bar-still:url(/play/art/still/arrows.svg);--game:#e2584a;--gl:#b32b1d;--gls:#fcd3cf;--gd:#ea877d;--gds:#4d1e1a}

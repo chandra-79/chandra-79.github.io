@@ -54,7 +54,7 @@ h1,h2,h3,p{margin:0}
 .memory-board{aspect-ratio:1.8;width:100%;max-width:540px;margin:auto;position:relative}
 .buddy{left:calc(var(--col) * 33.3333% + 8px);top:calc(var(--row) * 50% + 7px);border:2px solid var(--buddy-edge);background:var(--buddy-bg);color:#35304b;width:calc(33.3333% - 16px);height:calc(50% - 14px);box-shadow:0 4px 0 var(--buddy-edge);border-radius:22px;flex-direction:column;justify-content:center;align-items:center;padding:5px;transition:left .65s cubic-bezier(.25,.8,.25,1),top .65s cubic-bezier(.25,.8,.25,1),transform .16s,box-shadow .16s,opacity .16s;display:flex;position:absolute}
 .buddy[data-buddy=star]{--buddy-bg:#fff0b3;--buddy-edge:#ebd78e}
-.buddy[data-buddy=moon]{--buddy-bg:#e5dbff;--buddy-edge:#cbb7ec}
+.buddy[data-buddy=moon]{--buddy-bg:#d3efe9;--buddy-edge:#a7d6cc}
 .buddy[data-buddy=leaf]{--buddy-bg:#d9edc5;--buddy-edge:#b7d49a}
 .buddy[data-buddy=berry]{--buddy-bg:#ffd9dc;--buddy-edge:#efb6be}
 .buddy[data-buddy=cloud]{--buddy-bg:#d4eaf9;--buddy-edge:#b1d0e3}
@@ -78,7 +78,7 @@ h1,h2,h3,p{margin:0}
 .trail-bead.filled{background:var(--accent-soft);border-style:solid;font-size:16px}
 .trail-bead.next{border:2px solid var(--accent)}
 .game-actions{justify-content:center;align-items:center;gap:10px;min-height:62px;padding:7px 18px 17px;display:flex}
-.primary-action{background:var(--accent);min-height:45px;color:var(--paper);border-radius:14px;padding:12px 23px;font-size:15px;font-weight:800;transition:transform .15s;box-shadow:0 3px #352052}
+.primary-action{background:var(--accent);min-height:45px;color:var(--paper);border-radius:14px;padding:12px 23px;font-size:15px;font-weight:800;transition:transform .15s;box-shadow:0 3px #0003}
 .primary-action>span{margin-left:17px}
 .primary-action:hover{transform:translateY(-2px)}
 .secondary-action{border:1px solid var(--stroke);min-height:40px;color:var(--muted);border-radius:9px;padding:9px 12px;font-size:12px;font-weight:700}
@@ -142,7 +142,7 @@ h1,h2,h3,p{margin:0}
 .memory-footer{border-top:1px solid var(--stroke);color:var(--muted);justify-content:space-between;align-items:center;gap:15px;padding:19px 0 27px;font-size:12px;line-height:1.6;display:flex}
 .memory-footer a{color:var(--accent);text-decoration:none}
 #memory-dialog{border:1px solid var(--stroke);background:var(--surface);width:calc(100% - 32px);max-width:480px;max-height:calc(100dvh - 40px);color:var(--ink);border-radius:22px;padding:34px 29px 27px;overflow:auto}
-#memory-dialog::backdrop{backdrop-filter:blur(6px);background:#23183190}
+#memory-dialog::backdrop{backdrop-filter:blur(6px);background:#28223d90}
 .dialog-close{position:absolute;top:10px;right:10px}
 #memory-dialog h2{letter-spacing:-1px;margin:12px 0 18px;font-size:29px}
 #memory-dialog p,#memory-dialog li{color:var(--muted);margin:11px 0;font-size:12px;line-height:1.8}
@@ -255,3 +255,4 @@ html[data-play-focus] .memory-shell .game-bar .bar-chip{display:none!important}
 /* 2.59: a touch phone has no number keys, so the "or use keys 1–6" tip only shows where a keyboard is likely. */
 @media(hover:none) and (pointer:coarse){.keys-note{display:none}}
 @media (width<=650px){html[data-play-focus] .memory-shell .game-bar:has(.mode-switch) h1{clip:rect(0 0 0 0)!important;white-space:nowrap!important;width:1px!important;height:1px!important;position:absolute!important;overflow:hidden!important}}
+:root{--bar-art:url(/play/art/memory.svg);--bar-still:url(/play/art/still/memory.svg);--game:#d9506f;--gl:#b12646;--gls:#fccfd9;--gd:#e5869c;--gds:#4d1a25}

@@ -50,9 +50,9 @@ if (bar) {
     const put = (el, rules) => { for (const [key, value] of Object.entries(rules)) { if (on && value) el.style.setProperty(key, value, 'important'); else el.style.removeProperty(key); } };
     // Arrow Escape's three-way switch (Today, Practice, Twists) takes a row of its own on an upright phone, so the labels never squeeze.
     const three = !sideways.matches && !!bar.querySelector('.mode-switch[data-three]');
-    // 2.98: slim on every phone. Upright: 44 px, the buttons keep their 44 px touch height. Sideways, where height is scarce: 36 px, 32 px buttons.
+    // 2.98: slim on every phone. Upright: 44 px buttons (touch height) with 5 px of room above and below (2.101), so they never sit on the bar's edge. Sideways, where height is scarce: 36 px, 32 px buttons.
     const low = sideways.matches, tall = low ? '32px' : '44px';
-    put(bar, { display: 'flex', 'flex-wrap': three ? 'wrap' : 'nowrap', 'align-items': 'center', gap: tight ? '2px' : '6px', padding: three ? '4px 8px' : tight ? '0 3px' : low ? '0 6px' : '0 8px', 'min-height': low ? '36px' : '44px', height: 'auto', 'max-height': three ? 'none' : '', 'margin-bottom': low ? '2px' : '4px', 'max-width': '100%', 'box-sizing': 'border-box', overflow: 'hidden' });
+    put(bar, { display: 'flex', 'flex-wrap': three ? 'wrap' : 'nowrap', 'align-items': 'center', gap: tight ? '2px' : low ? '6px' : '8px', padding: three ? '5px 8px' : tight ? '4px 3px' : low ? '0 6px' : '5px 8px', 'min-height': low ? '36px' : '44px', height: 'auto', 'max-height': three ? 'none' : '', 'margin-bottom': low ? '2px' : '4px', 'max-width': '100%', 'box-sizing': 'border-box', overflow: 'hidden' });
     for (const el of bar.children) {
       if (el === mark) { put(el, { flex: 'none', margin: tight ? '0' : '0 2px 0 0' }); logo.width = logo.height = low ? 28 : 38; }
       else if (el.matches('.focus-toggle,.assist-open,.drawer-button')) put(el, { flex: 'none', margin: '0', width: 'auto', height: tall, 'min-height': tall, 'min-width': 'max-content', padding: tight ? '0 3px' : innerWidth <= 340 ? '0 6px' : '0 12px', 'font-size': '14px', 'box-sizing': 'border-box' });

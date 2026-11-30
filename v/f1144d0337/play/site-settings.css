@@ -86,7 +86,7 @@
 .settings-dialog .option-tick{visibility:hidden;flex:none;width:1em;color:var(--accent)}
 .settings-dialog .skin-option:has(input:checked) .option-tick{visibility:visible}
 .settings-dialog .mode-option:has(input:checked){box-shadow:inset 0 -3px var(--accent)}
-.settings-dialog .look-paper .swatch{background:linear-gradient(135deg,#ebe3cf 50%,#ad3f28 50%)}
+.settings-dialog .look-paper .swatch{background:linear-gradient(135deg,#fbe4c4 50%,#bb3419 50%)}
 .settings-dialog .look-press .swatch{background:linear-gradient(135deg,#e7e3d9 50%,#b72e18 50%)}
 .settings-dialog .look-storybook .swatch{background:linear-gradient(135deg,#e8edcb 50%,#a64624 50%)}
 .settings-dialog .look-swiss .swatch{background:linear-gradient(135deg,#fff3a3 50%,#111111 50%)}

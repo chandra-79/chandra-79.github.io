@@ -217,3 +217,4 @@ html[data-play-focus] body #game-drawer#game-drawer>:is(.puzzle-settings,.puzzle
 html[data-play-focus] body #game-drawer#game-drawer>.game-bar-items{max-width:none!important;overflow:visible!important;flex-wrap:wrap!important;gap:10px!important}
 html[data-play-focus] body #game-drawer#game-drawer>.game-bar-items .variant-list{max-width:none!important;width:100%!important;flex-wrap:wrap!important;overflow:visible!important;gap:8px}
 html[data-play-focus] body #game-drawer.sudoku-side>.game-bar-items{order:1}
+:root{--bar-art:url(/play/art/sudoku.svg);--bar-still:url(/play/art/still/sudoku.svg);--game:#3e8e4f;--gl:#1c702e;--gls:#cffcd8;--gd:#33cc54;--gds:#1a4d24}
