@@ -323,14 +323,13 @@ function bumpAnimation(path,group){
   const restore=()=>setShape(group,path,geometry(path),true);
   const hit=()=>{tone(false);haptic([50,40,80]);group.classList.add('blocked');blockerGroup?.classList.remove('bumped');blockerGroup?.style?.setProperty?.('--nx',`${dx*3}px`);blockerGroup?.style?.setProperty?.('--ny',`${dy*3}px`);void blockerGroup?.getBoundingClientRect();blockerGroup?.classList.add('bumped');contactFx($('board'),last[0]+dx*reach,last[1]+dy*reach,$('board-viewport'));
     setTimeout(()=>{group.classList.remove('blocked');blockerGroup?.classList.remove('bumped');},520);};
-  if(calmNow()){hit();return;}
-  const out=Math.min(260,120+gap*28),back=380,start=performance.now(),generation=state.generation;
+  const calm=calmNow(),out=Math.min(260,120+gap*28),back=380,start=performance.now(),generation=state.generation;
   group.classList.add('bumping');let struck=false;
   const frame=now=>{
     if(generation!==state.generation||!group.isConnected)return;
     const e=now-start;
     if(e<out){const t=e/out;draw(reach*t*t);}
-    else{if(!struck){struck=true;hit();}const t=Math.min(1,(e-out)/back);draw(reach*(1-t)*(1-t)-step*.16*Math.sin(Math.PI*t));if(t>=1){restore();group.classList.remove('bumping');return;}}
+    else{if(!struck){struck=true;hit();}const t=Math.min(1,(e-out)/back);draw(reach*(1-t)*(1-t)-(calm?0:step*.16*Math.sin(Math.PI*t)));if(t>=1){restore();group.classList.remove('bumping');return;}}
     requestAnimationFrame(frame);
   };
   requestAnimationFrame(frame);

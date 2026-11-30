@@ -8,7 +8,14 @@ dialog.level-end .tomorrow-card{margin:0 0 12px;padding:8px 14px}
 .ziggle-remind .remind-times{margin:0 0 10px}
 .ziggle-remind .remind-times button{font-weight:600}
 .ziggle-remind .remind-times button[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent)}
-.ziggle-remind .remind-other{margin:10px 0 0;font-size:14px}
-.ziggle-remind .remind-other a{color:inherit}
+.ziggle-remind .remind-pick{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px;font-size:15px;font-weight:600}
+.ziggle-remind .remind-pick input{min-height:44px;min-width:9.5em;border:1px solid var(--stroke);border-radius:12px;background:var(--surface-soft);color:var(--ink);padding:6px 10px;font:inherit;font-weight:800;color-scheme:inherit}
+.ziggle-remind .remind-pick input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.ziggle-remind .remind-when{margin:0 0 10px;font-size:14px;color:var(--muted)}
+.ziggle-remind .remind-google{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;border:1px solid var(--accent);border-radius:12px;background:var(--accent);color:var(--paper);padding:8px;font-size:15px;font-weight:800;text-decoration:none;line-height:1.2}
+.ziggle-remind .remind-google:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.ziggle-remind .remind-other{margin:10px 0 0;font-size:14px;line-height:1.4}
+.ziggle-remind .remind-other button{all:unset;cursor:pointer;color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.ziggle-remind .remind-other button:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
 .ziggle-remind .hello-told:empty{display:none}
 .ziggle-remind .hello-told{color:var(--muted);margin:8px 0 0;font-size:14px}
