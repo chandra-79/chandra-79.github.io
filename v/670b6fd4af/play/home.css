@@ -436,7 +436,7 @@ img.game-art,.game-card img.game-art{object-fit:contain}
 .today-list a[data-game=weaver]{--c1:#5799dc;--c2:#2568ad}
 .today-list a[data-game=lock]{--c1:#f3c354;--c2:#c59422}
 .today-list a[data-game=arrows]{--c1:#e8796e;--c2:#b9483d}
-.today-list a[data-game=memory]{--c1:#9579d4;--c2:#6547a5}
+.today-list a[data-game=memory]{--c1:#e47a92;--c2:#b23a57}
 .today-list a[data-game=sudoku]{--c1:#65a572;--c2:#337441}
 .today-list a[data-game=sums]{--c1:#ed8056;--c2:#be4f24}
 @property --today-fill{syntax:"<percentage>";inherits:true;initial-value:100%}
