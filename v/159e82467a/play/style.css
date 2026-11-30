@@ -134,7 +134,7 @@ kbd{color:#847291;background:#fcfaff;border:1px solid #e3dce9;border-bottom-widt
 .arrow-group:focus-visible .arrow-head{stroke-width:5px}
 .arrow-group.hinted{filter:drop-shadow(0 0 5px #a18ce6);animation:.9s infinite alternate hint-pulse}
 .arrow-group.blocked{animation:.36s ease-in-out blocked}
-.arrow-group.blocked path{stroke:#dc4971!important}
+.arrow-group.blocked :is(.arrow-ink,.arrow-head){stroke:#dc4971!important}
 .arrow-group.escaping{pointer-events:none}
 .board-dot{fill:#c9bbdc;opacity:.45}
 .theme-border .arrow-ink{stroke-width:6px}

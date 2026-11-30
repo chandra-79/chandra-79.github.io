@@ -30,3 +30,15 @@
 .day-about{color:var(--muted);font-size:14px;line-height:1.45}
 .day-extra a{color:var(--accent);font-size:14px;font-weight:700}
 @media (width<=650px){.day-card{align-items:flex-start;gap:12px;padding:12px}.day-card img{width:52px;height:52px;border-radius:14px}}
+/* 2.105: share one sticker. A share icon in each sticker's corner, a "Share it" link on the celebration, and the card a friend's link shows. */
+#egg-grid .egg-share{position:absolute;top:4px;right:4px;display:grid;place-items:center;width:32px;height:32px;margin:0;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;color:var(--accent);cursor:pointer}
+#egg-grid .egg-share:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){#egg-grid .egg-share:hover{background:var(--surface)}}
+@media (width<=650px){#egg-grid .egg-share{top:2px;right:2px}}
+.egg-cheer .egg-share{flex:none;display:grid;place-items:center;width:32px;height:32px;margin:-4px -8px -4px 0;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;color:var(--accent);cursor:pointer}
+.egg-cheer .egg-share:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.egg-links{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px}
+.egg-card .egg-share-link{align-self:auto;width:auto;height:auto;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:var(--accent);font:inherit;font-size:14px;font-weight:700;line-height:1.35;text-decoration:underline;cursor:pointer}
+@media (hover:hover) and (pointer:fine){.egg-card .egg-share-link:hover{background:none;color:var(--ink)}}
+.friend-symbol{flex:none;display:grid;place-items:center;width:72px;height:72px;border-radius:20px;background:var(--accent-soft);font-size:40px;line-height:1}
+@media (width<=650px){.friend-symbol{width:52px;height:52px;border-radius:14px;font-size:30px}}

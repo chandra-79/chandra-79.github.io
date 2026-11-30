@@ -65,7 +65,7 @@ const archiveDate=(()=>{if(typeof URLSearchParams!=='function'||!globalThis.loca
 const seedFor = date => [...date].reduce((n,c)=>((n*31+c.charCodeAt(0))>>>0),71);
 const formatTime = seconds => `${String(Math.floor(seconds/60)).padStart(2,'0')}:${String(seconds%60).padStart(2,'0')}`;
 const ziggle = () => globalThis.Ziggle;
-function tone(success=true) { playSound(success?'launch':'bump'); }
+function tone(success=true) { playSound(success?'launch':'boing'); }
 function setSound(on){ const hub=ziggle(); if(!hub)return; const profile=hub.profile(); profile.sound=on; hub.saveProfile(profile); }
 function updateDailyStats(){
   const stats=dailyStats(saved);
@@ -287,7 +287,7 @@ function escapeAnimation(path,group,done) {
   const bodyLength=lengths.at(-1),room=Math.max(0,dx>0?565-last[0]:dx<0?last[0]-35:dy>0?565-last[1]:last[1]-35),travel=room+bodyLength+step*2;
   points.push([last[0]+dx*travel,last[1]+dy*travel]);lengths.push(bodyLength+travel);
   function at(distance){let i=1;while(i<lengths.length-1&&lengths[i]<distance)i++;const t=(distance-lengths[i-1])/(lengths[i]-lengths[i-1]);return [points[i-1][0]+(points[i][0]-points[i-1][0])*t,points[i-1][1]+(points[i][1]-points[i-1][1])*t];}
-  const calm=calmNow(),duration=calm?0:escapeDuration(travel,step),start=performance.now(),generation=state.generation;
+  const calm=calmNow(),duration=escapeDuration(travel,step),start=performance.now(),generation=state.generation;
   group.classList.add('escaping');group.querySelector('.arrow-label')?.remove();group.querySelector('.snake-eye')?.remove();
   if(!calm)playSound('glide',{dur:duration/1000});
   let sparked=false;
@@ -307,7 +307,7 @@ function sparkAtEdge(path,points){
   const pt=board.createSVGPoint();pt.x=edge[0];pt.y=edge[1];const screen=pt.matrixTransform(matrix);
   const view=$('board-viewport').getBoundingClientRect();
   const x=Math.max(view.left+6,Math.min(view.right-6,screen.x)),y=Math.max(view.top+6,Math.min(view.bottom-6,screen.y));
-  playSound('exit');burst(x,y,{colors:palette[path.color],count:12,spread:62,size:7});haptic(14);
+  playSound('exit');burst(x,y,{colors:palette[path.color],count:12,spread:62,size:7});
 }
 function bumpAnimation(path,group){
   const [dx,dy]=path.direction,[hx,hy]=path.cells.at(-1);
@@ -321,16 +321,16 @@ function bumpAnimation(path,group){
   const at=distance=>{let i=1;while(i<lengths.length-1&&lengths[i]<distance)i++;const t=(distance-lengths[i-1])/(lengths[i]-lengths[i-1]||1);return [points[i-1][0]+(points[i][0]-points[i-1][0])*t,points[i-1][1]+(points[i][1]-points[i-1][1])*t];};
   const draw=shift=>{const moving=[at(Math.max(0,shift))];for(let i=1;i<points.length;i++)if(lengths[i]>shift&&lengths[i]<shift+bodyLength)moving.push(points[i]);moving.push(at(shift+bodyLength));setShape(group,path,moving,true);};
   const restore=()=>setShape(group,path,geometry(path),true);
-  const hit=()=>{tone(false);haptic([35,45,35]);group.classList.add('blocked');blockerGroup?.classList.remove('bumped');blockerGroup?.style?.setProperty?.('--nx',`${dx*3}px`);blockerGroup?.style?.setProperty?.('--ny',`${dy*3}px`);void blockerGroup?.getBoundingClientRect();blockerGroup?.classList.add('bumped');contactFx($('board'),last[0]+dx*reach,last[1]+dy*reach,$('board-viewport'));
+  const hit=()=>{tone(false);haptic([50,40,80]);group.classList.add('blocked');blockerGroup?.classList.remove('bumped');blockerGroup?.style?.setProperty?.('--nx',`${dx*3}px`);blockerGroup?.style?.setProperty?.('--ny',`${dy*3}px`);void blockerGroup?.getBoundingClientRect();blockerGroup?.classList.add('bumped');contactFx($('board'),last[0]+dx*reach,last[1]+dy*reach,$('board-viewport'));
     setTimeout(()=>{group.classList.remove('blocked');blockerGroup?.classList.remove('bumped');},520);};
   if(calmNow()){hit();return;}
-  const out=Math.min(260,120+gap*28),back=360,start=performance.now(),generation=state.generation;
+  const out=Math.min(260,120+gap*28),back=380,start=performance.now(),generation=state.generation;
   group.classList.add('bumping');let struck=false;
   const frame=now=>{
     if(generation!==state.generation||!group.isConnected)return;
     const e=now-start;
     if(e<out){const t=e/out;draw(reach*t*t);}
-    else{if(!struck){struck=true;hit();}const t=Math.min(1,(e-out)/back);const spring=Math.cos(t*Math.PI*2.5)*Math.pow(1-t,2);draw(reach*Math.max(-.12,spring));if(t>=1){restore();group.classList.remove('bumping');return;}}
+    else{if(!struck){struck=true;hit();}const t=Math.min(1,(e-out)/back);draw(reach*(1-t)*(1-t)-step*.16*Math.sin(Math.PI*t));if(t>=1){restore();group.classList.remove('bumping');return;}}
     requestAnimationFrame(frame);
   };
   requestAnimationFrame(frame);
@@ -348,8 +348,8 @@ function tapArrow(id){
   const check=free(path);
   if(!check.ok){
     const learning=state.mode==='learn';if(!learning)state.lives--;
-    state.flagged.add(id);group.classList.add('flagged');missFx();$('arrow-address').value='';if(returnToCommand)$('arrow-address').focus();
-    if(check.reason==='blocked')bumpAnimation(path,group);else{tone(false);haptic([35,45,35]);refuseFor(pc(),$('board'),path,group,check);}
+    state.flagged.add(id);group.classList.add('flagged');missFx();if(!returnToCommand)selectArrow(null,{announce:false});$('arrow-address').value='';if(returnToCommand)$('arrow-address').focus();
+    if(check.reason==='blocked')bumpAnimation(path,group);else{tone(false);haptic([50,40,80]);refuseFor(pc(),$('board'),path,group,check);}
     message(learning?'That one is blocked, so it bumps and turns red. Free the arrow in its way first.':state.lives?whyBlocked(path,check):'Out of hearts. A fresh start is one tap away.','warning');updateHud();
     if(!learning)$('hearts').children[state.lives]?.classList.add('going');
     if(!state.lives){state.ended=true;if(state.mode==='daily')recordDailyResult(saved,activeDailyDate,{won:false,lives:0,elapsed:state.elapsed});updateHud();showFailure();}saveSession();return;
