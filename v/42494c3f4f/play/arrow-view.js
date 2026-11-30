@@ -8,32 +8,35 @@ const zoomOut = document.getElementById('board-zoom-out');
 const zoomFit = document.getElementById('board-zoom-fit');
 const zoomLabel = document.getElementById('board-zoom-level');
 let zoom = 1, boardSize = 0, viewWidth = 0, viewHeight = 0, maximized = false;
-let backgroundStates = [];
+let backgroundStates = [], pointing = false;
 // Arrow IDs (computers only) find their own clear spot; loaded on demand to keep the page light.
 if (board && globalThis.matchMedia?.('(hover: hover) and (pointer: fine)')?.matches) import('./arrow-labels.js').catch(() => {});
 
-function resizeBoard(center = true) {
+// The board is the player's (2.104.4): zoom keeps the point under the finger or pointer (or the middle) where it was.
+function resizeBoard(center = true, ax = viewWidth / 2, ay = viewHeight / 2) {
   const previousLeft = Math.max(12, (viewWidth - boardSize) / 2);
-  const x = boardSize ? (viewport.scrollLeft + viewWidth / 2 - previousLeft) / boardSize : .5;
-  const y = boardSize ? (viewport.scrollTop + viewHeight / 2 - 12) / boardSize : .5;
+  const x = boardSize ? (viewport.scrollLeft + ax - previousLeft) / boardSize : .5;
+  const y = boardSize ? (viewport.scrollTop + ay - 12) / boardSize : .5;
+  const same = ax === viewWidth / 2 && ay === viewHeight / 2;
   viewWidth = viewport.clientWidth;
   viewHeight = viewport.clientHeight;
+  if (same) { ax = viewWidth / 2; ay = viewHeight / 2; }
   const available = Math.max(1, Math.min(viewWidth, viewHeight) - 24);
   boardSize = Math.round(available * zoom);
   canvas.style.width = `${boardSize}px`;
   canvas.style.height = `${boardSize}px`;
   const nextLeft = Math.max(12, (viewWidth - boardSize) / 2);
-  viewport.scrollLeft = center ? Math.max(0, x * boardSize + nextLeft - viewWidth / 2) : 0;
-  viewport.scrollTop = center ? Math.max(0, y * boardSize + 12 - viewHeight / 2) : 0;
+  viewport.scrollLeft = center ? Math.max(0, x * boardSize + nextLeft - ax) : 0;
+  viewport.scrollTop = center ? Math.max(0, y * boardSize + 12 - ay) : 0;
   zoomLabel.textContent = `${Math.round(zoom * 100)}%`;
   zoomIn.disabled = zoom >= MAX_ZOOM;
   zoomOut.disabled = zoom <= 1;
 }
 
 let MAX_ZOOM = 3;
-function setZoom(value) {
+function setZoom(value, ax, ay) {
   zoom = Math.min(MAX_ZOOM, Math.max(1, value));
-  resizeBoard(zoom !== 1);
+  resizeBoard(zoom !== 1, ax, ay);
 }
 
 zoomIn.addEventListener('click', () => setZoom(zoom + .25));
@@ -64,6 +67,7 @@ function setMaximized(value) {
 maximize.addEventListener('click', () => setMaximized(!maximized));
 
 document.addEventListener('keydown', event => {
+  pointing = false;
   if (!maximized || !document.getElementById('modal-root').hidden || event.isComposing) return;
   if (event.key === 'Escape') {
     event.preventDefault(); event.stopImmediatePropagation(); setMaximized(false);
@@ -76,8 +80,10 @@ document.addEventListener('keydown', event => {
   }
 }, true);
 
+// Only keyboard play follows the chosen arrow; a tap or click never moves the board the player placed.
+viewport.addEventListener('pointerdown', () => { pointing = true; }, true);
 function revealArrow(arrow) {
-  if (!arrow || zoom <= 1) return;
+  if (!arrow || zoom <= 1 || pointing) return;
   const marker = arrow.querySelector('.arrow-head') || arrow;
   let bounds = marker.getBoundingClientRect();
   const label = (arrow.querySelector('.arrow-label') || (arrow.dataset?.id && board.querySelector?.(`.label-layer [data-for="${arrow.dataset.id}"]`)))?.getBoundingClientRect();
@@ -112,7 +118,13 @@ let resizeQueued = false;
 new ResizeObserver(() => {
   if (resizeQueued) return;
   resizeQueued = true;
-  requestAnimationFrame(() => { resizeQueued = false; resizeBoard(); });
+  requestAnimationFrame(() => {
+    resizeQueued = false;
+    // A small window or bar change (a phone's address bar, a longer message line) keeps the board the size the player chose.
+    const fit = Math.max(1, Math.min(viewport.clientWidth, viewport.clientHeight) - 24);
+    if (zoom > 1 && boardSize && Math.abs(fit / Math.max(1, Math.min(viewWidth, viewHeight) - 24) - 1) < .15) zoom = Math.min(MAX_ZOOM, Math.max(1, boardSize / fit));
+    resizeBoard();
+  });
 }).observe(viewport);
 let lastAcross = 0;
 function fitNewBoard() {
@@ -129,35 +141,5 @@ function fitNewBoard() {
 
 resizeBoard(false);
 
-const pinch = new Map();
-let pinchStart = 0, pinchZoom = 1, pinchClick = false;
-const spread = () => { const [a, b] = [...pinch.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
-viewport.addEventListener('pointerdown', event => {
-  if (!pinch.size) pinchClick = false;
-  if (event.pointerType !== 'touch') return;
-  pinch.set(event.pointerId, { x: event.clientX, y: event.clientY });
-  if (pinch.size === 2) { pinchClick = true; pinchStart = spread(); pinchZoom = zoom; }
-});
-viewport.addEventListener('pointermove', event => {
-  if (!pinch.has(event.pointerId)) return;
-  pinch.set(event.pointerId, { x: event.clientX, y: event.clientY });
-  if (pinch.size === 2 && pinchStart > 0) setZoom(Math.round((pinchZoom * spread() / pinchStart) * 20) / 20);
-});
-for (const type of ['pointerup', 'pointercancel', 'pointerleave']) viewport.addEventListener(type, event => { pinch.delete(event.pointerId); if (pinch.size < 2) pinchStart = 0; });
-
-viewport.addEventListener('click', event => { if (pinchClick && event.detail !== 0) { pinchClick = false; event.preventDefault(); event.stopImmediatePropagation(); } }, true);
-
-let dragFrom = null, dragged = false;
-viewport.addEventListener('pointerdown', event => {
-  if (event.pointerType !== 'mouse' || event.button !== 0 || zoom <= 1) return;
-  dragFrom = { x: event.clientX, y: event.clientY, left: viewport.scrollLeft, top: viewport.scrollTop }; dragged = false;
-});
-document.addEventListener?.('pointermove', event => {
-  if (!dragFrom || event.pointerType !== 'mouse') return;
-  const dx = event.clientX - dragFrom.x, dy = event.clientY - dragFrom.y;
-  if (!dragged && Math.hypot(dx, dy) < 6) return;
-  dragged = true; viewport.classList.add('panning');
-  viewport.scrollLeft = dragFrom.left - dx; viewport.scrollTop = dragFrom.top - dy;
-});
-document.addEventListener?.('pointerup', () => { dragFrom = null; viewport.classList.remove('panning'); });
-viewport.addEventListener('click', event => { if (dragged) { event.stopPropagation(); event.preventDefault(); dragged = false; } }, true);
+// Pinch, drag and wheel zoom load on demand (the page is at its size budget).
+import('./arrow-pan.js').then(m => m.default({ viewport, setZoom, zoom: () => zoom })).catch(() => {});

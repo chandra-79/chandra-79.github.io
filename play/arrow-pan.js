@@ -29,6 +29,22 @@ export default function pan({ viewport, setZoom, zoom }) {
     setZoom(zoom() * Math.exp(-Math.max(-50, Math.min(50, event.deltaY)) / 120), ...at(event.clientX, event.clientY));
   }, { passive: false });
 
+  // iPhone Safari ignores "don't scroll" when the board takes focus after a tapped arrow leaves, and jumped the board to
+  // another part (2.105.1). For a moment after a tap, a scroll the player didn't make is put back.
+  let pointing = false, held = null, touching = 0;
+  viewport.addEventListener('pointerdown', () => { pointing = true; }, true);
+  document.addEventListener('keydown', () => { pointing = false; }, true);
+  const hold = () => { if (pointing && !touching) held = { left: viewport.scrollLeft, top: viewport.scrollTop, until: performance.now() + 700 }; };
+  viewport.addEventListener('click', hold, true);
+  viewport.addEventListener('focusin', () => { if (!held) hold(); }, true);
+  viewport.addEventListener('scroll', () => {
+    if (!held || touching || performance.now() > held.until) { held = null; return; }
+    if (viewport.scrollLeft !== held.left) viewport.scrollLeft = held.left;
+    if (viewport.scrollTop !== held.top) viewport.scrollTop = held.top;
+  });
+  viewport.addEventListener('touchstart', () => { touching++; held = null; }, { passive: true });
+  for (const type of ['touchend', 'touchcancel']) viewport.addEventListener(type, () => { touching = Math.max(0, touching - 1); }, { passive: true });
+
   let dragFrom = null, dragged = false;
   viewport.addEventListener('pointerdown', event => {
     if (event.pointerType !== 'mouse' || event.button !== 0) return;
