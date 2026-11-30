@@ -71,3 +71,4 @@ dialog li,dialog p{font-size:15px;line-height:1.5}
 .vocab-layout:not(:has(>aside:not(.frame-drawer))){grid-template-columns:minmax(0,1fr)!important}
 /* Numbers and symbols in round badges sit on the centre of the capital letters, whatever the font (29 Nov 2026). */
 @supports (text-box:trim-both cap alphabetic){.circle-button:not(.dialog-close){display:block;line-height:1;text-box:trim-both cap alphabetic;align-content:center;padding-block:0}}
+:root{--bar-art:url(/play/art/vocab.svg);--bar-still:url(/play/art/still/vocab.svg);--game:#b9467a;--gl:#ab2b65;--gls:#fccfe3;--gd:#e187af;--gds:#4d1a31}
