@@ -21,7 +21,7 @@
 .board-toolbar{color:var(--muted)}
 .timer-button{background:var(--surface-soft);color:var(--muted)}
 .letter-cell{color:var(--ink)}
-.letter-cell:hover{background:var(--surface-soft)}
+@media(hover:hover) and (pointer:fine){.letter-cell:not(.found,.selecting,.selected,.selection-start,.hinted):hover{background:var(--surface-soft)}}
 .letter-cell.found{color:#231f1a}
 .letter-cell.selecting,.letter-cell.selected{background:var(--accent-soft);color:var(--accent)}
 .letter-cell.selection-start{background:var(--accent);color:var(--surface);box-shadow:inset 0 0 0 2px var(--accent)}
