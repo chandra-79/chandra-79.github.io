@@ -76,7 +76,7 @@ a{color:inherit;text-decoration:none}
 .browse-grid.flags{grid-template-columns:repeat(auto-fill,minmax(76px,1fr))}
 .tile{border-radius:10px;place-items:center;height:48px;font-size:28px;line-height:1;display:grid;overflow:hidden}
 .browse-grid.flags .tile{height:56px}
-.tile:hover{background:var(--surface)}
+@media(hover:hover) and (pointer:fine){.tile:hover{background:var(--surface)}}
 .browse-grid.flags .tile svg{width:auto;max-width:64px;height:auto;max-height:44px}
 .browse-detail{border:1px solid var(--stroke);border-radius:16px;grid-template-columns:auto 1fr;align-items:center;gap:4px 16px;margin-top:12px;padding:14px 16px;display:grid}
 .browse-detail .empty{color:var(--muted);grid-column:1/-1;margin:0;font-size:14px}

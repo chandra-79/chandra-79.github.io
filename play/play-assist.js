@@ -66,7 +66,7 @@ async function open(worked = false, lead = '') {
       const finish = button('Finish with help', () => {
         if (config.isDaily?.()) Z()?.markGuided?.(gameId(), true, date());
         close(); result();
-        showLevelEnd({ outcome: 'win', title: 'Finished with help', symbol: '✦', praise: 'Here it is. Good luck with the next one: it is a fresh start.', note: `Answer shown · your streak is safe · no points${Z()?.boards?.() ? ' or leaderboard entry' : ''}.`, focus: () => resultCard?.querySelector('button'), actions: [journeyActive() ? continueAction() : { id: 'home', label: 'Choose another puzzle →', primary: true, run: () => { location.href = '/#today'; } }, { id: 'review', label: 'Review my puzzle', run: review }] });
+        showLevelEnd({ outcome: 'win', celebrate: false, title: 'Finished with help', symbol: '✦', praise: 'Here it is. Good luck with the next one: it is a fresh start.', note: `Answer shown · your streak is safe · no points${Z()?.boards?.() ? ' or leaderboard entry' : ''}.`, focus: () => resultCard?.querySelector('button'), actions: [journeyActive() ? continueAction() : { id: 'home', label: 'Choose another puzzle →', primary: true, run: () => { location.href = '/#today'; } }, { id: 'review', label: 'Review my puzzle', run: review }] });
       }); finish.dataset.finishGuided = ''; finish.className = 'primary-button'; finish.focus();
     }
   } catch { status.textContent = 'Could not show the answer. Your moves are safe. Try again, or go back to the games.'; }
