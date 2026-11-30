@@ -1,5 +1,5 @@
 // Arrow Escape click effects (2.29.1): one soft ring that grows from a point, where the arrow was clicked or reached the edge.
-// (The screen-edge flash, board pulse, afterimages and glow of 2.27.5 were too much and are gone.) Nothing here runs with Calmer motion or reduced motion.
+// Nothing here runs with Calmer motion or reduced motion.
 const calm = () => globalThis.Ziggle?.calm?.() ?? matchMedia('(prefers-reduced-motion: reduce)').matches;
 // 2.77: an arrow leaves at one steady speed (no slow start), quick enough that a tap never feels like a wait. travel and step are in board units (the board is 530 across).
 export const escapeDuration = (travel, step) => Math.round(Math.max(180, Math.min(1400, travel / Math.max(step * 24, 430) * 1000)));
@@ -19,6 +19,7 @@ export function contactFx(board, sx, sy, viewport) {
   const pt = board.createSVGPoint(); pt.x = sx; pt.y = sy; const p = pt.matrixTransform(matrix), view = viewport?.getBoundingClientRect?.();
   const x = view ? Math.max(view.left + 6, Math.min(view.right - 6, p.x)) : p.x, y = view ? Math.max(view.top + 6, Math.min(view.bottom - 6, p.y)) : p.y;
   ringFx(x, y, '#e5484d', 56, 0);
+  viewport?.animate?.([0, -3, 3, -2, 2, -1, 0].map((x, i) => ({ transform: `translate(${x}px,${i % 2 ? 1 : 0}px)` })), { duration: 280, easing: 'ease-out' });
 }
 export function clickFx(group, color = '#f57863', board) {
   if (calm()) return;
