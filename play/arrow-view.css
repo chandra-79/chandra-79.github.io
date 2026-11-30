@@ -6,7 +6,7 @@
 #board-zoom-in,#board-zoom-out{width:36px;padding:0;font-size:22px;line-height:1}
 #board-zoom-level{text-align:center;font-variant-numeric:tabular-nums;width:43px;color:var(--muted);font-size:12px;font-weight:750}
 .board-view{min-height:0;padding-bottom:20px;position:relative}
-.board-view .board-wrap{touch-action:pan-x pan-y;aspect-ratio:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--accent) var(--surface-soft);-webkit-overflow-scrolling:touch;width:100%;height:490px;padding:12px;display:block;overflow:auto;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.board-view .board-wrap{touch-action:pan-x pan-y;aspect-ratio:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--accent) var(--surface-soft);-webkit-overflow-scrolling:touch;width:100%;height:490px;padding:12px;display:block;overflow:auto;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 .board-canvas{flex:none;width:100%;height:100%;margin:auto}
 .board-canvas #board{touch-action:pan-x pan-y;width:100%;height:100%;overflow:hidden}
 .board-view .board-label{bottom:4px}

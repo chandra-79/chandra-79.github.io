@@ -43,6 +43,7 @@ export default function pan({ viewport, setZoom, zoom }) {
     if (viewport.scrollTop !== held.top) viewport.scrollTop = held.top;
   });
   viewport.addEventListener('touchstart', () => { touching++; held = null; }, { passive: true });
+  viewport.addEventListener('wheel', () => { held = null; }, { passive: true });
   for (const type of ['touchend', 'touchcancel']) viewport.addEventListener(type, () => { touching = Math.max(0, touching - 1); }, { passive: true });
 
   let dragFrom = null, dragged = false;
@@ -55,7 +56,7 @@ export default function pan({ viewport, setZoom, zoom }) {
     if (!dragFrom || event.pointerType !== 'mouse') return;
     const dx = event.clientX - dragFrom.x, dy = event.clientY - dragFrom.y;
     if (!dragged && Math.hypot(dx, dy) < 6) return;
-    dragged = true; viewport.classList.add('panning');
+    dragged = true; held = null; viewport.classList.add('panning');
     viewport.scrollLeft = dragFrom.left - dx; viewport.scrollTop = dragFrom.top - dy;
   });
   document.addEventListener('pointerup', () => { dragFrom = null; viewport.classList.remove('panning'); });
