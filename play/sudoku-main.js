@@ -324,7 +324,7 @@ function afterChange() {
     lastUnits = new Set(now.map(unit => unit.id));
     placed = null;
   }
-  if (complete && !wasComplete) { wave(cells, { lift: 6, step: 6 }); feedback.win(); }
+  if (complete && !wasComplete) { wave(cells, { lift: 6, step: 6 }); feedback.solved(); }
   if (complete && !wasComplete) {
     persist();
     if (!isDaily() || !hub()?.helped?.('sudoku')) recordSudokuWin(progress, key);

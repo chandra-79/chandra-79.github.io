@@ -6,7 +6,7 @@ import { LEVELS, WORLD_TOUR, generateLevel, generateDaily, inferDailyTier, gener
 import { COLOUR_NAMES as colourNames, piecesHelp as helpFor, whyBlocked as whyFor, pieceWords as wordsFor, pieceBadges as badgesFor, piecesSvg, gatesOpenedBy as openedFor, refuse as refuseFor, boardFrame, helpBody, SHAPE_LABELS as shapeLabels } from './arrow-pieces.js';
 import { letters as columnName, createIdentifiers, normalizeIdentifier, findDirectionalNeighbor } from './keyboard.js';
 import { loadProgress, writeProgress, localDateKey, dailyStats, recordDailyResult, recordVisit, mergeStoredProgress, collectedTotal, collectedSince } from './progress.js';
-import { play as playSound, haptic, burst, isTouch, soundOn, confetti as fxConfetti } from './fx.js';
+import { play as playSound, haptic, burst, isTouch, soundOn } from './fx.js';
 
 const $ = (id) => document.getElementById(id);
 const canShowArrowIds = () => matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -449,7 +449,7 @@ function win(){
   const posts=state.mode==='daily'||(state.mode==='climb'&&state.climb.daily),lb=posts&&ziggle()?.boards?.();
   const nextLabel=state.mode==='climb'&&ladder()?`Next: ${ladder().label} →`:state.mode==='daily'?'Next puzzle →':final||state.mode==='tour'?'Explore your puzzles':state.mode==='endless'?'Next endless board →':'Next puzzle →';
   const nextRun=()=>{if(state.mode==='archive')location.href='/play/index.html';else if(state.mode==='climb'&&ladder())startLevel(0,'climb');else if(state.mode==='daily')startPractice();else if(final||state.mode==='tour')showLevels();else startLevel(state.level+1,state.mode);};
-  const generation=state.generation,open=()=>{if(generation!==state.generation)return;fxConfetti();
+  const generation=state.generation,open=()=>{if(generation!==state.generation)return;
   $('piece-guide').hidden=true;{const k=state.remaining;state.remaining=state.board.paths;renderBoard();state.remaining=k;$('board').inert=true;}$('arrow-result-detail').textContent=`${state.board.paths.length} arrows freed · ${formatTime(state.elapsed)} · ${state.lives} of 3 hearts kept`;$('repeat-arrow').onclick=()=>startLevel();
   $('arrow-completion').hidden=false;$('continue-arrow').textContent=nextLabel;$('continue-arrow').onclick=nextRun;
     state.paused=true;state.modal='win';updateKeyboardControls();

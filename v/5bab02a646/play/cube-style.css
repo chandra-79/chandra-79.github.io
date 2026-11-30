@@ -76,7 +76,7 @@ a{color:inherit;text-decoration:none}
 .pad-box summary{cursor:pointer;padding:6px 4px;font-size:14px;font-weight:700}
 .move-pad{grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:4px;padding:6px 0;display:grid}
 .pad-key{border:1px solid var(--stroke);background:var(--surface);border-radius:9px;min-height:38px;font:700 14px ui-monospace,Menlo,Consolas,monospace}
-.pad-key:hover{border-color:var(--accent)}
+@media(hover:hover) and (pointer:fine){.pad-key:hover{border-color:var(--accent)}}
 .play-bar,.timer-bar{flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;display:flex}
 .play-bar label,.timer-bar>label:first-child,.alg-form label{font-size:14px;font-weight:700}
 .play-bar select,.timer-bar select,.alg-form input{border:1px solid var(--stroke);background:var(--surface);border-radius:12px;min-height:42px;padding:6px 10px;font-size:15px}
