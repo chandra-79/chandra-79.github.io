@@ -17,7 +17,7 @@
 .tool-button{color:var(--muted)}
 .hint-tool,.hint-tool:not(:disabled):hover{background:var(--citrus);color:var(--citrus-ink)}
 .hint-tool:not(:disabled):hover{box-shadow:inset 0 0 0 2px var(--citrus-ink)}
-.tool-count{color:#35421d;background:#fff9d2}
+.tool-count{color:var(--citrus-ink);background:var(--citrus)}
 .game-message.warning,.selection-status.invalid{color:var(--danger)}
 .game-message.success,.level-cell.completed small,.modal .form-status{color:var(--mint-ink)}
 .daily-overview{background:var(--accent-soft)}
@@ -188,3 +188,4 @@ html body #arrow-completion button{flex:0 1 auto;min-width:150px;min-height:44px
 @media (width<=650px){html body #arrow-completion{grid-template-columns:1fr;padding:10px 12px}html body #arrow-completion h2{font-size:18px}html body #arrow-completion button{flex:1;min-width:0}}
 #board[inert]{opacity:.9}
 #board[inert] :is(.gates,.ties){display:none}
+:root{--bar-art:url(/play/art/arrows.svg);--bar-still:url(/play/art/still/arrows.svg);--game:#e2584a;--gl:#b32b1d;--gls:#fcd3cf;--gd:#ea877d;--gds:#4d1e1a}

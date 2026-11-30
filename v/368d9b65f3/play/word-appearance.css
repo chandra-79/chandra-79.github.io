@@ -22,7 +22,7 @@
 .timer-button{background:var(--surface-soft);color:var(--muted)}
 .letter-cell{color:var(--ink)}
 .letter-cell:hover{background:var(--surface-soft)}
-.letter-cell.found{color:#254c3c}
+.letter-cell.found{color:#231f1a}
 .letter-cell.selecting,.letter-cell.selected{background:var(--accent-soft);color:var(--accent)}
 .letter-cell.selection-start{background:var(--accent);color:var(--surface);box-shadow:inset 0 0 0 2px var(--accent)}
 .letter-cell.hinted{background:var(--citrus);color:var(--citrus-ink);box-shadow:inset 0 0 0 2px #8baf31}
@@ -32,8 +32,8 @@
    set apart by an even gap (a see-through border), and the spaces between words are left empty, so the board shows the words, not a sheet of filler.
    In dark the tiles are lifted toward the ink. word-ui.test.js holds the tile edge to 3:1 against the card (WCAG 1.4.11),
    letters to 4.5:1 on a tile and on the selected word, and the empty squares to see-through. (2.42 to 2.98.4 painted blocks.) */
-:root{--cw-cell:color-mix(in srgb,#ffffff 70%,var(--surface));--cw-word:var(--accent-soft);--cw-edge:color-mix(in srgb,var(--ink) 55%,var(--surface));--cw-block:transparent}
-:root[data-appearance="dark"]{--cw-cell:color-mix(in srgb,var(--ink) 20%,var(--surface));--cw-word:color-mix(in srgb,var(--accent) 24%,var(--cw-cell));--cw-edge:color-mix(in srgb,var(--ink) 50%,var(--surface))}
+:root{--cw-cell:color-mix(in srgb,#ffffff 70%,var(--surface));--cw-word:color-mix(in srgb,var(--accent) 18%,var(--surface));--cw-edge:color-mix(in srgb,var(--ink) 55%,var(--surface));--cw-block:transparent}
+:root[data-appearance="dark"]{--cw-cell:color-mix(in srgb,var(--ink) 9%,var(--surface));--cw-word:color-mix(in srgb,var(--accent) 34%,var(--surface));--cw-edge:color-mix(in srgb,var(--ink) 50%,var(--surface))}
 html body .word-shell .word-board.crossword-grid{background:transparent;box-shadow:none;padding:0;border-radius:0;gap:0}
 /* The gap between tiles is a see-through border on each square, so the grid keeps its exact shape and squares stay square. */
 .crossword-grid .crossword-cell{border:clamp(1.5px,.2vw,3px) solid transparent;background-clip:padding-box;border-radius:clamp(4px,.55vw,8px);box-shadow:inset 0 0 0 1px var(--cw-edge),inset 0 -2px 0 var(--cw-edge)}
@@ -42,7 +42,8 @@ html body .word-shell .word-board.crossword-grid{background:transparent;box-shad
 .cell-number{color:var(--muted)}
 :root[data-appearance="dark"] .crossword-cell .cell-number{color:var(--ink)}
 .crossword-cell.active-word{background:var(--cw-word)}
-.crossword-cell.active-cell,.crossword-cell:focus-within{background:var(--cw-word);box-shadow:inset 0 0 0 2px var(--accent)}
+.crossword-cell.active-cell,.crossword-cell:focus-within{background:color-mix(in srgb,var(--accent) 30%,var(--surface));box-shadow:inset 0 0 0 2px var(--accent)}
+:root[data-appearance="dark"] :is(.crossword-cell.active-cell,.crossword-cell:focus-within){background:color-mix(in srgb,var(--accent) 40%,var(--surface))}
 .crossword-cell.correct{background:var(--mint-soft);color:var(--mint-ink)}
 .crossword-cell.incorrect{color:var(--danger);background:var(--danger-soft);box-shadow:inset 0 -3px 0 var(--danger)}
 .crossword-cell.correct.active-cell,.crossword-cell.incorrect.active-cell{box-shadow:inset 0 0 0 2px var(--accent)}
@@ -58,7 +59,7 @@ html body .word-shell .word-board.crossword-grid{background:transparent;box-shad
 .puzzle-tools button{color:var(--muted)}
 .puzzle-tools button:not(:disabled):hover{background:var(--accent-soft);color:var(--accent)}
 .puzzle-tools .hint-button,.puzzle-tools .hint-button:not(:disabled):hover{background:var(--citrus);color:var(--citrus-ink)}
-#hint-count{color:#344019;background:#f2ffd0}
+#hint-count{color:var(--citrus-ink);background:var(--citrus)}
 .play-instructions,.game-message{color:var(--muted)}
 .game-message.success{color:var(--mint-ink)}
 .game-message.error,.game-message.warning{color:var(--danger)}
@@ -67,7 +68,7 @@ html body .word-shell .word-board.crossword-grid{background:transparent;box-shad
 .word-list-card{background:var(--surface);border-color:var(--stroke)}
 .word-list-heading>span{background:var(--accent-soft);color:var(--accent)}
 #word-list-subtitle{color:var(--muted)}
-.word-item{background:var(--surface-soft);border-color:var(--stroke);color:var(--ink)}
+.word-item{background:var(--surface);border-color:color-mix(in srgb,var(--ink) 16%,var(--stroke));color:var(--ink)}
 .word-check{border-color:var(--muted);color:var(--mint-ink)}
 .word-item.found{background:var(--mint-soft);border-color:var(--mint-soft);color:var(--mint-ink)}
 .word-item.found .word-check{background:var(--mint-soft);border-color:var(--mint-ink)}
@@ -93,15 +94,16 @@ html body .word-shell .word-board.crossword-grid{background:transparent;box-shad
 #dialog-content strong{color:var(--accent)}
 .secondary-button{background:var(--surface-soft);border-color:var(--stroke);color:var(--ink)}
 .secondary-button:hover{background:var(--accent-soft)}
-[data-appearance=dark] .letter-cell.found{background:var(--mint-soft);color:var(--mint-ink)}
+[data-appearance=dark] .letter-cell.found{background:color-mix(in srgb,var(--found-color,var(--mint-ink)) 90%,var(--surface));color:#1b1814}
 @media (width<=920px){.theme-button{background:var(--surface-soft)}
 }
 @media (width<=650px){.theme-note h3{max-width:250px}
 }
-.word-item.found{background:var(--mint-ink);border-color:var(--mint-ink);color:var(--paper)}
+.word-item.found{background:var(--found-color,var(--mint-soft));border-color:color-mix(in srgb,var(--found-color,var(--mint-soft)) 60%,#231f1a);color:#231f1a}
+[data-appearance=dark] .word-item.found{background:color-mix(in srgb,var(--found-color,var(--mint-ink)) 90%,var(--surface));border-color:transparent;color:#1b1814}
 .word-item.found>span:first-child{text-decoration-color:currentColor}
 .word-item.found .word-check{background:transparent;border-color:currentColor;color:inherit}
-.word-list-card{background:color-mix(in srgb,var(--mint-soft) 35%,var(--surface))}
+.word-list-card{background:var(--surface)}
 @media(min-width:651px) and (min-height:521px){
 .word-shell .collection-layout:has(.search-grid){grid-template-columns:minmax(0,1fr) 228px!important;gap:12px!important;max-width:900px;margin-inline:auto}
 .word-shell:has(.search-grid) .words-sidebar{padding-top:0;align-self:center}
@@ -136,3 +138,5 @@ html body .words-sidebar .clue-group h3{margin:0 0 4px}
 html body .word-shell .words-sidebar:has(.clue-group){padding-top:0}
 html body .word-shell .puzzle-card:has(.active-clue:not([hidden])) .word-board.crossword-grid{max-width:min(max(240px,calc((var(--room) - 172px) * var(--cols,10)/ var(--rows,10))),calc(var(--cols,10) * 56px + 2px))}
 }
+:root:has([data-nav=search][aria-current]){--bar-art:url(/play/art/search.svg);--bar-still:url(/play/art/still/search.svg);--game:#1d9e5a;--gl:#146f3f;--gls:#cffce4;--gd:#26cd75;--gds:#1a4d32}
+:root:has([data-nav=crossword][aria-current]){--bar-art:url(/play/art/crossword.svg);--bar-still:url(/play/art/still/crossword.svg);--game:#2f5fd8;--gl:#2756ce;--gls:#cfdcfc;--gd:#85a1e8;--gds:#1a284d}

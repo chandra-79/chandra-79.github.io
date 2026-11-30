@@ -49,3 +49,4 @@ html body .post+.ad-banner{margin:24px 0 32px}
 .ad-slot.ad-banner .promo-art{grid-row:1/3;align-self:start}
 .ad-slot.ad-banner .promo-go{grid-column:2;justify-self:start}}
 body>.collection-header::before{content:"";position:absolute;inset:auto 0 100%;height:100vh;background:inherit;pointer-events:none}
+:is(.crossword-grid,.sudoku-board,.word-board,.lock-board) :focus-visible{outline-offset:-3px!important}

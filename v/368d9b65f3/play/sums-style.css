@@ -139,3 +139,4 @@ dialog li{margin-bottom:6px;font-size:15px;line-height:1.5}
 /* Numbers and symbols in round badges sit on the centre of the capital letters, whatever the font (29 Nov 2026). */
 @supports (text-box:trim-both cap alphabetic){.tool-count{height:18px;line-height:1;text-box:trim-both cap alphabetic;align-content:center}}
 .now{position:relative}.now[data-empty]:after{content:"";position:absolute;inset:0;width:.42em;height:.13em;margin:auto;background:currentColor;border-radius:.05em}
+:root{--bar-art:url(/play/art/sums.svg);--bar-still:url(/play/art/still/sums.svg);--game:#f07b1a;--gl:#9c4c0a;--gls:#fce3cf;--gd:#f1862d;--gds:#4d311a}

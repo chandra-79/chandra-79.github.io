@@ -52,7 +52,7 @@ h1,h2,h3,p{margin:0}
 .stage-heading p{color:var(--muted);font-size:12px;line-height:1.6}
 .playground{background-image:radial-gradient(var(--stroke) .7px, transparent .7px);background-position:50%;background-size:17px 17px;border-radius:20px;margin:10px 12px 0;padding:14px 30px 6px;position:relative}
 .memory-board{aspect-ratio:1.8;width:100%;max-width:540px;margin:auto;position:relative}
-.buddy{left:calc(var(--col) * 33.3333% + 8px);top:calc(var(--row) * 50% + 7px);border:2px solid var(--buddy-edge);background:var(--buddy-bg);color:#35304b;width:calc(33.3333% - 16px);height:calc(50% - 14px);box-shadow:0 4px 0 var(--buddy-edge);border-radius:22px;flex-direction:column;justify-content:center;align-items:center;padding:5px;transition:left .65s cubic-bezier(.25,.8,.25,1),top .65s cubic-bezier(.25,.8,.25,1),transform .16s,box-shadow .16s,opacity .16s;display:flex;position:absolute}
+.buddy{left:calc(var(--col) * 33.3333% + 8px);top:calc(var(--row) * 50% + 7px);border:2px solid var(--buddy-edge);background:var(--buddy-bg);color:#231f1a;width:calc(33.3333% - 16px);height:calc(50% - 14px);box-shadow:0 4px 0 var(--buddy-edge);border-radius:22px;flex-direction:column;justify-content:center;align-items:center;padding:5px;transition:left .65s cubic-bezier(.25,.8,.25,1),top .65s cubic-bezier(.25,.8,.25,1),transform .16s,box-shadow .16s,opacity .16s;display:flex;position:absolute}
 .buddy[data-buddy=star]{--buddy-bg:#fff0b3;--buddy-edge:#ebd78e}
 .buddy[data-buddy=moon]{--buddy-bg:#d3efe9;--buddy-edge:#a7d6cc}
 .buddy[data-buddy=leaf]{--buddy-bg:#d9edc5;--buddy-edge:#b7d49a}
@@ -61,7 +61,7 @@ h1,h2,h3,p{margin:0}
 .buddy[data-buddy=comet]{--buddy-bg:#ffdfbf;--buddy-edge:#e9c19e}
 .buddy svg{pointer-events:none;width:min(66%,91px);height:70%;overflow:visible}
 .buddy-name{margin-top:1px;font-size:12px;font-weight:800}
-.buddy-key{color:#50465f;opacity:.7;font-family:inherit;font-size:12px;position:absolute;top:8px;left:10px}
+.buddy-key{color:#3d3833;opacity:.7;font-family:inherit;font-size:12px;position:absolute;top:8px;left:10px}
 .buddy-step{color:#fff;background:#332344;border:2px solid #fff;border-radius:50%;place-items:center;min-width:28px;height:28px;padding:0 4px;font-size:13px;font-weight:800;display:grid;position:absolute;top:-9px;right:-7px}
 .buddy:not(:disabled):hover{box-shadow:0 7px 0 var(--buddy-edge);transform:translateY(-3px)rotate(-2deg)}
 .buddy:not(:disabled):active{box-shadow:0 1px 0 var(--buddy-edge);transform:translateY(3px)}
@@ -78,7 +78,7 @@ h1,h2,h3,p{margin:0}
 .trail-bead.filled{background:var(--accent-soft);border-style:solid;font-size:16px}
 .trail-bead.next{border:2px solid var(--accent)}
 .game-actions{justify-content:center;align-items:center;gap:10px;min-height:62px;padding:7px 18px 17px;display:flex}
-.primary-action{background:var(--accent);min-height:45px;color:var(--paper);border-radius:14px;padding:12px 23px;font-size:15px;font-weight:800;transition:transform .15s;box-shadow:0 3px #352052}
+.primary-action{background:var(--accent);min-height:45px;color:var(--paper);border-radius:14px;padding:12px 23px;font-size:15px;font-weight:800;transition:transform .15s;box-shadow:0 3px #0003}
 .primary-action>span{margin-left:17px}
 .primary-action:hover{transform:translateY(-2px)}
 .secondary-action{border:1px solid var(--stroke);min-height:40px;color:var(--muted);border-radius:9px;padding:9px 12px;font-size:12px;font-weight:700}
@@ -255,3 +255,4 @@ html[data-play-focus] .memory-shell .game-bar .bar-chip{display:none!important}
 /* 2.59: a touch phone has no number keys, so the "or use keys 1–6" tip only shows where a keyboard is likely. */
 @media(hover:none) and (pointer:coarse){.keys-note{display:none}}
 @media (width<=650px){html[data-play-focus] .memory-shell .game-bar:has(.mode-switch) h1{clip:rect(0 0 0 0)!important;white-space:nowrap!important;width:1px!important;height:1px!important;position:absolute!important;overflow:hidden!important}}
+:root{--bar-art:url(/play/art/memory.svg);--bar-still:url(/play/art/still/memory.svg);--game:#e0418f;--gl:#b21d66;--gls:#fccfe5;--gd:#ea81b4;--gds:#4d1a33}

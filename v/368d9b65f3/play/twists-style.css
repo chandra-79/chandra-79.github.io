@@ -106,3 +106,4 @@ dialog li{margin-bottom:6px;font-size:15px;line-height:1.5}
 .howto-gate .howto-tile:last-child{outline:2px solid var(--accent);outline-offset:-2px}
 /* Numbers and symbols in round badges sit on the centre of the capital letters, whatever the font (29 Nov 2026). */
 @supports (text-box:trim-both cap alphabetic){.tool-count{height:18px;line-height:1;text-box:trim-both cap alphabetic;align-content:center}}
+:root{--bar-art:url(/play/art/arrows.svg);--bar-still:url(/play/art/still/arrows.svg);--game:#e2584a;--gl:#b32b1d;--gls:#fcd3cf;--gd:#ea877d;--gds:#4d1e1a}

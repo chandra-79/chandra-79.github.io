@@ -9,6 +9,8 @@ const zoomFit = document.getElementById('board-zoom-fit');
 const zoomLabel = document.getElementById('board-zoom-level');
 let zoom = 1, boardSize = 0, viewWidth = 0, viewHeight = 0, maximized = false;
 let backgroundStates = [];
+// Arrow IDs (computers only) find their own clear spot; loaded on demand to keep the page light.
+if (board && globalThis.matchMedia?.('(hover: hover) and (pointer: fine)')?.matches) import('./arrow-labels.js').catch(() => {});
 
 function resizeBoard(center = true) {
   const previousLeft = Math.max(12, (viewWidth - boardSize) / 2);
@@ -78,7 +80,7 @@ function revealArrow(arrow) {
   if (!arrow || zoom <= 1) return;
   const marker = arrow.querySelector('.arrow-head') || arrow;
   let bounds = marker.getBoundingClientRect();
-  const label = arrow.querySelector('.arrow-label')?.getBoundingClientRect();
+  const label = (arrow.querySelector('.arrow-label') || (arrow.dataset?.id && board.querySelector?.(`.label-layer [data-for="${arrow.dataset.id}"]`)))?.getBoundingClientRect();
   if (label?.width && label.height) bounds = {
     left: Math.min(bounds.left, label.left), right: Math.max(bounds.right, label.right),
     top: Math.min(bounds.top, label.top), bottom: Math.max(bounds.bottom, label.bottom),

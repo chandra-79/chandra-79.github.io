@@ -552,7 +552,7 @@ html[data-game-active] .collection-header .brand-symbol{width:54px;height:54px}
 html[data-game-active] .game-bar :is(.bar-chip,.stat-chip,.stat-pill,.bar-stats,.game-stats),html[data-game-active] .game-shell .game-bar-items{display:none!important}
 html[data-game-active] :is(.ad-slot,.collection-welcome,main>footer){display:none!important}
 html[data-game-active] .game-bar{gap:8px!important}
-html[data-game-active] .puzzle-card,html[data-game-active] .lock-card,html[data-game-active] .memory-card,html[data-game-active] .sum-card,html[data-game-active] .sudoku-main .board-card{background:color-mix(in srgb,var(--accent-soft) 16%,var(--surface))}
+html[data-game-active] .puzzle-card,html[data-game-active] .lock-card,html[data-game-active] .memory-card,html[data-game-active] .sum-card,html[data-game-active] .sudoku-main .board-card{background:var(--surface)}
 html[data-game-active] .game-bar>.assist-open{width:auto!important;min-width:44px;display:inline-flex;align-items:center;justify-content:center}
 html[data-game-active] .theme-note{display:none!important}
 #game-drawer:not(.frame-drawer){visibility:hidden}

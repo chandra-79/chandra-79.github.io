@@ -92,3 +92,4 @@ dialog p{font-size:15px;line-height:1.5}
 .atlas-layout:not(:has(>aside:not(.frame-drawer))){grid-template-columns:minmax(0,1fr)!important}
 /* Numbers and symbols in round badges sit on the centre of the capital letters, whatever the font (29 Nov 2026). */
 @supports (text-box:trim-both cap alphabetic){.circle-button:not(.dialog-close){display:block;line-height:1;text-box:trim-both cap alphabetic;align-content:center;padding-block:0}}
+:root{--bar-art:url(/play/art/atlas.svg);--bar-still:url(/play/art/still/atlas.svg);--game:#217a8a;--gl:#1d6b7a;--gls:#cff5fc;--gd:#40bbd1;--gds:#1a454d}
