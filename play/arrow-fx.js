@@ -19,7 +19,7 @@ export function contactFx(board, sx, sy, viewport) {
   const pt = board.createSVGPoint(); pt.x = sx; pt.y = sy; const p = pt.matrixTransform(matrix), view = viewport?.getBoundingClientRect?.();
   const x = view ? Math.max(view.left + 6, Math.min(view.right - 6, p.x)) : p.x, y = view ? Math.max(view.top + 6, Math.min(view.bottom - 6, p.y)) : p.y;
   ringFx(x, y, '#e5484d', 56, 0);
-  viewport?.animate?.([0, -3, 3, -2, 2, -1, 0].map((x, i) => ({ transform: `translate(${x}px,${i % 2 ? 1 : 0}px)` })), { duration: 280, easing: 'ease-out' });
+  if (matchMedia('(hover:hover)').matches) viewport?.animate?.([0, 2, -1, 0].map(x => ({ transform: `translateX(${x}px)` })), { duration: 180 });
 }
 export function clickFx(group, color = '#f57863', board) {
   if (calm()) return;
