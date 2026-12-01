@@ -140,6 +140,8 @@ function fitNewBoard() {
 }
 
 resizeBoard(false);
+// The board may already be drawn before this file runs: size it now, so a first tap never lands on a board that then grows.
+fitNewBoard();
 
 // Pinch, drag and wheel zoom load on demand (the page is at its size budget).
 import('./arrow-pan.js').then(m => m.default({ viewport, setZoom, zoom: () => zoom })).catch(() => {});
