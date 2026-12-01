@@ -220,7 +220,7 @@ h1,h2,h3,p{margin:0}
 .daily-card h2{font-size:20px}
 .memory-stats{grid-column:1/-1}
 .memory-overlay{padding:13px}
-.playground:has(.memory-overlay:not([hidden])){min-height:285px}
+.playground{min-height:285px}
 .memory-overlay h3{font-size:23px}
 .memory-overlay p{font-size:12px}
 .result-symbol{margin-bottom:5px;font-size:25px}

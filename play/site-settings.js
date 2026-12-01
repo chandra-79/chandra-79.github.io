@@ -341,9 +341,8 @@ function showTab(id) {
   dialog.querySelectorAll('[data-settings-tab]').forEach(button => { const on = button.dataset.settingsTab === id; button.setAttribute('aria-selected', String(on)); button.tabIndex = on ? 0 : -1; });
   dialog.querySelector('#settings-body').setAttribute('aria-labelledby', `settings-tab-${id}`);
   dialog.querySelectorAll('[data-tab]').forEach(group => { group.classList.toggle('off-tab', group.dataset.tab !== id); });
-  if (id === 'progress' && Z && !dialog.querySelector('#progress-slot').dataset.ready) {
-    loadProgressPanel();
-  }
+  // 2.112: the backup tools load as soon as Settings opens, so the Progress tab never grows in front of the player.
+  if (Z && !dialog.querySelector('#progress-slot').dataset.ready) loadProgressPanel();
 }
 
 /** Open Settings, optionally focusing one control (for example the leaderboard name). */
