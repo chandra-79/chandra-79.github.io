@@ -99,14 +99,14 @@ function restoreSession(session){
   state.ended=!state.remaining.length||state.lives===0;
   return true;
 }
-function startLevel(level=state.level, mode=state.mode, resume=false, tour=state.tour) {
+function startLevel(level=state.level, mode=state.mode, resume=false, tour=state.tour, same) {
   $('arrow-completion').hidden=true;$('board').inert=false;
   if(state.board&&(state.mode==='daily'||isPractice(state.mode)))saveSession();
   $('board-fly').innerHTML='';state.flying=0;state.flagged.clear();state.generation++;state.level=level;state.mode=mode;state.tour=mode==='tour'?tour:null;
-  if(mode==='daily'){activeDailyDate=dateKey();activeTier=resume&&saved.activeDaily?.date===activeDailyDate?inferDailyTier(saved.activeDaily,ziggle()?.tier?.('arrows',activeDailyDate)||'medium'):(ziggle()?.tier?.('arrows',activeDailyDate)||'medium');}
+  same=same&&state.board;if(same);else if(mode==='daily'){activeDailyDate=dateKey();activeTier=resume&&saved.activeDaily?.date===activeDailyDate?inferDailyTier(saved.activeDaily,ziggle()?.tier?.('arrows',activeDailyDate)||'medium'):(ziggle()?.tier?.('arrows',activeDailyDate)||'medium');}
   else if(mode==='archive')activeTier=ziggle()?.tier?.('arrows',archiveDate)||'medium';
   else if(mode==='climb'){activeDailyDate=dateKey();state.climb=ladder()?.place||{tier:'medium',index:1,count:Infinity,daily:false};activeTier=state.climb.tier;}
-  state.board=mode==='climb'?(state.climb.daily?generateDaily(activeDailyDate,activeTier):generateClimb(activeDailyDate,activeTier,state.climb.index,state.climb.count)):mode==='daily'?generateDaily(activeDailyDate,activeTier):mode==='archive'?generateDaily(archiveDate,activeTier):mode==='tour'?generateTourBoard(tour):mode==='learn'?learn.boards[level]:generateLevel(level);
+  state.board=same||(mode==='climb'?(state.climb.daily?generateDaily(activeDailyDate,activeTier):generateClimb(activeDailyDate,activeTier,state.climb.index,state.climb.count)):mode==='daily'?generateDaily(activeDailyDate,activeTier):mode==='archive'?generateDaily(archiveDate,activeTier):mode==='tour'?generateTourBoard(tour):mode==='learn'?learn.boards[level]:generateLevel(level));
   state.remaining=[...state.board.paths];state.history=[];state.lives=3;state.hints=3;state.hintsUsed=0;hintedIds.clear();state.attempt=`${Date.now()}-${Math.random()}`;state.elapsed=0;state.ended=false;state.highlighted=null;state.lifeUsed=false;
   state.selected=null;state.identifiers=createIdentifiers(state.board.paths,state.board.size,'numbers');
   const restored=resume&&(mode==='daily'?restoreSession(saved.activeDaily):isPractice(mode)&&restoreSession(saved.activeLevel));
@@ -123,14 +123,14 @@ function startLevel(level=state.level, mode=state.mode, resume=false, tour=state
   syncModeSwitch();
   $('shape-label').textContent=shapeLabels[state.board.shape]||'';
   $('timer').textContent=formatTime(state.elapsed);
-  message(restored?'Welcome back. Your puzzle is right where you left it.':mode==='learn'?state.board.tip:`${word} board · ${state.board.paths.length} arrows. `+(isTouch()?'Tap an arrow with a clear path.':'Tap an arrow with a clear path, or select one by ID.'));
+  message(restored?'Welcome back. Your puzzle is right where you left it.':same?'Same board, fresh start. Three hearts again.':mode==='learn'?state.board.tip:`${word} board · ${state.board.paths.length} arrows. `+(isTouch()?'Tap an arrow with a clear path.':'Tap an arrow with a clear path, or select one by ID.'));
   const guide=[];
   if(state.board.gates?.length)guide.push('Shape gates open after all arrows with the matching shape leave. The number counts those still on the board.');
   if(state.board.paths.some(p=>p.lock!==undefined))guide.push('Dark numbered badges are locks. Clear the yellow key with the same number first.');
   if(state.board.paths.some(p=>p.link!==undefined))guide.push('Dotted rings link two arrows: both paths must be clear and they leave together.');
   $('piece-guide').open=false;$('piece-guide').hidden=!guide.length;$('piece-guide-text').textContent=guide.join(' ');
   renderBoard();updateHud();saveSession();updateDayNotice();
-  if(!state.ended&&!restored)introBoard();
+  if(!state.ended&&!restored&&!same)introBoard();
   {const kinds=[(state.board.gates||[]).length&&'gates',state.board.paths.some(p=>p.lock!==undefined)&&'locks',state.board.paths.some(p=>p.link!==undefined)&&'links'].filter(Boolean),fresh=kinds.filter(k=>!(saved.seenPieces||[]).includes(k));
    if(fresh.length&&!state.ended){saved.seenPieces=[...(saved.seenPieces||[]),...fresh];save();message(`New on this board: ${fresh.map(k=>({gates:'gates',locks:'locks and keys',links:'linked pairs'})[k]).join(', ')}. Open Help to see how they work.`);}}
   if(state.ended){
@@ -197,7 +197,7 @@ function updateHud(){
   $('theme-button').hidden=state.history.length>0||state.ended;
   $('hearts').dataset.lives=state.lives;
   $('pause-button').disabled=state.ended;
-  $('trophy-count').textContent=trophies().filter(t=>t.earned).length;
+  $('trophy-count').textContent=trophies().filter(Boolean).length;
   updateKeyboardControls();
 }
 function message(text,kind=''){const el=$('game-message');el.className=`game-message ${kind}`;el.innerHTML=`<span>${icon(kind==='warning'?'help':kind==='success'?'check':'cursor')}</span><span>${text}</span>`;}
@@ -415,14 +415,15 @@ function closeModal(){
   modalReturnFocus=null;
   if(previousModal==='settings'&&state.ended&&state.mode==='daily'){if(!state.remaining.length)win();else showFailure();}
 }
-function showPause(){if(state.ended||state.flying)return;showModal(`<div class="modal-symbol">${icon('pause')}</div><span class="eyebrow">TAKE A BREATHER</span><h2 id="modal-title">Right where you left off.</h2><p>Your arrows can wait. Come back when you’re ready to find your flow.</p><button class="primary-button" id="resume">Keep playing</button><button class="secondary-button" id="pause-restart">Restart this puzzle</button>`,'pause',true);$('resume').onclick=closeModal;$('pause-restart').onclick=()=>startLevel();}
+function showPause(){if(state.ended||state.flying)return;showModal(`<div class="modal-symbol">${icon('pause')}</div><span class="eyebrow">TAKE A BREATHER</span><h2 id="modal-title">Right where you left off.</h2><p>Your arrows can wait. Come back when you’re ready to find your flow.</p><button class="primary-button" id="resume">Keep playing</button><button class="secondary-button" id="pause-restart">Restart this puzzle</button>`,'pause',true);$('resume').onclick=closeModal;$('pause-restart').onclick=again;}
+const again=()=>startLevel(state.level,state.mode,0,state.tour,1);
 $('pause-button').onclick=showPause;
 function showFailure(){
   state.paused=true;state.modal='failure';updateKeyboardControls();
   showLevelEnd({outcome:'loss',symbol:'♡',kicker:'A NEW PERSPECTIVE',title:'Let’s try that again.',praise:'Look for arrows pointing toward an open edge. Each one you clear makes room for the next.',
     stats:[['arrows cleared',state.board.paths.length-state.remaining.length],['time spent',formatTime(state.elapsed)]],
     life:{label:'Use a life: one more heart, same board',run:()=>{state.lives=1;state.ended=false;state.lifeUsed=true;updateHud();saveSession();message('One more heart. You’ve got this.');}},
-    actions:[{id:'retry',label:'Try again',primary:true,run:()=>startLevel()}],onDismiss:()=>{}}).then(endResult);}
+    actions:[{id:'retry',label:'Try again',primary:true,run:again}],onDismiss:()=>{}}).then(endResult);}
 function endResult(){if(state.modal!=='win'&&state.modal!=='failure')return;state.modal=null;state.paused=false;updateKeyboardControls();if(state.ended&&!state.remaining.length)$('continue-arrow')?.focus();}
 function win(){
   saveSession();state.ended=true;
@@ -458,7 +459,7 @@ function win(){
     praise:`${credits?`+${credits} ✦ · `:''}${final?'All 12 puzzles cleared. That’s a beautiful kind of focus.':state.mode==='daily'?`Daily complete. ${earnedPoints?`+${earnedPoints} points earned.`:'Your score for this day is already saved.'} A fresh escape awaits tomorrow.`:'A clear board. A clear mind. Ready for another little escape?'}`,
     stats:[['time',formatTime(state.elapsed)+(newBest&&previousBest?' · new best!':'')],...(bestKey&&previousBest&&!newBest?[['your best',formatTime(previousBest)]]:[]),['arrows freed',state.board.paths.length],['hearts kept',`${state.lives} / 3`]],
     note:lb&&state.lifeUsed?'Rescued with a life · not posted to the leaderboard.':undefined,
-    actions:[{id:'next',label:nextLabel,primary:true,run:nextRun},...(state.mode==='daily'&&ladder()?[{id:'ladder',label:`More of today: ${ladder().label}`,run:()=>startLevel(0,'climb')}]:[]),{id:'again',label:'Play again',run:()=>startLevel()},
+    actions:[{id:'next',label:nextLabel,primary:true,run:nextRun},...(state.mode==='daily'&&ladder()?[{id:'ladder',label:`More of today: ${ladder().label}`,run:()=>startLevel(0,'climb')}]:[]),{id:'again',label:'Play again',run:again},
       ...(posts?[{id:'share',label:'Share result',keepOpen:true,run:async()=>(await ziggle()?.share?.('arrows',dailyResult,activeDailyDate))||''}]:[]),
       ...(lb&&!state.lifeUsed?[{id:'post',label:'Post to leaderboard',keepOpen:true,run:()=>{postScore(dailyResult,document.querySelector('dialog.level-end .le-status'));}}]:[])],
     onDismiss:()=>{},focus:()=>$('continue-arrow')}).then(endResult);};
@@ -482,14 +483,8 @@ function showThemes(){
 }
 $('settings-button').onclick=showThemes;$('theme-button').onclick=showThemes;$('save-status').onclick=showThemes;
 $('help-button').onclick=()=>{showModal(`<div class="modal-symbol">${icon('arrow')}</div>${helpBody(state.board)}<button class="primary-button" id="got-it">I’ve got this</button>`,'help',true);$('got-it').onclick=closeModal;};
-function trophies(){return [
-  {title:'The first escape',description:'Clear your first puzzle.',earned:saved.completed.length>0},
-  {title:'A little perfection',description:'Finish a puzzle with all three hearts.',earned:saved.perfect.length>0},
-  {title:'Finding your flow',description:'Clear six different puzzles.',earned:saved.completed.length>=6},
-  {title:'A daily dose of calm',description:'Complete a daily challenge.',earned:saved.daily.length>0},
-  {title:'Every way out',description:'Complete all twelve puzzles.',earned:saved.completed.length===12},
-];}
-$('trophies-button').onclick=()=>showModal(`<span class="eyebrow">LITTLE WINS, WELL EARNED</span><h2 id="modal-title">Your trophy shelf.</h2><p>${trophies().filter(t=>t.earned).length} of 5 milestones collected. Keep finding your way.</p>${trophies().map(t=>`<div class="trophy-item${t.earned?' earned':''}"><span>${icon('trophy')}</span><div><strong>${t.title}${t.earned?' ✓':''}</strong><small>${t.description}</small></div></div>`).join('')}`,'trophies');
+const trophies=()=>[saved.completed.length>0,saved.perfect.length>0,saved.completed.length>=6,saved.daily.length>0,saved.completed.length===12];
+$('trophies-button').onclick=()=>import('./arrow-trophies.js').then(m=>showModal(m.shelf(trophies(),icon('trophy')),'trophies'));
 const isToday=()=>state.mode==='daily'||(state.mode==='climb'&&Boolean(state.climb?.daily));
 function startPractice(){const p=practiceStart(saved,LEVELS.length);startLevel(p.level,p.mode,p.resume);}
 function syncModeSwitch(){$('mode-daily')?.setAttribute('aria-pressed',String(isToday()));$('mode-practice')?.setAttribute('aria-pressed',String(!isToday()));}
