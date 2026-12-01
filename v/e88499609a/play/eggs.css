@@ -21,7 +21,9 @@
 .egg-spark{margin:0 0 0 8px;padding:0 6px;border:0;background:none;color:inherit;font:inherit;line-height:1;opacity:.45;cursor:pointer}
 .egg-spark:hover,.egg-spark:focus-visible{opacity:1}
 .day-card{display:flex;align-items:center;gap:16px;box-sizing:border-box;max-width:640px;margin:10px 0 18px;padding:14px 18px 14px 14px;border:2px solid var(--accent);border-radius:20px;background:var(--surface);color:var(--ink);text-align:left}
-.day-card[hidden]{display:none}
+.day-card[hidden],.day-slim[hidden]{display:none}
+.day-slim{margin:6px 0 14px;color:var(--muted);font-size:14px;font-weight:700;line-height:1.4}
+.day-slim a{color:var(--accent);font-weight:800;display:inline-flex;align-items:center;min-height:44px;text-decoration:underline}
 .day-card img{flex:none;border-radius:20px}
 .day-card div{display:grid;gap:4px;min-width:0}
 .day-card p{margin:0}

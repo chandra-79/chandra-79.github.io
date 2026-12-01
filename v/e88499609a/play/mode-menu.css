@@ -1,0 +1,21 @@
+/* The Today menu in each game bar (2.109): loaded with play/mode-switch.js, so pages pay nothing up front. */
+html:root body .game-bar.game-bar .mode-menu-button{display:inline-flex;align-items:center;gap:6px;flex:none;min-height:32px;padding:0 12px;border:1px solid var(--stroke);background:var(--surface);color:var(--ink);border-radius:12px;font-size:14px;font-weight:800;white-space:nowrap;box-shadow:var(--key);cursor:pointer}
+html:root body .game-bar.game-bar .mode-menu-button:hover,html:root body .game-bar.game-bar .mode-menu-button[aria-expanded=true]{background:var(--surface-soft)}
+html:root body .game-bar.game-bar .mode-menu-button svg{transition:transform .15s}
+html:root body .game-bar.game-bar .mode-menu-button[aria-expanded=true] svg{transform:rotate(180deg)}
+html[data-play-focus] body .game-bar.game-bar .mode-menu-button{min-height:44px}
+.mode-menu{display:flex;flex:none;align-items:center}
+.mode-menu-panel:not([hidden]){position:fixed;z-index:80;border:1px solid var(--stroke);background:var(--surface);border-radius:16px;padding:8px;box-shadow:inset 0 1px 0 var(--relief-light),0 8px 0 -4px var(--stroke),0 22px 55px -20px var(--relief-shadow)}
+html body .mode-menu-panel .mode-switch{display:grid;gap:6px;padding:0;margin:0;background:none;border:0;box-shadow:none}
+html body .mode-menu-panel .mode-switch button{display:grid;gap:2px;justify-items:start;text-align:left;width:100%;height:auto!important;max-height:none!important;min-height:48px!important;padding:8px 40px 8px 12px!important;border:0;border-radius:10px;background:none;color:var(--ink);box-shadow:var(--key);font:inherit;cursor:pointer}
+html body .mode-menu-panel .mode-switch button:hover,html body .mode-menu-panel .mode-switch button:focus-visible{background:var(--surface-soft)}
+html body .mode-menu-panel .mode-switch button[aria-pressed=true]{background:var(--surface-soft);color:var(--accent)}
+html body .mode-menu-panel .mode-switch button[aria-pressed=true] .mode-name:after{content:" ✓"}
+html body .mode-menu-panel .mode-switch button:disabled{opacity:.55;cursor:default}
+.mode-menu-panel .mode-name{font-size:16px;font-weight:800}
+.mode-menu-panel .mode-note{font-size:13px;font-weight:500;color:var(--muted)}
+@media (width<=650px){html[data-play-focus] .memory-shell .game-bar:has(.mode-menu) h1{clip:rect(0 0 0 0)!important;white-space:nowrap!important;width:1px!important;height:1px!important;position:absolute!important;overflow:hidden!important}}
+html body .mode-menu-panel .mode-switch button{position:relative}
+html[data-keyboard] .mode-menu-panel .mode-switch button[data-key-hint]::after{position:absolute;right:12px;top:50%;transform:translateY(-50%);margin:0}
+html body .game-bar .focus-toggle.in-more{display:none!important}
+.drawer-head .header-twin{margin:0 8px 0 auto;white-space:nowrap}
