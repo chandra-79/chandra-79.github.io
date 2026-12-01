@@ -50,3 +50,6 @@ html body .post+.ad-banner{margin:24px 0 32px}
 .ad-slot.ad-banner .promo-go{grid-column:2;justify-self:start}}
 body>.collection-header::before{content:"";position:absolute;inset:auto 0 100%;height:100vh;background:inherit;pointer-events:none}
 :is(.crossword-grid,.sudoku-board,.word-board,.lock-board) :focus-visible{outline-offset:-3px!important}
+/* 2.109: text wraps evenly on every page: titles balance their lines, sentences never end on a lone word (style only, never forces wrapping). */
+:where(body){text-wrap-style:pretty}
+:where(h1,h2,h3,h4,h5,h6,legend,figcaption,button,summary,[class*=title],[class*=kicker],[class*=eyebrow],[class*=name]){text-wrap-style:balance}
