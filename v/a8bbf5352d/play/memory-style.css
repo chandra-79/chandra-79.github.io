@@ -256,3 +256,4 @@ html[data-play-focus] .memory-shell .game-bar .bar-chip{display:none!important}
 @media(hover:none) and (pointer:coarse){.keys-note{display:none}}
 @media (width<=650px){html[data-play-focus] .memory-shell .game-bar:has(.mode-switch) h1{clip:rect(0 0 0 0)!important;white-space:nowrap!important;width:1px!important;height:1px!important;position:absolute!important;overflow:hidden!important}}
 :root{--bar-art:url(/play/art/memory.svg);--bar-still:url(/play/art/still/memory.svg);--game:#e0418f;--gl:#b21d66;--gls:#fccfe5;--gd:#ea81b4;--gds:#4d1a33}
+@media (width<=650px){.memory-message{min-height:54px}}

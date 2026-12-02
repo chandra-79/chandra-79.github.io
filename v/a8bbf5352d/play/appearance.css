@@ -170,7 +170,7 @@ html[data-welcome-hidden=true] .collection-welcome{display:none}
 [data-motion=calm] .game-bar h1:before{background-image:var(--bar-still)}
 :root:has([data-nav][aria-current]:not([data-nav=blog])):not([data-look=contrast]){--accent:var(--gl);--accent-soft:var(--gls);--hero-accent:var(--gl)}
 [data-appearance=dark]:has([data-nav][aria-current]:not([data-nav=blog])):not([data-look=contrast]){--gl:var(--gd);--gls:var(--gds)}
-html:root:has([data-nav][aria-current]:not([data-nav=blog])):not([data-playing]) body>.collection-header,html:is([data-immersive],[data-focused])[data-play-focus]:root:has([data-nav][aria-current]:not([data-nav=blog])) body .game-bar{box-shadow:0 3px 0 var(--game)!important}
+html:is([data-immersive],[data-focused])[data-play-focus]:root:has([data-nav][aria-current]:not([data-nav=blog])) body .game-bar{box-shadow:0 3px 0 var(--game)!important}
 html:root:has([data-nav][aria-current]:not([data-nav=blog])) body>footer{border-top:3px solid var(--game)!important}
 .collection-nav img.nav-icon.nav-tile{background:none!important;box-shadow:none!important;border-radius:9px;flex:0 0 32px;width:32px;height:32px;padding:0;filter:drop-shadow(0 2px 3px var(--shadow));transition:transform .2s cubic-bezier(.34,1.56,.64,1)}
 @media (hover:hover){.collection-nav :is(a,button):hover>img.nav-tile{transform:scale(1.12) rotate(-4deg)}}
@@ -207,4 +207,4 @@ html:root:has([data-nav][aria-current]:not([data-nav=blog])) body>footer{border-
 .settings-dialog .setting-art{border-radius:7px;flex:none;width:26px;height:26px}
 .progress-track div{background:var(--game,var(--accent))}
 :root:has([data-nav][aria-current]:not([data-nav=blog])):not([data-look=contrast]) :is(.primary-button,.primary-action):not(:hover,:disabled){background:var(--gd);border-color:var(--gd);color:#231f1a}
-@media (width<=650px){html:is([data-immersive],[data-focused])[data-play-focus]:root:has([data-nav][aria-current]:not([data-nav=blog])) body .game-bar,html:root:has([data-nav][aria-current]:not([data-nav=blog])):not([data-playing]) body>.collection-header{box-shadow:0 2px 0 color-mix(in srgb,var(--game) 75%,transparent)!important}}
+@media (width<=650px){html:is([data-immersive],[data-focused])[data-play-focus]:root:has([data-nav][aria-current]:not([data-nav=blog])) body .game-bar{box-shadow:0 2px 0 color-mix(in srgb,var(--game) 75%,transparent)!important}}

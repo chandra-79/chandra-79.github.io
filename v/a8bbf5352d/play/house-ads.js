@@ -68,10 +68,11 @@ export function pickPromos(path, day, slotIndex, count) {
 }
 
 
-/** Cards that link to other sites we run; each can be limited to dates and places. */
+/** Cards that link to other sites we run; each can be limited to dates and places.
+ *  own: Ziggle's own channel, so no "Ad" mark. brand: the name is set in the AjnaCS script (Apple Chancery). */
 export const SPONSORS = [
-  { id: 'techknowen', href: 'https://techknowen.com/', title: 'Tech Knowen', line: 'Empowering innovation, simplifying technology.', art: '💡', go: 'Read', who: 'Tech Knowen' },
-  { id: 'ajnacs', href: 'https://ajnacs.com/', title: 'Ajna CS', line: 'Architecture that survives contact with production.', art: '🏗️', go: 'Visit', who: 'Ajna CS' },
+  { id: 'youtube', href: 'https://www.youtube.com/@ziggleapp', title: 'Ziggle on YouTube', line: 'Short videos on how to play every game.', art: '▶️', go: 'Watch', who: 'Ziggle', own: true },
+  { id: 'ajnacs', href: 'https://ajnacs.com/', title: 'Ajna Consulting Services', line: 'Architecture that survives contact with production.', art: '🏗️', go: 'Visit', who: 'Ajna Consulting Services', brand: true },
 ];
 const slug = path => path.replace(/^\/(play\/)?/, '').replace(/\.html/, '').replace(/[?&=]+/g, '-') || 'home';
 const isoOf = day => new Date(day * 86_400_000).toISOString().slice(0, 10);
@@ -96,13 +97,13 @@ export function card(promo, compact) {
   const link = document.createElement('a');
   link.className = 'promo';
   link.href = promo.href;
-  if (promo.external) { link.target = '_blank'; link.rel = 'noopener'; link.dataset.sponsor = promo.id; link.setAttribute('aria-label', `Ad: ${promo.title}. ${promo.line}`); }
+  if (promo.external) { link.target = '_blank'; link.rel = 'noopener'; link.dataset.sponsor = promo.id; link.setAttribute('aria-label', `${promo.own ? '' : 'Ad: '}${promo.title}. ${promo.line}`); }
   const art = document.createElement('span'); art.className = 'promo-art'; art.setAttribute('aria-hidden', 'true'); art.textContent = promo.art;
   const text = document.createElement('span'); text.className = 'promo-text';
-  const title = document.createElement('strong'); title.textContent = promo.title;
+  const title = document.createElement('strong'); title.textContent = promo.title; if (promo.brand) title.className = 'promo-brand';
   text.append(title);
   if (!compact) { const line = document.createElement('span'); line.textContent = promo.line; text.append(line); }
-  const go = document.createElement('span'); go.className = 'promo-go'; go.setAttribute('aria-hidden', 'true'); go.textContent = `${promo.external ? 'Ad · ' : ''}${promo.go} →`;
+  const go = document.createElement('span'); go.className = 'promo-go'; go.setAttribute('aria-hidden', 'true'); go.textContent = `${promo.external && !promo.own ? 'Ad · ' : ''}${promo.go} →`;
   link.append(art, text, go);
   return link;
 }
@@ -117,7 +118,7 @@ export function levelEndAd(slot) {
   const day = dayIndex(), path = here();
   const promo = pickSponsor(path, day, 0, 'levelend') || pickSponsor(path, day, 1, 'levelend') || pickPromos(path, day, wins, 1)[0];
   if (!promo) return false;
-  const label = document.createElement('span'); label.className = 'ad-label'; label.textContent = promo.external ? 'Ad' : 'From Ziggle';
+  const label = document.createElement('span'); label.className = 'ad-label'; label.textContent = promo.external && !promo.own ? 'Ad' : 'From Ziggle';
   slot.replaceChildren(label, card(promo, false));
   slot.hidden = false;
   return true;

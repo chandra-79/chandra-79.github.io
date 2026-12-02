@@ -6,6 +6,7 @@ html[data-level-end=done] body :is(#completion,#arrow-completion,#lock-done,#sum
 html[data-level-end=done] body :is(#completion,#arrow-completion,#lock-done,#sum-done,#twist-done,#weave-done) :is(#completion-detail,#arrow-result-detail,#lock-done-detail,#sum-done-detail,#sum-marks,#next-sums,#done-detail,#next-weave,#twist-done-detail,#lock-coach,.share-status:empty),html body #completion>span[aria-hidden]{display:none!important}
 html[data-level-end=done] body :is(#completion,#arrow-completion,#lock-done,#sum-done,#twist-done,#weave-done) :is(h2,h3){margin:0;font-size:17px;line-height:1.2}
 html[data-level-end=done] body :is(#completion,#arrow-completion,#lock-done,#sum-done,#twist-done,#weave-done) :is(.completion-actions,.done-actions){display:flex;flex-wrap:wrap;gap:8px;margin:0}
+html[data-level-end=done] body :is(#completion,#arrow-completion,#lock-done,#sum-done,#twist-done,#weave-done) :is(.completion-actions,.done-actions)>*{width:auto;flex:none;margin:0}
 html[data-level-end=done] body :is(#completion,#arrow-completion,#lock-done,#sum-done,#twist-done,#weave-done) .share-status{flex-basis:100%;margin:0;font-size:13px}
 @keyframes le-dock{from{opacity:0;transform:translate(-50%,18px)}}
 @keyframes le-board-in{from{opacity:.12}}
@@ -15,4 +16,4 @@ html[data-motion=calm] :is(#completion,#arrow-completion,#lock-done,#sum-done,#t
 html[data-level-end=done] body:has(:is(#completion,#arrow-completion,#lock-done,#sum-done,#twist-done,#weave-done):not([hidden])) .ziggle-toast{top:calc(76px + env(safe-area-inset-top,0px));bottom:auto;transform:translate(-50%,-220%)}
 html[data-level-end=done] body:has(:is(#completion,#arrow-completion,#lock-done,#sum-done,#twist-done,#weave-done):not([hidden])) .ziggle-toast.show{transform:translate(-50%)}
 /* Room under the page for the docked banner: on the body, below everything, so nothing on screen moves. */
-html[data-level-end=done] body:has(:is(#completion,#arrow-completion,#lock-done,#sum-done,#twist-done,#weave-done)) {padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+html:is([data-level-end=done],[data-level-next]) body:has(:is(#completion,#arrow-completion,#lock-done,#sum-done,#twist-done,#weave-done)) {padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}

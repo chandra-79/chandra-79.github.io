@@ -50,11 +50,7 @@ html body .post+.ad-banner{margin:24px 0 32px}
 .ad-slot.ad-banner .promo-go{grid-column:2;justify-self:start}}
 body>.collection-header::before{content:"";position:absolute;inset:auto 0 100%;height:100vh;background:inherit;pointer-events:none}
 :is(.crossword-grid,.sudoku-board,.word-board,.lock-board) :focus-visible{outline-offset:-3px!important}
-/* 2.112: the slim header of game pages on computers (html[data-wide-bar], set by appearance.js before the first paint, so it never settles 8 px). */
-html[data-wide-bar] body>.collection-header{min-height:48px!important;height:48px!important;padding-block:0!important}
-html[data-wide-bar] body>.collection-header .brand :is(img,svg){max-height:40px!important;width:auto!important}
-html[data-wide-bar] body>.collection-header :is(button,a,summary){min-height:36px!important;height:36px!important}
-html[data-wide-bar]{--header-h:48px}
+/* 2.113: the header is the same 48 px on every page (end of compact.css); html[data-wide-bar] (set by appearance.js before the first paint) now only shapes the game bar. */
 /* 2.112: on wide windows the pickers move into the game bar; until they do, their old place stays empty, so the board never lands and then jumps up. */
 @media(min-width:1200px){html[data-wide-bar] body :is(.word-shell .puzzle-heading,.sudoku-main .puzzle-head,.weave-top>div:first-child>:not(h2)){display:none!important}}
 @media(min-width:1200px){html[data-wide-bar] body :is(.word-shell .puzzle-settings,.sudoku-main .puzzle-controls):not(.game-bar *,#game-drawer *){display:none!important}}
@@ -63,6 +59,7 @@ html[data-wide-bar] body .game-bar :is(.focus-toggle,.assist-open,.drawer-button
 /* 2.109: text wraps evenly on every page: titles balance their lines, sentences never end on a lone word (style only, never forces wrapping). */
 :where(body){text-wrap-style:pretty}
 :where(h1,h2,h3,h4,h5,h6,legend,figcaption,button,summary,[class*=title],[class*=kicker],[class*=eyebrow],[class*=name]){text-wrap-style:balance}
-/* 2.112: the plain Today / Practice pair is never seen for a moment before the Today menu replaces it (mode-switch.js); if the menu never comes, it shows after a second. */
-html:not([data-mode-menu]) body .game-bar .mode-switch{visibility:hidden;animation:mode-late 0s 1s forwards}
-@keyframes mode-late{to{visibility:visible}}
+/* 2.114: game, trainer and blog pages fade in once settled (appearance.js); this also covers the Today / Practice pair before the Today menu. */
+html[data-settling] body{opacity:0}@media (prefers-reduced-motion:no-preference){html:not([data-motion=calm]) body{transition:opacity .16s}}
+/* 2.114: the AjnaCS card writes "Ajna Consulting Services" in Apple Chancery, like the footer. */
+.promo-text strong.promo-brand{font:italic 17px/1.2 "Apple Chancery","Lucida Calligraphy","Monotype Corsiva","URW Chancery L",serif}
