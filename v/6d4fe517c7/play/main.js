@@ -6,7 +6,7 @@ import { LEVELS, WORLD_TOUR, generateLevel, generateDaily, inferDailyTier, gener
 import { COLOUR_NAMES as colourNames, piecesHelp as helpFor, whyBlocked as whyFor, pieceWords as wordsFor, pieceBadges as badgesFor, piecesSvg, gatesOpenedBy as openedFor, refuse as refuseFor, boardFrame, helpBody, SHAPE_LABELS as shapeLabels } from './arrow-pieces.js';
 import { letters as columnName, createIdentifiers, normalizeIdentifier, findDirectionalNeighbor } from './keyboard.js';
 import { loadProgress, writeProgress, localDateKey, dailyStats, recordDailyResult, recordVisit, mergeStoredProgress, collectedTotal, collectedSince } from './progress.js';
-import { play as playSound, haptic, burst, isTouch, soundOn } from './fx.js';
+import { play as playSound, haptic, burst, isTouch, soundOn, feedback } from './fx.js';
 
 const $ = (id) => document.getElementById(id);
 const canShowArrowIds = () => matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -427,7 +427,7 @@ function showFailure(){
 function endResult(){if(state.modal!=='win'&&state.modal!=='failure')return;state.modal=null;state.paused=false;updateKeyboardControls();if(state.ended&&!state.remaining.length)$('continue-arrow')?.focus();}
 function win(){
   saveSession();state.ended=true;
-  playSound('win');haptic([20,60,20,60,40]);
+  feedback.solved();
   const previousPoints=dailyStats(saved).points;
   const dailyResult={time:state.elapsed,hearts:state.lives,hints:Math.max(0,3-state.hintsUsed),tier:activeTier,...(state.lifeUsed?{life:true}:{})};
   if(state.mode==='daily'){if(!ziggle()?.helped?.('arrows',activeDailyDate))recordDailyResult(saved,activeDailyDate,{won:true,lives:state.lives,elapsed:state.elapsed});ziggle()?.recordDaily?.('arrows',dailyResult,activeDailyDate);}

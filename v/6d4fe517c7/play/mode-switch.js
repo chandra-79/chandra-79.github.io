@@ -88,6 +88,6 @@ for (const group of document.querySelectorAll('.game-bar .mode-switch')) {
 if (document.querySelector('.game-bar .mode-switch')) {
   const sheet = document.createElement('link');
   sheet.rel = 'stylesheet'; sheet.href = '/play/mode-menu.css';
-  sheet.addEventListener('load', () => { buildMenus(); dispatchEvent(new Event('ziggle:mode-menu')); }, { once: true });
+  sheet.addEventListener('load', () => { buildMenus(); document.documentElement.dataset.modeMenu = ''; dispatchEvent(new Event('ziggle:mode-menu')); }, { once: true }); // 2.112: desktop-read.css keeps the plain pair out of sight until then
   document.head.append(sheet);
 }

@@ -62,3 +62,5 @@ html[data-wide-bar] body .game-bar :is(.focus-toggle,.assist-open,.drawer-button
 /* 2.112: the plain Today / Practice pair is never seen for a moment before the Today menu replaces it (mode-switch.js); if the menu never comes, it shows after a second. */
 html:not([data-mode-menu]) body .game-bar .mode-switch{visibility:hidden;animation:mode-late 0s 1s forwards}
 @keyframes mode-late{to{visibility:visible}}
+/* 2.114: the AjnaCS card writes "Ajna Consulting Services" in Apple Chancery, like the footer. */
+.promo-text strong.promo-brand{font:italic 17px/1.2 "Apple Chancery","Lucida Calligraphy","Monotype Corsiva","URW Chancery L",serif}

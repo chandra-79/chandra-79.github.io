@@ -1,6 +1,4 @@
-@media (width<=650px),(height<=520px) and (orientation:landscape) and (width>=651px){.collection-header{height:56px}
-.collection-header .brand .brand-symbol{width:44px;height:44px}
-.collection-header .brand .brand-wordmark{width:104px;height:32px}
+@media (width<=650px),(height<=520px) and (orientation:landscape) and (width>=651px){.collection-header .brand .brand-wordmark{width:104px;height:32px}
 .collection-header .collection-menu>summary,.collection-header .header-button{height:38px}
 .collection-nav{margin-bottom:4px;padding-top:6px;padding-bottom:6px}
 .collection-nav>:is(a,button),body .collection-nav>:is(a,button){height:34px;padding:0 11px}
@@ -79,7 +77,7 @@ body{position:relative}
 .sudoku-shell .board-top{padding-top:8px;padding-bottom:6px}
 .sudoku-shell .mistakes-toggle{font-size:12px}
 }
-:root{--room:calc(100dvh - var(--fit-top,330px));--shell:1320px;--inline-safe:max(env(safe-area-inset-left),env(safe-area-inset-right));--shell-pad:max(24px,var(--inline-safe));--header-h:64px;--relief-edge:color-mix(in srgb, var(--ink) 13%, transparent);--relief-light:#ffffff80;--relief-shadow:color-mix(in srgb, var(--ink) 12%, transparent);--relief-raised:0 4px 20px var(--shadow)}
+:root{--room:calc(100dvh - var(--fit-top,330px));--shell:1320px;--inline-safe:max(env(safe-area-inset-left),env(safe-area-inset-right));--shell-pad:max(24px,var(--inline-safe));--header-h:48px;--relief-edge:color-mix(in srgb, var(--ink) 13%, transparent);--relief-light:#ffffff80;--relief-shadow:color-mix(in srgb, var(--ink) 12%, transparent);--relief-raised:0 4px 20px var(--shadow)}
 .word-shell .word-board{max-width:max(240px,calc((var(--room) - 58px) * var(--cols,10)/ var(--rows,10)));margin-left:auto;margin-right:auto}
 @media (width>=761px){.game-shell .board-view .board-wrap{height:min(490px,max(300px,calc(var(--room) - 110px)))}
 }
@@ -270,7 +268,7 @@ main:has(>.game-bar){padding-top:6px}
 .promo-text span{color:var(--muted);text-overflow:ellipsis;white-space:nowrap;font-size:13px;overflow:hidden}
 .promo-go{background:var(--accent-soft);color:var(--accent);border-radius:10px;flex:none;padding:8px 14px;font-size:13px;font-weight:800}
 @media (width<=650px){.ad-banner .ad-label{display:none}
-:root{--shell-pad:max(16px,var(--inline-safe));--header-h:56px}
+:root{--shell-pad:max(16px,var(--inline-safe))}
 }
 #post-grid>.ad-cell{grid-column:1/-1;list-style:none}
 #post-grid>.ad-cell .ad-slot{margin:4px auto}
@@ -308,9 +306,7 @@ main.has-ad-rail>.ad-rail{grid-area:1/2/span 8;align-content:stretch;width:160px
 @media (height<=520px) and (orientation:landscape) and (width>=651px){.word-shell .word-board{max-width:max(160px,calc((var(--room) - 30px) * var(--cols,10)/ var(--rows,10)))}
 .cube-shell .cube-wrap{height:max(130px,calc(var(--room) - 90px));min-height:130px}
 }
-@media (height<=700px) and (height>=521px) and (width>=651px){.collection-header{height:58px}
-.collection-header .brand .brand-symbol{width:50px;height:50px}
-.collection-header .brand .brand-wordmark{width:117px;height:36px}
+@media (height<=700px) and (height>=521px) and (width>=651px){.collection-header .brand .brand-wordmark{width:117px;height:36px}
 .collection-header .collection-menu>summary,.collection-header .header-button{height:38px}
 .collection-nav{padding-top:6px;padding-bottom:6px}
 .collection-nav>:is(a,button),body .collection-nav>:is(a,button){height:34px}
@@ -390,7 +386,6 @@ body:has(.game-bar) [data-welcome-banner]{display:none!important}
 @media (width<=650px){body>.collection-header{gap:4px;margin-bottom:10px}
 .collection-header-actions{gap:4px}
 body>.collection-header .brand>span{display:none}
-body>.collection-header .brand .brand-symbol{width:46px;height:46px}
 body .collection-header .collection-nav{gap:4px;margin-left:2px!important}
 .collection-nav .nav-group>summary,.collection-nav .nav-link{height:38px;padding:0 5px;font-size:13px}
 .collection-nav .nav-current{display:none}
@@ -508,8 +503,7 @@ body .collection-header .collection-nav{gap:8px;margin-left:4px!important}
 .collection-header .collection-menu>summary,.collection-header .header-button{width:40px;gap:0!important;padding:0!important;font-size:0!important}
 .collection-header .header-label{clip:rect(0 0 0 0);white-space:nowrap;width:1px;height:1px;position:absolute;overflow:hidden}
 }
-@media (width>=761px) and (width<=1010px){.collection-header .brand .brand-symbol{width:50px;height:50px}
-.collection-header .brand .brand-wordmark{width:104px;height:32px}}
+@media (width>=761px) and (width<=1010px){.collection-header .brand .brand-wordmark{width:104px;height:32px}}
 @media (width>=651px) and (width<=760px){.collection-header .brand>span{display:none}
 }
 @media (width>=900px) and (width<=1279px){.collection-nav .nav-current{display:none}
@@ -545,10 +539,7 @@ body .collection-header .collection-nav{gap:8px;margin-left:4px!important}
 .assist-open{min-height:36px;padding:6px 10px;flex:none;border:1px solid var(--stroke);border-radius:12px;font:inherit;font-size:13px;font-weight:750}
 [data-guided-hidden]{display:none!important}
 .guided-completion{background:var(--mint-soft);border:1px solid var(--mint-ink);border-radius:18px;padding:20px;margin-block:12px}
-html[data-game-active]{--header-h:56px}
-html[data-game-active] .collection-header{height:56px;min-height:56px;padding-block:4px}
 html[data-game-active] .nav-current{display:none!important}
-html[data-game-active] .collection-header .brand-symbol{width:54px;height:54px}
 html[data-game-active] .game-bar :is(.bar-chip,.stat-chip,.stat-pill,.bar-stats,.game-stats),html[data-game-active] .game-shell .game-bar-items{display:none!important}
 html[data-game-active] :is(.ad-slot,.collection-welcome,main>footer){display:none!important}
 html[data-game-active] .game-bar{gap:8px!important}
@@ -557,14 +548,11 @@ html[data-game-active] .game-bar>.assist-open{width:auto!important;min-width:44p
 html[data-game-active] .theme-note{display:none!important}
 #game-drawer:not(.frame-drawer){visibility:hidden}
 .theme-mix{width:100%;margin-bottom:10px}
-html[data-play-focus] .collection-header-actions{gap:6px!important}
 @media(max-width:379px){
 html body>.collection-header{gap:3px!important;padding-inline:max(10px,var(--inline-safe))!important}
-body>.collection-header .brand .brand-symbol{width:34px!important;height:34px!important}
 html body>.collection-header .collection-nav{gap:3px!important}
 html body>.collection-header .collection-nav :is(.nav-group>summary,.nav-link){padding-inline:0!important;gap:2px!important}
 html body>.collection-header .nav-group>summary::after{width:6px;height:6px;margin-left:0}
-html[data-play-focus] .collection-header :is(.header-button,.collection-menu>summary){width:40px!important;min-width:40px!important;flex-basis:40px!important;padding:0!important}
 }
 .word-shell .puzzle-tools .hint-button{background:var(--citrus);color:var(--citrus-ink)}
 @media(max-width:900px) and (max-height:700px){html[data-play-focus] .uni-card:has(#quiz-live:not([hidden]))>.uni-top,html[data-play-focus] .uni-card:has(#quiz-live:not([hidden]))>.focus-mode-picker,html[data-play-focus] .uni-card:has(#quiz-live:not([hidden]))>.mode-tabs{display:none!important}html[data-play-focus] .uni-card:has(#quiz-live:not([hidden])) .prompt{min-height:60px!important}html[data-play-focus] .uni-card:has(#quiz-live:not([hidden])) .prompt-emoji{font-size:56px!important}html[data-play-focus] .uni-card:has(#quiz-live:not([hidden])) .prompt-flag .flag-box svg{height:56px!important}html[data-play-focus] .uni-card:has(#quiz-live:not([hidden])) .prompt-code .opt-code{font-size:14px!important;overflow-wrap:anywhere}}
@@ -605,7 +593,7 @@ html:not([data-look=contrast]) :is(.frame-drawer,.settings-dialog,dialog.level-e
 html:not([data-look=contrast]) :is(.secondary-button,.secondary-action,.timer-button,.bar-chip){background:var(--secondary-soft);color:var(--secondary)}
 :is(.training-card,.nav-icon){background:color-mix(in srgb,var(--secondary-soft) 45%,var(--surface))}
 .training-icon{background:var(--secondary-soft);color:var(--secondary);box-shadow:none}
-html[data-play-focus] body .collection-header,html[data-play-focus] .game-bar{box-shadow:0 1px 8px var(--shadow)!important}
+html[data-play-focus] .game-bar{box-shadow:0 1px 8px var(--shadow)!important}
 body>.collection-header{border-bottom:1px solid var(--stroke)!important}
 html:not([data-look=contrast]) :is(.game-bar,.settings-group){box-shadow:inset 0 1px var(--relief-light),0 2px 10px var(--shadow)}
 :is(.collection-header,.settings-dialog,.frame-drawer) :is(button,summary){touch-action:manipulation}
@@ -634,4 +622,19 @@ html[data-game-active] .game-shell:not(:has(#board-viewport g)) .game-panel{visi
 @media(width<=650px){html body>.collection-header .brand{min-width:44px;min-height:44px;justify-content:center;align-items:center;display:inline-flex}html body>.collection-header .collection-nav :is(.nav-group>summary,.nav-link){min-height:44px}}
 @media(hover:none)and (pointer:coarse){:is(#pause-button,#previous-puzzle,#next-puzzle){min-width:44px;min-height:44px}}
 @media(hover:none)and (pointer:coarse)and (height<=430px){html[data-play-focus] #pause-button{min-height:0}}
-
+/* 2.112: one slim header on every page */
+body{-webkit-font-smoothing:antialiased}
+html:root body>.collection-header .nav-group>summary::after{box-sizing:content-box}
+html:root body>.collection-header{height:48px!important;min-height:48px!important;padding-block:0!important;box-shadow:0 2px 12px var(--shadow)!important}
+html:root body>.collection-header .brand .brand-symbol{width:40px!important;height:40px!important}
+html:root body>.collection-header .brand .brand-wordmark{width:130px!important;height:40px!important}
+html:root body>.collection-header :is(.header-button,.collection-menu>summary,.nav-group>summary,.nav-link){height:36px!important;min-height:36px!important}
+@media (width<=650px),(height<=520px) and (orientation:landscape){html:root body>.collection-header{gap:4px!important;padding:4px max(10px,var(--inline-safe))!important}
+html:root body>.collection-header .brand .brand-symbol{width:38px!important;height:38px!important}
+html:root body>.collection-header .brand>span{display:none!important}
+html:root body>.collection-header .header-label{display:none!important}
+html:root body>.collection-header .collection-header-actions{gap:6px!important;width:auto!important}
+html:root body>.collection-header :is(.collection-header-actions>.header-button,.collection-menu>summary){justify-content:center!important;width:40px!important;min-width:40px!important;flex-basis:40px!important;padding:0!important}
+html:root body>.collection-header .collection-nav{flex:1!important;gap:3px!important;width:auto!important;height:40px!important;margin:0!important;padding:0!important;position:static!important}
+html:root body>.collection-header :is(.header-button,.collection-menu>summary,.nav-group>summary,.nav-link){height:var(--tap,36px)!important;min-height:var(--tap,36px)!important;padding:0 5px!important;font-size:13px!important}}
+@media (pointer:coarse){:root{--tap:44px}}

@@ -222,3 +222,5 @@ html[data-play-focus] body #game-drawer#game-drawer>.game-bar-items{max-width:no
 html[data-play-focus] body #game-drawer#game-drawer>.game-bar-items .variant-list{max-width:none!important;width:100%!important;flex-wrap:wrap!important;overflow:visible!important;gap:8px}
 html[data-play-focus] body #game-drawer.sudoku-side>.game-bar-items{order:1}
 :root{--bar-art:url(/play/art/sudoku.svg);--bar-still:url(/play/art/still/sudoku.svg);--game:#7ab51d;--gl:#496c11;--gls:#ebfccf;--gd:#84c41f;--gds:#364918}
+/* 2.112: the cell status keeps its size while it has nothing to say, so it never blinks. */
+#cell-status{min-width:8px;min-height:1.4em}

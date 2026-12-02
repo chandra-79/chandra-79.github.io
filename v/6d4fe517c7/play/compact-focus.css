@@ -1,9 +1,4 @@
 html[data-play-focus]{--header-h:48px!important;--shell-pad:max(10px,var(--inline-safe))!important}
-html[data-play-focus] body .collection-header{height:48px!important;min-height:48px!important;box-shadow:0 3px 0 var(--relief-edge)!important;gap:4px!important;padding:4px var(--shell-pad)!important}
-html[data-play-focus] .collection-header .brand-symbol{width:38px!important;height:38px!important}
-html[data-play-focus] .collection-header .brand>span{display:none!important}
-html[data-play-focus] .collection-header .collection-nav{flex:1!important;gap:3px!important;width:auto!important;height:40px!important;margin:0!important;padding:0!important;position:static!important}
-html[data-play-focus] .collection-header :is(.header-button,.collection-menu>summary,.nav-group>summary,.nav-link){height:var(--tap,36px)!important;min-height:var(--tap,36px)!important;padding:0 5px!important;font-size:13px!important}
 @media(pointer:coarse){html[data-play-focus]{--tap:44px}}
 html[data-play-focus] .game-bar{height:38px!important;min-height:38px!important;box-shadow:0 3px 0 var(--relief-edge)!important;border-radius:12px!important;gap:4px!important;margin:0 0 8px!important;padding:0 8px!important}
 html[data-play-focus] .game-bar .bar-left>:not(h1),html[data-play-focus] .game-bar :is(.stat-chip,.bar-chip,.stat-pill,.bar-stats,.game-stats){display:none!important}
@@ -49,10 +44,6 @@ html[data-play-focus] .weave-tools{gap:6px!important;margin:8px 0!important}
 html[data-play-focus] .weave-tools button{padding:6px 10px!important;font-size:12px!important}
 html[data-play-focus] .sparks-meter{margin:0!important;padding:4px 0!important}
 html[data-play-focus] .weave-message{min-height:16px!important;margin:4px 0!important;font-size:12px!important}
-html[data-play-focus] .collection-header .header-label{display:none!important}
-html[data-play-focus] .collection-header-actions{width:auto!important}
-html[data-play-focus] .collection-header-actions>.header-button,html[data-play-focus] .collection-menu>summary{justify-content:center!important;width:var(--tap,36px)!important;padding:0!important}
-html[data-play-focus] .collection-header .header-icon{width:19px!important;height:19px!important}
 html[data-play-focus] .game-bar{justify-content:space-between!important;display:flex!important}
 html[data-play-focus] #weave-sky{grid-template-columns:1fr 1fr!important;align-items:stretch!important;display:grid!important;grid-template-rows:none!important;grid-template-areas:none!important;gap:12px 10px!important;padding:10px 16px!important}
 html[data-play-focus] #weave-sky .cloud-face{gap:2px!important;height:100%!important;min-height:62px!important;padding:10px 12px!important}
@@ -79,7 +70,7 @@ html[data-play-focus] .game-shell .hearts{flex:none!important;gap:5px!important}
 html[data-play-focus] .game-shell .timer{font-size:13px!important;position:static!important}
 html[data-play-focus] .game-shell .game-heading{min-height:32px!important}
 html[data-play-focus] .game-shell .game-heading h2{font-size:16px!important}
-html[data-play-focus] .word-shell .game-message:empty{display:none!important}
+html[data-play-focus] .word-shell .game-message:empty{visibility:hidden!important}
 html[data-play-focus] #weave-sky .cloud.slot-0{grid-column:1/-1!important}
 html[data-play-focus] .weave-top .weave-kicker{display:none!important}
 html[data-play-focus] .weave-card>.weave-message{min-height:0!important;margin:0!important}
@@ -149,7 +140,7 @@ html[data-play-focus] .game-actions{gap:6px!important;margin:4px 8px!important}
 html[data-play-focus] .game-actions button{padding:6px 10px!important;font-size:13px!important}
 html[data-play-focus] .game-bottom{padding:6px 8px!important;font-size:11px!important}
 html[data-play-focus] .memory-message{margin:4px 0!important;font-size:12px!important}
-html[data-play-keyboard] .collection-header{height:42px!important;min-height:42px!important}
+html[data-play-keyboard]:root body>.collection-header{height:42px!important;min-height:42px!important}
 html[data-play-keyboard] .game-bar{height:32px!important;min-height:32px!important;margin-bottom:4px!important}
 html[data-play-keyboard] .weave-top{display:none!important}
 html[data-play-keyboard] #weave-form{padding:8px 14px!important}
@@ -230,7 +221,6 @@ html[data-play-focus] .cube-shell .cube-wrap{height:130px!important}
 html[data-play-focus] .cube-options{gap:4px!important;font-size:11px!important}
 }
 @media (height<=520px) and (orientation:landscape) and (width>=651px){
-html[data-play-focus] .collection-header{height:40px!important;min-height:40px!important}
 html[data-play-focus] main{padding:4px 8px!important}
 html[data-play-focus] .game-bar{height:32px!important;min-height:32px!important;margin-bottom:5px!important}
 html[data-play-focus] .game-bar .drawer-button{height:var(--tap,28px)!important;min-height:var(--tap,28px)!important}
@@ -377,8 +367,6 @@ html[data-play-focus] .cube-main .timer-bar .check{min-width:0;flex:1}
 html[data-play-focus] .metronome:has(#opt-metronome:not(:checked)) :is(label[for=bpm],#bpm,#bpm-out){display:none!important}
 html[data-play-focus] #times:has(.empty){display:none!important}
 html[data-play-focus] .cube-main:has(#timer-panel:not([hidden]))>.cube-blurb{font-size:11px!important;line-height:1.3!important;margin:4px 0!important}
-html[data-play-focus] .collection-header-actions>.collection-menu>summary,html[data-play-focus] .collection-header-actions>.header-button{width:40px!important;height:40px!important;min-height:40px!important}
-html[data-play-focus] .collection-header-actions{gap:8px!important}
 html[data-play-focus] :is(.sum-tools,.game-actions,.sudoku-main .tool-row,.weave-tools){gap:8px!important}
 html[data-play-focus] .game-actions button,html[data-play-focus] .keyboard .key,html[data-play-focus] .sudoku-main .number-pad button,html[data-play-focus] .sum-tools button{min-height:44px!important}
 html[data-play-focus] .sudoku-main .tool-row button{min-height:40px!important}

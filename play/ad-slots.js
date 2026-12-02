@@ -44,7 +44,7 @@ async function fill() {
       const sponsor = pickSponsor(path, day, index), count = kind === 'rail' ? 3 : kind === 'side' ? 2 : 1;
       promos = sponsor ? [sponsor, ...pickPromos(path, day, index, count - 1)] : pickPromos(path, day, index, count);
     }
-    label.textContent = promos.some(promo => promo.external) ? 'Ad · From Ziggle & friends' : 'From Ziggle';
+    label.textContent = promos.some(promo => promo.external && !promo.own) ? 'Ad · From Ziggle & friends' : 'From Ziggle';
     const holder = document.createElement('div'); holder.className = 'promo-list';
     holder.append(...promos.map(promo => card(promo, false)));
     slot.append(label, holder);
