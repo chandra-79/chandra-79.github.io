@@ -16,7 +16,7 @@ a{color:inherit;text-decoration:none}
 .lock-board{--g:7px;gap:var(--g);container-type:inline-size;width:min(100%,340px);margin:20px auto 6px;display:grid}
 .lock-row{grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--g);display:grid}
 .lock-row.shake{animation:.4s shake}
-.lock-tile{height:calc((100cqw - 4 * var(--g)) / 5);min-width:0;border:2px solid color-mix(in srgb,var(--ink) 48%,var(--stroke));text-transform:uppercase;background:var(--surface);border-radius:10px;place-items:center;font-size:clamp(24px,7vw,32px);font-weight:800;display:grid;position:relative}
+.lock-tile{height:calc((100cqw - 4 * var(--g)) / 5);min-width:0;border:2px solid color-mix(in srgb,var(--ink) 48%,var(--stroke));text-transform:uppercase;background:var(--surface);border-radius:10px;place-items:center;font-size:min(clamp(24px,7vw,32px),calc((100cqw - 4 * var(--g)) / 5 * .56));line-height:1;font-weight:800;display:grid;position:relative}
 .lock-tile.filled{border-color:var(--accent)}
 .lock-tile[data-mark]{color:var(--ink);border-color:#0000}
 .lock-tile[data-mark=c]{background:var(--mint-ink);color:var(--surface)}
@@ -117,3 +117,6 @@ html body #lock-level-note{font-size:18px;line-height:1.4}
 /* 2.96: phones held sideways: the title and hint sit beside the board, above the keys, so the board takes the whole height. */
 @media (max-height:520px) and (orientation:landscape) and (min-width:651px){html body .lock-shell .lock-top{grid-area:1/2}html body .lock-shell .lock-board{grid-area:1/1/span 4}}
 :root{--bar-art:url(/play/art/lock.svg);--bar-still:url(/play/art/still/lock.svg);--game:#f0b429;--gl:#7f5b09;--gls:#fcefcf;--gd:#f0b429;--gds:#4d3d1a}
+.lock-row.grow{animation:lock-row-in .28s ease-out;overflow:hidden}@keyframes lock-row-in{0%{max-height:0;margin-top:calc(-1*var(--g));opacity:0}to{max-height:70px;opacity:1}}html[data-motion=calm] .lock-row.grow{animation:none}@media (prefers-reduced-motion:reduce){.lock-row.grow{animation:none}}
+/* 2.116: computer and tablet windows too short for the board above the keys (1280x720, 1024x600): the keys sit beside the board, as on sideways phones. */
+@media (height<=820px) and (height>=521px) and (width>=860px){html body .lock-shell .lock-card{grid-template-columns:auto minmax(0,520px);justify-content:center;align-items:center;column-gap:clamp(20px,4vw,48px);display:grid}html body .lock-shell .lock-card>*{grid-column:2}html body .lock-shell .lock-card>.lock-top{grid-column:1/-1}html body .lock-shell .lock-board{grid-area:2/1/span 3;align-self:start;width:min(400px,max(200px,calc((var(--room) - 28px) * 5 / 6)));margin:4px 0 0}}

@@ -59,8 +59,7 @@ html[data-wide-bar] body .game-bar :is(.focus-toggle,.assist-open,.drawer-button
 /* 2.109: text wraps evenly on every page: titles balance their lines, sentences never end on a lone word (style only, never forces wrapping). */
 :where(body){text-wrap-style:pretty}
 :where(h1,h2,h3,h4,h5,h6,legend,figcaption,button,summary,[class*=title],[class*=kicker],[class*=eyebrow],[class*=name]){text-wrap-style:balance}
-/* 2.112: the plain Today / Practice pair is never seen for a moment before the Today menu replaces it (mode-switch.js); if the menu never comes, it shows after a second. */
-html:not([data-mode-menu]) body .game-bar .mode-switch{visibility:hidden;animation:mode-late 0s 1s forwards}
-@keyframes mode-late{to{visibility:visible}}
+/* 2.114: game, trainer and blog pages fade in once settled (appearance.js); this also covers the Today / Practice pair before the Today menu. */
+html[data-settling] body{opacity:0}@media (prefers-reduced-motion:no-preference){html:not([data-motion=calm]) body{transition:opacity .16s}}
 /* 2.114: the AjnaCS card writes "Ajna Consulting Services" in Apple Chancery, like the footer. */
 .promo-text strong.promo-brand{font:italic 17px/1.2 "Apple Chancery","Lucida Calligraphy","Monotype Corsiva","URW Chancery L",serif}

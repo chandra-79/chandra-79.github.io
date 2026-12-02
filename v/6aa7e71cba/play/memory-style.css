@@ -127,7 +127,10 @@ h1,h2,h3,p{margin:0}
 .memory-badges{border-top:1px solid var(--stroke);flex-wrap:wrap;gap:5px;padding-top:12px;display:flex}
 .memory-badges span{color:var(--muted);border:1px dashed var(--stroke);border-radius:20px;padding:6px 8px;font-size:12px}
 .memory-badges .earned{background:var(--citrus);color:var(--citrus-ink);border:1px solid var(--citrus)}
-.memory-overlay{z-index:5;background:var(--surface);border:1px solid var(--stroke);text-align:center;border-radius:19px;flex-direction:column;justify-content:center;align-items:center;padding:15px;display:flex;position:absolute;inset:0}
+.memory-overlay{z-index:5;background:var(--surface);border:1px solid var(--stroke);text-align:center;border-radius:19px;flex-direction:column;justify-content:safe center;align-items:center;padding:15px;display:flex;position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain}
+/* 2 Dec 2026: a tall result card (a daily's Share and More of today) makes the play area grow instead of spilling over the trail. */
+.playground:has(>.memory-overlay:not([hidden])){display:grid}.playground:has(>.memory-overlay:not([hidden]))>.memory-board,.playground>.memory-overlay:not([hidden]){grid-area:1/1}.playground>.memory-overlay:not([hidden]){position:relative;inset:auto}
+.result-more{flex-wrap:wrap;justify-content:center;gap:8px;margin-top:8px;display:flex}.result-more:not(:has(>:not([hidden]))){display:none}.result-more>.secondary-action{margin:0}
 .result-symbol{color:var(--accent);margin-bottom:8px;font-size:35px;line-height:1}
 .memory-overlay h3{letter-spacing:-.8px;margin:5px 0 8px;font-size:27px}
 .memory-overlay p{max-width:360px;color:var(--muted);font-size:12px;line-height:1.7}
@@ -256,3 +259,4 @@ html[data-play-focus] .memory-shell .game-bar .bar-chip{display:none!important}
 @media(hover:none) and (pointer:coarse){.keys-note{display:none}}
 @media (width<=650px){html[data-play-focus] .memory-shell .game-bar:has(.mode-switch) h1{clip:rect(0 0 0 0)!important;white-space:nowrap!important;width:1px!important;height:1px!important;position:absolute!important;overflow:hidden!important}}
 :root{--bar-art:url(/play/art/memory.svg);--bar-still:url(/play/art/still/memory.svg);--game:#e0418f;--gl:#b21d66;--gls:#fccfe5;--gd:#ea81b4;--gds:#4d1a33}
+@media (width<=650px){.memory-message{min-height:54px}}

@@ -93,7 +93,7 @@ html[data-play-focus] :is(.lock-top,.sum-top,.puzzle-head,.adventure-topline,.ty
 html[data-play-focus] :is(.lock-kicker,.sum-kicker,.variant-blurb,.puzzle-head .puzzle-kicker,.memory-eyebrow,.type-kicker,.uni-kicker,.pal-kicker,.cube-kicker,.twist-kicker){display:none!important}
 html[data-play-focus] .circle-button{flex:none!important;width:36px!important;height:36px!important;min-height:36px!important}
 html[data-play-focus] .lock-board{width:min(100%,calc(var(--focus-board-height,300px)*5/6))!important;--g:5px;margin:6px auto!important}
-html[data-play-focus] .lock-tile{min-height:0!important;font-size:clamp(18px,5vw,28px)!important}
+html[data-play-focus] .lock-tile{min-height:0!important;font-size:min(clamp(18px,5vw,28px),calc((100cqw - 4*var(--g))/5*.56))!important}
 html[data-play-focus] .keyboard{gap:5px!important}
 html[data-play-focus] .keyboard .key{font-size:14px!important}
 html[data-play-focus] .key-row{gap:4px!important}
