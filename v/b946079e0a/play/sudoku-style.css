@@ -224,3 +224,14 @@ html[data-play-focus] body #game-drawer.sudoku-side>.game-bar-items{order:1}
 :root{--bar-art:url(/play/art/sudoku.svg);--bar-still:url(/play/art/still/sudoku.svg);--game:#7ab51d;--gl:#496c11;--gls:#ebfccf;--gd:#84c41f;--gds:#364918}
 /* 2.112: the cell status keeps its size while it has nothing to say, so it never blinks. */
 #cell-status{min-width:8px;min-height:1.4em}
+/* 2.116: Addoku cages, each in its own soft tint (sky, sun, peach, rose, aqua; never purple). Touching cages never share
+   a tint (sudoku-main.js), so a cage reads as a little puzzle of its own on every screen. Picks, hints and mistakes still win. */
+.sudoku-board{--tint-mix:20%;--tint-0:#4aa3e8;--tint-1:#f2c230;--tint-2:#f28c5a;--tint-3:#ec6f8e;--tint-4:#36bfae}
+:root[data-appearance=dark] .sudoku-board{--tint-mix:20%;--tint-1:#d8b46a}
+:root[data-appearance=dark] .sudoku-shell .sudoku-board .cell[data-tint]:is(.related):not(.same,.selected,.conflict){background-color:color-mix(in srgb,var(--accent) 16%,color-mix(in srgb,var(--tint) var(--tint-mix),var(--surface)))}
+.cell[data-tint="0"]{--tint:var(--tint-0)}.cell[data-tint="1"]{--tint:var(--tint-1)}.cell[data-tint="2"]{--tint:var(--tint-2)}.cell[data-tint="3"]{--tint:var(--tint-3)}.cell[data-tint="4"]{--tint:var(--tint-4)}
+.sudoku-shell .sudoku-board .cell[data-tint]:not(.related,.same,.selected,.conflict){background-color:color-mix(in srgb,var(--tint) var(--tint-mix),var(--surface))}
+.sudoku-shell .sudoku-board .cell.given[data-tint]:not(.related,.same,.selected,.conflict){background-color:color-mix(in srgb,var(--tint) var(--tint-mix),color-mix(in srgb,var(--ink) 9%,var(--surface)))}
+.sudoku-shell .sudoku-board .cell[data-tint]:is(.related,.same):not(.selected,.conflict){background-color:color-mix(in srgb,var(--accent) 24%,color-mix(in srgb,var(--tint) var(--tint-mix),var(--surface)))}
+.sudoku-shell .sudoku-board .cell[data-tint].same:not(.selected,.conflict){background-color:color-mix(in srgb,var(--accent) 36%,color-mix(in srgb,var(--tint) var(--tint-mix),var(--surface)))}
+.sudoku-shell .sudoku-board .cell[data-tint] .cage{border-color:color-mix(in srgb,var(--tint) 45%,var(--ink))}
