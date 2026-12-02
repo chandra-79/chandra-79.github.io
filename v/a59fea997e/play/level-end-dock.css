@@ -1,0 +1,18 @@
+/* 2.112 (1 Dec 2026): the end of a level is one calm sequence. From the last move until the popup closes the result banner and any toast wait;
+   afterwards the banner docks at the bottom of the screen, over the page, so the board never moves. Loaded by level-end-watch.js with the first tap or key. */
+html:is([data-level-end=pending],[data-level-end=open],[data-level-end=leaving]) :is(#completion,#arrow-completion,#lock-done,#sum-done,#twist-done,#weave-done){display:none!important}
+html:is([data-level-end=pending],[data-level-end=open]) .ziggle-toast{visibility:hidden}
+html[data-level-end=done] body :is(#completion,#arrow-completion,#lock-done,#sum-done,#twist-done,#weave-done):not([hidden]){position:fixed;z-index:40;top:auto;right:auto;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(820px,calc(100vw - 24px));margin:0;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:10px 12px 10px 18px;border-radius:18px;background:var(--surface,#fff);color:var(--ink);border:1px solid var(--stroke);box-shadow:0 14px 34px rgb(0 0 0/.22);text-align:left;animation:le-dock .28s cubic-bezier(.2,.8,.2,1) both}
+html[data-level-end=done] body :is(#completion,#arrow-completion,#lock-done,#sum-done,#twist-done,#weave-done) :is(#completion-detail,#arrow-result-detail,#lock-done-detail,#sum-done-detail,#sum-marks,#next-sums,#done-detail,#next-weave,#twist-done-detail,#lock-coach,.share-status:empty),html body #completion>span[aria-hidden]{display:none!important}
+html[data-level-end=done] body :is(#completion,#arrow-completion,#lock-done,#sum-done,#twist-done,#weave-done) :is(h2,h3){margin:0;font-size:17px;line-height:1.2}
+html[data-level-end=done] body :is(#completion,#arrow-completion,#lock-done,#sum-done,#twist-done,#weave-done) :is(.completion-actions,.done-actions){display:flex;flex-wrap:wrap;gap:8px;margin:0}
+html[data-level-end=done] body :is(#completion,#arrow-completion,#lock-done,#sum-done,#twist-done,#weave-done) .share-status{flex-basis:100%;margin:0;font-size:13px}
+@keyframes le-dock{from{opacity:0;transform:translate(-50%,18px)}}
+@keyframes le-board-in{from{opacity:.12}}
+html[data-level-next] :is(#board-frame,#sudoku-board,#lock-board,#weave-sky,#sum-tiles,#memory-board,#twist-board,#board-viewport){animation:le-board-in .26s ease-out}
+html[data-motion=calm] :is(#completion,#arrow-completion,#lock-done,#sum-done,#twist-done,#weave-done),html[data-motion=calm][data-level-next] *{animation:none!important}
+@media (prefers-reduced-motion:reduce){html body :is(#completion,#arrow-completion,#lock-done,#sum-done,#twist-done,#weave-done),html[data-level-next] *{animation:none!important}}
+html[data-level-end=done] body:has(:is(#completion,#arrow-completion,#lock-done,#sum-done,#twist-done,#weave-done):not([hidden])) .ziggle-toast{top:calc(76px + env(safe-area-inset-top,0px));bottom:auto;transform:translate(-50%,-220%)}
+html[data-level-end=done] body:has(:is(#completion,#arrow-completion,#lock-done,#sum-done,#twist-done,#weave-done):not([hidden])) .ziggle-toast.show{transform:translate(-50%)}
+/* Room under the page for the docked banner: on the body, below everything, so nothing on screen moves. */
+html[data-level-end=done] body:has(:is(#completion,#arrow-completion,#lock-done,#sum-done,#twist-done,#weave-done)) {padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
