@@ -14,18 +14,18 @@
   <link rel="icon" type="image/svg+xml" href="/play/logo.svg">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/play/icons/apple-touch-icon.png">
-  <script type="module" src="/v/b946079e0a/play/hub.js"></script>
-  <script src="/v/b946079e0a/play/appearance.js"></script>
-  <script type="module" src="/v/b946079e0a/play/settings-boot.js"></script>
-  <!--modulepreload--><link rel="modulepreload" href="/v/b946079e0a/play/howto-boot.js"><link rel="modulepreload" href="/v/b946079e0a/play/howto-store.js"><!--/modulepreload-->
-  <link rel="stylesheet" href="/v/b946079e0a/play/appearance.css">
-  <link rel="stylesheet" href="/v/b946079e0a/play/memory-style.css">
-  <link rel="stylesheet" href="/v/b946079e0a/play/collection-shell.css">
-  <link rel="stylesheet" href="/v/b946079e0a/play/level-end.css">
-  <link rel="stylesheet" href="/v/b946079e0a/play/desktop-read.css">
-  <link rel="stylesheet" href="/v/b946079e0a/play/compact-focus.css">
-  <link rel="stylesheet" href="/v/b946079e0a/play/compact.css">
-  <script src="/v/b946079e0a/play/collection-shell.js"></script>
+  <script type="module" src="/v/7cf947f075/play/hub.js"></script>
+  <script src="/v/7cf947f075/play/appearance.js"></script>
+  <script type="module" src="/v/7cf947f075/play/settings-boot.js"></script>
+  <!--modulepreload--><link rel="modulepreload" href="/v/7cf947f075/play/howto-boot.js"><link rel="modulepreload" href="/v/7cf947f075/play/howto-store.js"><!--/modulepreload-->
+  <link rel="stylesheet" href="/v/7cf947f075/play/appearance.css">
+  <link rel="stylesheet" href="/v/7cf947f075/play/memory-style.css">
+  <link rel="stylesheet" href="/v/7cf947f075/play/collection-shell.css">
+  <link rel="stylesheet" href="/v/7cf947f075/play/level-end.css">
+  <link rel="stylesheet" href="/v/7cf947f075/play/desktop-read.css">
+  <link rel="stylesheet" href="/v/7cf947f075/play/compact-focus.css">
+  <link rel="stylesheet" href="/v/7cf947f075/play/compact.css">
+  <script src="/v/7cf947f075/play/collection-shell.js"></script>
   <!-- Ziggle sharing -->
   <meta property="og:title" content="Memory Mischief — Ziggle">
   <meta property="og:description" content="Meet Memory Mischief: a playful memory adventure where little friends swap places and trails take surprising twists. Five rounds, three difficulties, endless little aha moments.">
@@ -65,7 +65,7 @@
           <button data-mode="cozy" data-tip="A gentle start, with room to remember." aria-description="A gentle start, with room to remember." aria-pressed="true" class="mode-option selected"><span class="mode-icon" aria-hidden="true">☁</span><span><strong>Cozy</strong><small>A gentle start. Room to remember.</small></span><span class="mode-radio" aria-hidden="true"></span></button>
           <button data-mode="curious" data-tip="Longer trails, with a rewind or two." aria-description="Longer trails, with a rewind or two." aria-pressed="false" class="mode-option"><span class="mode-icon" aria-hidden="true">✿</span><span><strong>Curious</strong><small>Longer trails. A rewind or two.</small></span><span class="mode-radio" aria-hidden="true"></span></button>
           <button data-mode="daring" data-tip="Quick flashes and extra plot twists. The hardest of the three." aria-description="Quick flashes and extra plot twists. The hardest of the three." aria-pressed="false" class="mode-option"><span class="mode-icon" aria-hidden="true">ϟ</span><span><strong>Daring</strong><small>Quick flashes. Extra plot twists.</small></span><span class="mode-radio" aria-hidden="true"></span></button>
-        </div><p class="mode-hint" id="mode-hint">Start anywhere. Curiosity has no age limit.</p></section>
+        </div><p class="mode-hint" id="mode-hint">Start anywhere. Curiosity has no age limit.</p><label class="story-switch" for="mm-story-switch"><input type="checkbox" id="mm-story-switch"><span><strong>Story helper</strong><small>Tells the trail as one little scene while you watch.</small></span></label></section>
         <section class="daily-card"><div class="daily-card-heading"><span class="daily-icon" aria-hidden="true">☀</span><span class="memory-eyebrow">A SHARED LITTLE CHALLENGE</span></div><h2>The daily mischief</h2><p>Same trail. Same twists. See how your family remembers it.</p><span id="daily-note">A new adventure every day</span></section>
         <section class="memory-stats"><div><span class="memory-eyebrow">YOUR LITTLE WINS</span><span aria-hidden="true">✧</span></div><div class="stat-pair"><p><strong id="mm-best">0</strong><span id="best-label">Cozy best · / 500</span></p><p><strong id="mm-sessions">0</strong><span>adventures finished</span></p></div><div id="memory-badges" class="memory-badges"><span title="Finish an adventure" data-badge="first">✦ First spark</span><span title="Finish a round without mistakes or replays" data-badge="perfect">✿ Perfect trail</span><span title="Finish a reverse-order round" data-badge="reverse">↶ Plot twister</span></div></section>
       </aside>
@@ -75,7 +75,7 @@
     <aside class="ad-slot ad-rail" data-ad-slot="rail" aria-label="More from Ziggle"></aside>
   </main>
   <footer class="memory-footer"><a class="footer-motto" href="/"><img src="/play/art/still/ziggle.svg" alt="" width="28" height="28"><img class="brand-wordmark" src="/play/wordmark.svg" alt="Ziggle" width="83" height="28"></a><span class="legal-links"><a href="/play/blog.html">Blog</a><a href="/about.html">About</a><a href="/about.html#credits">Credits</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/accessibility.html">Accessibility</a></span><span class="footer-note" hidden><span id="mm-save-status">Progress saves in this browser</span></span><small>© 2026 <a href="/about.html#maker"><img data-art="ajnacs" src="/play/art/still/ajnacs.svg" alt="" width="20" height="20">AjnaCS</a> · v1.1</small></footer>
-  <dialog id="memory-dialog" aria-labelledby="memory-help-title"><button id="mm-close-help" class="circle-button dialog-close" aria-label="Close how to play">×</button><span class="memory-eyebrow">A LITTLE PLAY. A LOT OF SPARK.</span><h2 id="memory-help-title">Meet the mischief.</h2><ol><li><strong>Watch.</strong> Remember the friends that light up, in order. A friend can appear more than once.</li><li><strong>Shuffle!</strong> The friends change places. Remember their faces, not just their spots.</li><li><strong>Recall.</strong> Tap the same friends in the same order. A <strong>Rewind</strong> round asks for the last one first!</li></ol><p>There’s no countdown when you answer. A wrong tap lets you try that step again. Replay the whole trail whenever you need it.</p><p>Each round starts at 100 sparks. Mistakes cost 9–20 sparks, depending on trail length; replays cost 20. Five rounds make an adventure. Scores measure this game, so compare your own best in the same mode.</p><p><strong>Play your way:</strong> tap, click, use the visible 1–6 keys, or Tab and Enter. Cozy has slower flashes and no reverse rounds. Sound is optional. New game lets you change modes.</p><button id="mm-help-done" class="primary-action">Got it. Let’s play →</button></dialog>
-  <script type="module" src="/v/b946079e0a/play/memory-main.js"></script>
+  <dialog id="memory-dialog" aria-labelledby="memory-help-title"><button id="mm-close-help" class="circle-button dialog-close" aria-label="Close how to play">×</button><span class="memory-eyebrow">A LITTLE PLAY. A LOT OF SPARK.</span><h2 id="memory-help-title">Meet the mischief.</h2><ol><li><strong>Watch.</strong> Remember the friends that light up, in order. A friend can appear more than once.</li><li><strong>Shuffle!</strong> The friends change places. Remember their faces, not just their spots.</li><li><strong>Recall.</strong> Tap the same friends in the same order. A <strong>Rewind</strong> round asks for the last one first!</li></ol><p><strong>Make it a story.</strong> As the friends light up, picture them in one little scene: the Beach, on its edge a Palm tree, just under it a Crab. A story is easier to keep than a list. Story helper (under More) tells it with you.</p><p>There’s no countdown when you answer. A wrong tap lets you try that step again. Replay the whole trail whenever you need it.</p><p>Each round starts at 100 sparks. Mistakes cost 9–20 sparks, depending on trail length; replays cost 20. An adventure has up to five rounds; the daily has three, four or five, the same for everyone that day. After any round you can keep going or finish there with the sparks you have. Scores measure this game, so compare your own best in the same mode.</p><p><strong>Play your way:</strong> tap, click, use the visible 1–6 keys, or Tab and Enter. Cozy has slower flashes and no reverse rounds. Sound is optional. New game lets you change modes.</p><button id="mm-help-done" class="primary-action">Got it. Let’s play →</button></dialog>
+  <script type="module" src="/v/7cf947f075/play/memory-main.js"></script>
 </body>
 </html>

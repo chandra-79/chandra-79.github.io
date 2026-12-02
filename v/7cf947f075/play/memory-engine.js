@@ -186,6 +186,50 @@ export function createRound({ mode: modeId = 'curious', round = 1, seed = 1, eas
   };
 }
 
+// Shorter, varied days (2.116, 2 Dec 2026): from ROUNDS_FROM each daily has 3, 4 or 5 rounds, drawn from the
+// date so everyone gets the same count (about 3 in 10 days have 3, 4 in 10 have 4, 3 in 10 have 5), never the same
+// count three days running. A short day plays some of the usual five trails, so the climb and the rewinds stay.
+export const ROUNDS_FROM = '2026-12-03';
+export const ROUND_PLANS = Object.freeze({ 3: Object.freeze([1, 3, 5]), 4: Object.freeze([1, 2, 4, 5]), 5: Object.freeze([1, 2, 3, 4, 5]) });
+const roundCounts = [];
+const isoDay = day => new Date(day * 86400000).toISOString().slice(0, 10);
+/** How many rounds the daily for `date` has: 5 before ROUNDS_FROM (and for anything that is not a date). */
+export function dailyRounds(date) {
+  const day = dayIndex(date), from = dayIndex(ROUNDS_FROM);
+  if (day === null || day < from) return 5;
+  // Each day looks back at the two before it, so the counts are worked out in order from the first day and kept.
+  for (let at = from + roundCounts.length; at <= day; at++) {
+    const roll = randomFor(`memory-rounds|${isoDay(at)}`)(), [a, b] = roundCounts.slice(-2);
+    let count = roll < 0.3 ? 3 : roll < 0.7 ? 4 : 5;
+    if (count === a && count === b) count = count === 4 ? 3 : 4;
+    roundCounts.push(count);
+  }
+  return roundCounts[day - from];
+}
+/** The usual rounds (1–5) a game of `count` rounds plays, in order. */
+export const roundPlan = count => ROUND_PLANS[count] || ROUND_PLANS[5];
+
+// A picture-story for the trail (2 Dec 2026: "a visual map like there is a beach and on the edge of it is a
+// palm tree"). It only retells what the trail is showing, one scene that grows a step at a time, so it never changes
+// the score. The joining words come from the round's seed, so everyone that day hears the same story.
+const STORY_LINKS = Object.freeze(['Beside it', 'On its edge', 'On top of that', 'Tucked behind it', 'Just under it', 'Right next to that', 'Peeking out of it']);
+/** One phrase per trail step: ["The Palm tree.", "Beside it, the Ice cream.", "And back to the Beach."]. */
+export function trailStory({ sequence, names, seed = 1, round = 1 } = {}) {
+  if (!Array.isArray(sequence) || !names || typeof names !== 'object') throw new TypeError('A story needs a trail and the names of its friends.');
+  const random = randomFor(`${seed}|story|${round}`), seen = new Set();
+  let last = -1;
+  return sequence.map((id, index) => {
+    const name = String(names[id] ?? id);
+    if (index === 0) { seen.add(id); return `The ${name}.`; }
+    if (seen.has(id)) return `And back to the ${name}.`;
+    seen.add(id);
+    let pick = Math.floor(random() * STORY_LINKS.length);
+    if (pick === last) pick = (pick + 1) % STORY_LINKS.length;
+    last = pick;
+    return `${STORY_LINKS[pick]}, the ${name}.`;
+  });
+}
+
 /** Five perfect rounds earn 500 sparks. Longer trails forgive a little more. */
 export function scoreRound({ length, mistakes = 0, peeks = 0 } = {}) {
   if (!Number.isInteger(length) || length < 1 ||

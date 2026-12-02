@@ -14,7 +14,8 @@ html body .mode-menu-panel .mode-switch button[aria-pressed=true] .mode-name:aft
 html body .mode-menu-panel .mode-switch button:disabled{opacity:.55;cursor:default}
 .mode-menu-panel .mode-name{font-size:16px;font-weight:800}
 .mode-menu-panel .mode-note{font-size:13px;font-weight:500;color:var(--muted)}
-@media (width<=650px){html[data-play-focus] .memory-shell .game-bar:has(.mode-menu) h1{clip:rect(0 0 0 0)!important;white-space:nowrap!important;width:1px!important;height:1px!important;position:absolute!important;overflow:hidden!important}}
+/* 2.116: on phones the game's name hides cleanly in every game bar (it only fitted as a clipped letter); screen readers still hear it. */
+@media (width<=650px){html[data-play-focus] .game-bar:has(.mode-menu) h1{clip:rect(0 0 0 0)!important;white-space:nowrap!important;width:1px!important;height:1px!important;position:absolute!important;overflow:hidden!important}}
 html body .mode-menu-panel .mode-switch button{position:relative}
 html[data-keyboard] .mode-menu-panel .mode-switch button[data-key-hint]::after{position:absolute;right:12px;top:50%;transform:translateY(-50%);margin:0}
 html body .game-bar .focus-toggle.in-more{display:none!important}
