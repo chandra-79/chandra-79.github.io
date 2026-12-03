@@ -1,5 +1,5 @@
 import { registerAssistance } from './play-assist.js';
-import { SUDOKU_VARIANTS, SUDOKU_DIFFICULTIES, SUDOKU_PRACTICE_V2, SUDOKU_LADDER_V2, SUDOKU_GEN2_DAY, SUDOKU_PRACTICE_V3, SUDOKU_LADDER_V3, SUDOKU_TUNE_DAY, sudokuTunedStyle, generatePuzzle, getConflicts, isSolved, candidateMask, explainHint } from './sudoku-engine.js';
+import { SUDOKU_VARIANTS, SUDOKU_DIFFICULTIES, SUDOKU_PRACTICE_V2, SUDOKU_LADDER_V2, SUDOKU_GEN2_DAY, SUDOKU_PRACTICE_V3, SUDOKU_LADDER_V3, SUDOKU_TUNE_DAY, SUDOKU_PRACTICE_V4, SUDOKU_LADDER_V4, SUDOKU_PAIRS_DAY, sudokuPairsStyle, sudokuTunedStyle, generatePuzzle, getConflicts, isSolved, candidateMask, explainHint } from './sudoku-engine.js';
 import { loadSudokuProgress, saveSudokuProgress, sudokuKey, recordSudokuWin } from './sudoku-progress.js';
 import { pop, shake, wave, play, haptic, feedback } from './fx.js';
 import { showLevelEnd, moreToday } from './level-end.js';
@@ -18,12 +18,13 @@ const LEVELS_SHOWN = 1000;
 // Generation 1 practice (levels 1–50 and 200000–200949) still opens a half-played save; Next and Prev lead on to generation 2.
 // Tuning 3 (28 Nov 2026) changed Addoku, Even/Odd and Mini Expert only, so only those styles moved on to levels
 // 202000–202999; their earlier puzzles (201000–201999) still open a half-played save, and every other style stays put.
-const practiceAt=(i,style=progress.current)=>(sudokuTunedStyle(style.variant,style.difficulty)?SUDOKU_PRACTICE_V3:SUDOKU_PRACTICE_V2)+i;
-const practiceIndex=n=>n>=SUDOKU_PRACTICE_V3&&n<SUDOKU_PRACTICE_V3+LEVELS_SHOWN?n-SUDOKU_PRACTICE_V3:n>=SUDOKU_PRACTICE_V2&&n<SUDOKU_PRACTICE_V2+LEVELS_SHOWN?n-SUDOKU_PRACTICE_V2:n>=1&&n<=50?n-1:n>=200000&&n<200950?n-199950:-1;
+// Easy pairs (3 Dec 2026): Easy Addoku moved on to levels 204000–204999 (cages of at most two squares); its earlier puzzles still open a half-played save.
+const practiceAt=(i,style=progress.current)=>(sudokuPairsStyle(style.variant,style.difficulty)?SUDOKU_PRACTICE_V4:sudokuTunedStyle(style.variant,style.difficulty)?SUDOKU_PRACTICE_V3:SUDOKU_PRACTICE_V2)+i;
+const practiceIndex=n=>n>=SUDOKU_PRACTICE_V4&&n<SUDOKU_PRACTICE_V4+LEVELS_SHOWN?n-SUDOKU_PRACTICE_V4:n>=SUDOKU_PRACTICE_V3&&n<SUDOKU_PRACTICE_V3+LEVELS_SHOWN?n-SUDOKU_PRACTICE_V3:n>=SUDOKU_PRACTICE_V2&&n<SUDOKU_PRACTICE_V2+LEVELS_SHOWN?n-SUDOKU_PRACTICE_V2:n>=1&&n<=50?n-1:n>=200000&&n<200950?n-199950:-1;
 /** The current practice puzzle at the same number in a style (puzzle 1 for a daily or ladder grid). */
 const practiceLevel=(n,style=progress.current)=>practiceAt(Math.max(0,practiceIndex(n)),style);
-/** Ladder bonus grids: 700000 and up, and from daily #28 levels 210000–219999. */
-const ladderLevel=n=>n>=700_000||n>=SUDOKU_LADDER_V3&&n<SUDOKU_LADDER_V3+10_000;
+/** Ladder bonus grids: 700000 and up, from daily #28 levels 210000–219999, and Easy Addoku from daily #33 levels 230000–239999. */
+const ladderLevel=n=>n>=700_000||n>=SUDOKU_LADDER_V3&&n<SUDOKU_LADDER_V3+10_000||n>=SUDOKU_LADDER_V4&&n<SUDOKU_LADDER_V4+10_000;
 // What changes from level to level (2.6), shown when you hover or focus a difficulty. Easy and medium help more.
 const DIFFICULTY_TIPS = {
   easy: 'Most numbers are given. A number that breaks a rule is marked (you can switch this off). A number’s key switches off once all of that number are placed.',
@@ -53,8 +54,10 @@ function ladderPuzzle(place) {
   if (place.daily) return todayDaily(place.tier);
   const number = hub().dailyNumber();
   const slot = number * 53 + place.index;
+  const variant = LADDER_STYLES[(number + place.index) % LADDER_STYLES.length];
+  if (number >= SUDOKU_PAIRS_DAY && sudokuPairsStyle(variant, place.tier)) return { variant, difficulty: place.tier, level: SUDOKU_LADDER_V4 + slot % 10_000 };
   const level = number >= SUDOKU_TUNE_DAY ? SUDOKU_LADDER_V3 + slot % 10_000 : number >= SUDOKU_GEN2_DAY ? SUDOKU_LADDER_V2 + slot % 10_000 : 700_000 + slot % 290_000;
-  return { variant: LADDER_STYLES[(number + place.index) % LADDER_STYLES.length], difficulty: place.tier, level };
+  return { variant, difficulty: place.tier, level };
 }
 let onLadder = false, climbing = false; // climbing: the player chose today's ladder (2.65)
 // The Games menu opens ?resume=1: always Practice (2.65), on your half-played puzzle or the first one you haven't solved. ?daily=… always means today's.
@@ -131,6 +134,14 @@ function buildBoard() {
   board.setAttribute('aria-label', `${VARIANTS[puzzle.variant].name} Sudoku, ${puzzle.size} by ${puzzle.size}`);
   const cageOf = new Map();
   puzzle.cages.forEach((cage, index) => cage.cells.forEach(cell => cageOf.set(cell, index)));
+  // Each cage wears one soft tint (2.116), and no two touching cages share one, so a cage reads as a little puzzle of its own.
+  const tints = puzzle.cages.map(() => -1);
+  puzzle.cages.forEach((cage, index) => {
+    const near = new Set();
+    for (const cell of cage.cells) for (const next of [cell - puzzle.size, cell + puzzle.size, colOf(cell) ? cell - 1 : -1, colOf(cell) < puzzle.size - 1 ? cell + 1 : -1]) if (cageOf.has(next)) near.add(tints[cageOf.get(next)]);
+    for (let step = 0; step < 5 && tints[index] < 0; step++) if (!near.has((index + step) % 5)) tints[index] = (index + step) % 5;
+    if (tints[index] < 0) tints[index] = index % 5;
+  });
   cells = Array.from({ length: puzzle.size * puzzle.size }, (_, index) => {
     const cell = document.createElement('button');
     cell.type = 'button';
@@ -144,6 +155,7 @@ function buildBoard() {
     if (puzzle.parity[index]) cell.dataset.parity = puzzle.parity[index];
     if (cageOf.has(index)) {
       const cage = cageOf.get(index), same = other => other >= 0 && other < puzzle.size ** 2 && cageOf.get(other) === cage;
+      cell.dataset.tint = tints[cage];
       const outline = document.createElement('span');
       outline.className = 'cage';
       const edges = { top: r === 0 || !same(index - puzzle.size), right: c === puzzle.size - 1 || !same(index + 1), bottom: r === puzzle.size - 1 || !same(index + puzzle.size), left: c === 0 || !same(index - 1) };

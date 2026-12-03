@@ -38,35 +38,35 @@ function l(t) {
     if (![ 6, 9 ].includes(o) || n * r !== o || o % n || o % r) throw new RangeError("Invalid Sudoku dimensions.");
     const l = [], i = Array.from({
         length: o * o
-    }, () => []), c = e => {
+    }, () => []), u = e => {
         const t = l.length;
         l.push(e);
         for (const o of e) i[o].push(t);
         return t;
     };
-    for (let e = 0; e < o; e++) c(Array.from({
+    for (let e = 0; e < o; e++) u(Array.from({
         length: o
     }, (t, n) => e * o + n));
-    for (let e = 0; e < o; e++) c(Array.from({
+    for (let e = 0; e < o; e++) u(Array.from({
         length: o
     }, (t, n) => n * o + e));
-    for (let e = 0; e < o; e += n) for (let t = 0; t < o; t += r) c(Array.from({
+    for (let e = 0; e < o; e += n) for (let t = 0; t < o; t += r) u(Array.from({
         length: o
     }, (n, s) => (e + Math.floor(s / r)) * o + t + s % r));
-    "diagonal" === t.variant && (c(Array.from({
+    "diagonal" === t.variant && (u(Array.from({
         length: o
-    }, (e, t) => t * o + t)), c(Array.from({
+    }, (e, t) => t * o + t)), u(Array.from({
         length: o
     }, (e, t) => t * o + o - t - 1)));
-    const u = new Array(o * o).fill(-1), f = (t.cages || []).map((e, t) => {
+    const c = new Array(o * o).fill(-1), f = (t.cages || []).map((e, t) => {
         if (!Array.isArray(e.cells) || !e.cells.length || e.cells.length > o || !Number.isInteger(e.sum) || new Set(e.cells).size !== e.cells.length) throw new RangeError("Invalid Sudoku cage.");
         for (const n of e.cells) {
-            if (!Number.isInteger(n) || n < 0 || n >= o * o || -1 !== u[n]) throw new RangeError("Invalid Sudoku cage cell.");
-            u[n] = t;
+            if (!Number.isInteger(n) || n < 0 || n >= o * o || -1 !== c[n]) throw new RangeError("Invalid Sudoku cage cell.");
+            c[n] = t;
         }
         return {
             ...e,
-            group: c(e.cells),
+            group: u(e.cells),
             options: s(o, e.cells.length, e.sum)
         };
     }), a = (1 << o) - 1, g = Array.from({
@@ -84,7 +84,7 @@ function l(t) {
         groups: l,
         cellGroups: i,
         cages: f,
-        cellCages: u,
+        cellCages: c,
         parityMasks: g
     };
     return e.set(t, d), d;
@@ -102,15 +102,15 @@ export function candidateMask(e, t, o) {
 }
 
 export function explainHint(e, t, o) {
-    const n = l(e), {size: r, solution: s} = e, i = s[o], c = 1 << i - 1, u = t.map((t, o) => e.givens[o] || t === s[o] ? t : 0), f = `Row ${Math.floor(o / r) + 1}, column ${o % r + 1}`;
-    if (candidateMask(e, u, o) === c) return {
+    const n = l(e), {size: r, solution: s} = e, i = s[o], u = 1 << i - 1, c = t.map((t, o) => e.givens[o] || t === s[o] ? t : 0), f = `Row ${Math.floor(o / r) + 1}, column ${o % r + 1}`;
+    if (candidateMask(e, c, o) === u) return {
         kind: "only",
         digit: i,
         text: `${f} must be ${i}. No other number fits there.`
     };
     for (const t of n.cellGroups[o]) {
         const s = n.groups[t];
-        if (s.length === r && s.every(t => t === o || u[t] || !(candidateMask(e, u, t) & c))) return {
+        if (s.length === r && s.every(t => t === o || c[t] || !(candidateMask(e, c, t) & u))) return {
             kind: "hidden",
             digit: i,
             text: `${f} is ${i}: the only spot for ${i} in this ${t < r ? "row" : t < 2 * r ? "column" : t < 3 * r ? "box" : "diagonal"}.`
@@ -147,7 +147,7 @@ export function getConflicts(e, t) {
     return [ ...n ].sort((e, t) => e - t);
 }
 
-function c(e, t, s, c, u = !0) {
+function u(e, t, s, u, c = !0) {
     if (!i(e, t)) return {
         count: 0,
         solution: null
@@ -155,7 +155,7 @@ function c(e, t, s, c, u = !0) {
     const f = l(e), a = [ ...t ], g = new Array(f.groups.length).fill(0);
     for (let t = 0; t < a.length; t++) {
         const o = a[t];
-        if (u && e.givens?.[t] && o !== e.givens[t]) return {
+        if (c && e.givens?.[t] && o !== e.givens[t]) return {
             count: 0,
             solution: null
         };
@@ -183,7 +183,7 @@ function c(e, t, s, c, u = !0) {
             return n ? o : -1;
         });
         if (t.some(e => -1 === e)) return;
-        let l = -1, i = 0, u = f.size + 1;
+        let l = -1, i = 0, c = f.size + 1;
         for (let e = 0; e < a.length; e++) {
             if (a[e]) continue;
             let n = f.parityMasks[e];
@@ -192,12 +192,12 @@ function c(e, t, s, c, u = !0) {
             -1 !== r && (n &= t[r]);
             const s = o(n);
             if (!s) return;
-            if (s < u && (l = e, i = n, u = s, 1 === s)) break;
+            if (s < c && (l = e, i = n, c = s, 1 === s)) break;
         }
         if (-1 === l) return d++, void (h || (h = [ ...a ]));
         let p = [];
         for (let e = i; e; e &= e - 1) p.push(e & -e);
-        c && (p = r(p, c));
+        u && (p = r(p, u));
         for (const t of p) {
             a[l] = n(t);
             for (const e of f.cellGroups[l]) g[e] |= t;
@@ -213,24 +213,24 @@ function c(e, t, s, c, u = !0) {
 
 export function countSolutions(e, t = e.givens, o = 2) {
     if (!Number.isInteger(o) || o < 1 || o > 100) throw new RangeError("Solution limit must be between 1 and 100.");
-    return c(e, t, o).count;
+    return u(e, t, o).count;
 }
 
 export function isSolved(e, t) {
     return i(e, t) && t.every(Boolean) && 0 === getConflicts(e, t).length;
 }
 
-function u(e, t, o, n, s, l) {
+function c(e, t, o, n, s, l) {
     const i = new Map;
     for (const t of e) for (const e of t.cells) i.set(e, t);
-    const c = r(e.filter(e => 1 === e.cells.length), l), u = new Set;
-    let f = c.length - n;
-    for (const e of c) {
+    const u = r(e.filter(e => 1 === e.cells.length), l), c = new Set;
+    let f = u.length - n;
+    for (const e of u) {
         if (f <= 0) break;
-        if (u.has(e) || 1 !== e.cells.length) continue;
-        const n = e.cells[0], r = Math.floor(n / o), c = n % o, a = t[n];
+        if (c.has(e) || 1 !== e.cells.length) continue;
+        const n = e.cells[0], r = Math.floor(n / o), u = n % o, a = t[n];
         let g = [];
-        for (const e of [ r > 0 ? n - o : -1, r < o - 1 ? n + o : -1, c > 0 ? n - 1 : -1, c < o - 1 ? n + 1 : -1 ]) {
+        for (const e of [ r > 0 ? n - o : -1, r < o - 1 ? n + o : -1, u > 0 ? n - 1 : -1, u < o - 1 ? n + 1 : -1 ]) {
             const o = i.get(e);
             !o || g.includes(o) || o.cells.length >= s || o.cells.some(e => t[e] === a) || (g.length && o.cells.length < g[0].cells.length && (g = []),
             g.length && o.cells.length !== g[0].cells.length || g.push(o));
@@ -238,9 +238,9 @@ function u(e, t, o, n, s, l) {
         if (!g.length) continue;
         const d = g[Math.floor(l() * g.length)];
         f -= 1 === d.cells.length ? 2 : 1, d.cells.push(n), d.cells.sort((e, t) => e - t),
-        d.sum += a, i.set(n, d), u.add(e);
+        d.sum += a, i.set(n, d), c.add(e);
     }
-    return e.filter(e => !u.has(e)).sort((e, t) => e.cells[0] - t.cells[0]);
+    return e.filter(e => !c.has(e)).sort((e, t) => e.cells[0] - t.cells[0]);
 }
 
 function f(e) {
@@ -275,7 +275,7 @@ function a(e, t, o) {
     }, (e, t) => t), o)) {
         if (n <= t) break;
         const o = e.givens[s];
-        e.givens[s] = 0, 1 === c(e, e.givens, 2, void 0, !1).count ? n-- : e.givens[s] = o;
+        e.givens[s] = 0, 1 === u(e, e.givens, 2, void 0, !1).count ? n-- : e.givens[s] = o;
     }
     return n;
 }
@@ -292,12 +292,29 @@ export const SUDOKU_PRACTICE_V3 = 202e3;
 
 export const SUDOKU_LADDER_V3 = 21e4;
 
-const g = e => e >= 7e5 ? -1 : e >= 6e5 ? 6e5 : e >= 45e4 ? 45e4 : e >= 3e5 ? 3e5 : e >= 1e3 && e < 2e5 ? 1e3 : -1;
+export const SUDOKU_PAIRS_DAY = 33;
+
+export const SUDOKU_PRACTICE_V4 = 204e3;
+
+export const SUDOKU_LADDER_V4 = 23e4;
+
+export const sudokuPairsStyle = (e, t) => "addoku" === e && "easy" === t;
+
+const g = e => e >= 204e3 && e < 205e3 || e >= 23e4 && e < 24e4;
+
+export function sudokuPairs(e) {
+    if (g(e)) return !0;
+    const t = d(e);
+    return t >= 0 && e - t >= 33;
+}
+
+const d = e => e >= 7e5 ? -1 : e >= 6e5 ? 6e5 : e >= 45e4 ? 45e4 : e >= 3e5 ? 3e5 : e >= 1e3 && e < 2e5 ? 1e3 : -1;
 
 export function sudokuTuned(e) {
+    if (g(e)) return !0;
     if (e >= 21e4 && e < 22e4) return !0;
     if (e >= 202e3 && e < 203e3) return !0;
-    const t = g(e);
+    const t = d(e);
     return t >= 0 && e - t >= 28;
 }
 
@@ -306,11 +323,11 @@ export const sudokuTunedStyle = (e, t) => "addoku" === e || "even-odd" === e || 
 export function sudokuGeneration(e) {
     if (e >= 99e4 || sudokuTuned(e)) return 2;
     if (e >= 201e3 && e < 202e3) return 2;
-    const t = g(e);
+    const t = d(e);
     return t >= 0 && e - t >= 27 ? 2 : 1;
 }
 
-const d = [ 3, 2, 1, 1 ];
+const h = [ 3, 2, 1, 1 ];
 
 export function generatePuzzle({variant: t = "classic", difficulty: o = "easy", level: n = 1} = {}) {
     if (!SUDOKU_VARIANTS.includes(t)) throw new RangeError("Unknown Sudoku variant.");
@@ -327,7 +344,7 @@ export function generatePuzzle({variant: t = "classic", difficulty: o = "easy", 
         solution: [],
         cages: [],
         parity: {}
-    }, i = sudokuGeneration(n), g = sudokuTuned(n) && sudokuTunedStyle(t, o), h = function(e) {
+    }, i = sudokuGeneration(n), g = sudokuTuned(n) && sudokuTunedStyle(t, o), d = function(e) {
         let t = 2166136261;
         for (const o of e) t = Math.imul(t ^ o.charCodeAt(0), 16777619);
         return () => {
@@ -337,49 +354,53 @@ export function generatePuzzle({variant: t = "classic", difficulty: o = "easy", 
             ((e ^ e >>> 14) >>> 0) / 4294967296;
         };
     }(2 === i ? `ziggle2:${t}:${o}:${n}` : `ziggle:${t}:${n}`), p = SUDOKU_DIFFICULTIES.indexOf(o);
-    if (l.solution = "diagonal" === t || 2 === i ? c(l, l.givens, 1, h).solution : function(e, t) {
+    if (l.solution = "diagonal" === t || 2 === i ? u(l, l.givens, 1, d).solution : function(e, t) {
         const {size: o, boxRows: n, boxCols: s} = e, l = r(Array.from({
             length: o
         }, (e, t) => t + 1), t), i = r(Array.from({
             length: o / n
         }, (e, t) => t), t).flatMap(e => r(Array.from({
             length: n
-        }, (t, o) => e * n + o), t)), c = r(Array.from({
+        }, (t, o) => e * n + o), t)), u = r(Array.from({
             length: o / s
         }, (e, t) => t), t).flatMap(e => r(Array.from({
             length: s
         }, (t, o) => e * s + o), t));
-        return i.flatMap(e => c.map(t => l[(e * s + Math.floor(e / n) + t) % o]));
-    }(l, h), !l.solution) throw new Error("Could not create a solved grid.");
-    if ("addoku" === t && (l.cages = function(e, t, o, n) {
-        const s = new Set(r(Array.from({
-            length: e.length
-        }, (e, t) => t), n)), l = [ 2, 3, 4, 5 ][o], i = [];
-        for (;s.size; ) {
-            const o = s.values().next().value, r = [ o ], c = new Set([ e[o] ]);
-            s.delete(o);
-            const u = 2 + Math.floor(n() * (l - 1));
-            for (;r.length < u; ) {
-                const o = new Set;
-                for (const n of r) {
-                    const r = Math.floor(n / t), l = n % t;
-                    for (const i of [ r > 0 ? n - t : -1, r < t - 1 ? n + t : -1, l > 0 ? n - 1 : -1, l < t - 1 ? n + 1 : -1 ]) s.has(i) && !c.has(e[i]) && o.add(i);
+        return i.flatMap(e => u.map(t => l[(e * s + Math.floor(e / n) + t) % o]));
+    }(l, d), !l.solution) throw new Error("Could not create a solved grid.");
+    if ("addoku" === t) {
+        l.cages = function(e, t, o, n) {
+            const s = new Set(r(Array.from({
+                length: e.length
+            }, (e, t) => t), n)), l = [ 2, 3, 4, 5 ][o], i = [];
+            for (;s.size; ) {
+                const o = s.values().next().value, r = [ o ], u = new Set([ e[o] ]);
+                s.delete(o);
+                const c = 2 + Math.floor(n() * (l - 1));
+                for (;r.length < c; ) {
+                    const o = new Set;
+                    for (const n of r) {
+                        const r = Math.floor(n / t), l = n % t;
+                        for (const i of [ r > 0 ? n - t : -1, r < t - 1 ? n + t : -1, l > 0 ? n - 1 : -1, l < t - 1 ? n + 1 : -1 ]) s.has(i) && !u.has(e[i]) && o.add(i);
+                    }
+                    if (!o.size) break;
+                    const l = [ ...o ][Math.floor(n() * o.size)];
+                    r.push(l), u.add(e[l]), s.delete(l);
                 }
-                if (!o.size) break;
-                const l = [ ...o ][Math.floor(n() * o.size)];
-                r.push(l), c.add(e[l]), s.delete(l);
+                r.sort((e, t) => e - t), i.push({
+                    cells: r,
+                    sum: r.reduce((t, o) => t + e[o], 0)
+                });
             }
-            r.sort((e, t) => e - t), i.push({
-                cells: r,
-                sum: r.reduce((t, o) => t + e[o], 0)
-            });
-        }
-        return i.sort((e, t) => e.cells[0] - t.cells[0]);
-    }(l.solution, s, p, h), g)) for (const e of [ Math.min(5, p + 3), Math.min(7, p + 5) ]) l.cages = u(l.cages, l.solution, s, d[p], e, h);
+            return i.sort((e, t) => e.cells[0] - t.cells[0]);
+        }(l.solution, s, p, d);
+        const e = 0 === p && sudokuPairs(n);
+        if (g) for (const t of e ? [ 2 ] : [ Math.min(5, p + 3), Math.min(7, p + 5) ]) l.cages = c(l.cages, l.solution, s, h[p], t, d);
+    }
     if ("even-odd" === t) {
         const e = r(Array.from({
             length: s * s
-        }, (e, t) => t), h).slice(0, [ 32, 26, 20, 14 ][p]);
+        }, (e, t) => t), d).slice(0, [ 32, 26, 20, 14 ][p]);
         for (const t of e) l.parity[t] = l.solution[t] % 2 ? "odd" : "even";
     }
     if (e.delete(l), g && "mini" === t) {
@@ -387,10 +408,10 @@ export function generatePuzzle({variant: t = "classic", difficulty: o = "easy", 
         for (let t = 0; t < 120 && !(e?.left && e.clues <= 11); t++) {
             const o = {
                 ...l,
-                solution: t ? c({
+                solution: t ? u({
                     ...l
-                }, l.givens, 1, h).solution : l.solution
-            }, n = a(o, 0, h), r = f(o);
+                }, l.givens, 1, d).solution : l.solution
+            }, n = a(o, 0, d), r = f(o);
             (!e || r > 0 > (e.left > 0) || r > 0 == e.left > 0 && n < e.clues) && (e = {
                 trial: o,
                 clues: n,
@@ -399,9 +420,9 @@ export function generatePuzzle({variant: t = "classic", difficulty: o = "easy", 
         }
         return e.trial;
     }
-    if (a(l, "mini" === t ? [ 22, 17, 13, 10 ][p] : "addoku" === t ? (g ? [ 32, 26, 18, 12 ] : [ 30, 22, 14, 8 ])[p] : "even-odd" === t ? [ 40, 32, 26, 22 ][p] : [ 44, 36, 29, 24 ][p], h),
+    if (a(l, "mini" === t ? [ 22, 17, 13, 10 ][p] : "addoku" === t ? (g ? [ 32, 26, 18, 12 ] : [ 30, 22, 14, 8 ])[p] : "even-odd" === t ? [ 40, 32, 26, 22 ][p] : [ 44, 36, 29, 24 ][p], d),
     g && "even-odd" === t) {
-        const t = r(l.givens.map((e, t) => t).filter(e => !l.givens[e] && !l.parity[e]), h);
+        const t = r(l.givens.map((e, t) => t).filter(e => !l.givens[e] && !l.parity[e]), d);
         for (const e of Object.keys(l.parity).map(Number).filter(e => l.givens[e]).sort((e, t) => e - t)) {
             delete l.parity[e];
             const o = t.pop();
