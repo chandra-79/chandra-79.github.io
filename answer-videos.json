@@ -1,0 +1,98 @@
+{
+ "2026-12-05": {
+  "video": "7dYyvNHt5Pk",
+  "from": "2026-12-04T15:15:55.790Z",
+  "at": {
+   "search": 3,
+   "crossword": 43,
+   "weaver": 84,
+   "lock": 118,
+   "sudoku": 155,
+   "sums": 194
+  }
+ },
+ "2026-12-04": {
+  "video": "MjRQgKBxvBs",
+  "from": "2026-12-04T16:15:07.419Z",
+  "at": {
+   "search": 3,
+   "crossword": 62,
+   "weaver": 104,
+   "lock": 140,
+   "sudoku": 190,
+   "sums": 227
+  }
+ },
+ "2026-12-03": {
+  "video": "uB9sppvN0gI",
+  "from": "2026-12-04T03:36:55.289Z",
+  "at": {
+   "search": 3,
+   "crossword": 43,
+   "weaver": 83,
+   "lock": 116,
+   "sudoku": 149,
+   "sums": 189
+  }
+ },
+ "2026-12-02": {
+  "video": "MvMjN0Rbgz8",
+  "from": "2026-12-04T04:00:07.371Z",
+  "at": {
+   "search": 3,
+   "crossword": 43,
+   "weaver": 84,
+   "lock": 118,
+   "sudoku": 155,
+   "sums": 195
+  }
+ },
+ "2026-12-01": {
+  "video": "t3EZsKiLiUk",
+  "from": "2026-12-04T03:55:30.806Z",
+  "at": {
+   "search": 3,
+   "crossword": 43,
+   "weaver": 84,
+   "lock": 118,
+   "sudoku": 151,
+   "sums": 191
+  }
+ },
+ "2026-11-30": {
+  "video": "U1p0BpmiyEQ",
+  "from": "2026-12-04T03:50:58.629Z",
+  "at": {
+   "search": 3,
+   "crossword": 41,
+   "weaver": 82,
+   "lock": 116,
+   "sudoku": 153,
+   "sums": 194
+  }
+ },
+ "2026-11-29": {
+  "video": "WIqoUkSN9HY",
+  "from": "2026-12-04T03:46:23.518Z",
+  "at": {
+   "search": 3,
+   "crossword": 41,
+   "weaver": 82,
+   "lock": 117,
+   "sudoku": 153,
+   "sums": 194
+  }
+ },
+ "2026-11-28": {
+  "video": "ZioZIMGqoO0",
+  "from": "2026-12-04T03:41:46.718Z",
+  "at": {
+   "search": 3,
+   "crossword": 41,
+   "weaver": 82,
+   "lock": 116,
+   "sudoku": 152,
+   "sums": 191
+  }
+ }
+}
