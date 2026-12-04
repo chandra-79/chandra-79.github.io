@@ -50,8 +50,8 @@ html body .post+.ad-banner{margin:24px 0 32px}
 .ad-slot.ad-banner .promo-go{grid-column:2;justify-self:start}}
 body>.collection-header::before{content:"";position:absolute;inset:auto 0 100%;height:100vh;background:inherit;pointer-events:none}
 :is(.crossword-grid,.sudoku-board,.word-board,.lock-board) :focus-visible{outline-offset:-3px!important}
-/* 2.113: the header is the same 48 px on every page (end of compact.css); html[data-wide-bar] (set by appearance.js before the first paint) now only shapes the game bar. */
-/* 2.112: on wide windows the pickers move into the game bar; until they do, their old place stays empty, so the board never lands and then jumps up. */
+/* 2.113: data-wide-bar shapes only the game bar (header: end of compact.css). */
+/* 2.112: pickers keep their place until they move into the game bar (no jump). */
 @media(min-width:1200px){html[data-wide-bar] body :is(.word-shell .puzzle-heading,.sudoku-main .puzzle-head,.weave-top>div:first-child>:not(h2)){display:none!important}}
 @media(min-width:1200px){html[data-wide-bar] body :is(.word-shell .puzzle-settings,.sudoku-main .puzzle-controls):not(.game-bar *,#game-drawer *){display:none!important}}
 html[data-wide-bar] body .game-bar{min-height:48px!important;padding-block:4px!important;margin-top:8px!important}
