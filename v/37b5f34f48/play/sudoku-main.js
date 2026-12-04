@@ -542,7 +542,7 @@ document.addEventListener('ziggle:restored', event => {
   loadPuzzle();
 });
 
-registerAssistance({ id: 'sudoku', demoHelp: 'sudoku-dialog',
+registerAssistance({ id: 'sudoku', archive: () => isArchiveDaily() && archiveDate, demoHelp: 'sudoku-dialog',
   howto: () => ({ key, ready: Boolean(puzzle), fresh: !complete && session.values.every((value,i) => value === puzzle.givens[i]), rules: puzzle.variant === 'classic' ? [] : ['sudoku-'+puzzle.variant] }), isDaily,
   canHint: () => !complete && session.hints > 0, hint: () => $('hint-button').click(), refillAvailable: () => !complete && session.hints === 0,
   refill: () => { session.hints = 3; persist(); paint(); },
