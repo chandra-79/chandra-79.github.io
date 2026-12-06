@@ -35,7 +35,8 @@
    "lock": 141,
    "sudoku": 191,
    "sums": 228
-  }
+  },
+  "short": "bvrS-VwMsLQ"
  },
  "2026-12-04": {
   "video": "MjRQgKBxvBs",
@@ -47,7 +48,8 @@
    "lock": 140,
    "sudoku": 190,
    "sums": 227
-  }
+  },
+  "short": "lREwfNYD63I"
  },
  "2026-12-03": {
   "video": "uB9sppvN0gI",
@@ -59,7 +61,8 @@
    "lock": 116,
    "sudoku": 149,
    "sums": 189
-  }
+  },
+  "short": "pRPUrQC6Akg"
  },
  "2026-12-02": {
   "video": "MvMjN0Rbgz8",
@@ -71,7 +74,8 @@
    "lock": 118,
    "sudoku": 155,
    "sums": 195
-  }
+  },
+  "short": "s_swHI4ri1s"
  },
  "2026-12-01": {
   "video": "t3EZsKiLiUk",
@@ -83,7 +87,8 @@
    "lock": 118,
    "sudoku": 151,
    "sums": 191
-  }
+  },
+  "short": "p3U4I_vmH6o"
  },
  "2026-11-30": {
   "video": "U1p0BpmiyEQ",
@@ -95,7 +100,8 @@
    "lock": 116,
    "sudoku": 153,
    "sums": 194
-  }
+  },
+  "short": "DC5YPeXGIDQ"
  },
  "2026-11-29": {
   "video": "WIqoUkSN9HY",
@@ -107,7 +113,8 @@
    "lock": 117,
    "sudoku": 153,
    "sums": 194
-  }
+  },
+  "short": "1TEd9IlYK04"
  },
  "2026-11-28": {
   "video": "ZioZIMGqoO0",
@@ -119,6 +126,7 @@
    "lock": 116,
    "sudoku": 152,
    "sums": 191
-  }
+  },
+  "short": "cHJSm6P4Js8"
  }
 }
