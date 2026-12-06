@@ -6,6 +6,7 @@ footer>.legal-links a{text-decoration:none;color:var(--ink)}footer>.legal-links 
 footer>.footer-note{grid-area:note}footer>.footer-note>*{font:inherit;color:var(--danger);padding:0;margin:0;background:none;border:0;min-height:0}
 footer>small{grid-area:copy;font-size:13px}
 footer>small img{vertical-align:-5px;margin-right:4px}
+footer>small a{font:italic 1.2em/1 "Apple Chancery","Lucida Calligraphy","Monotype Corsiva","URW Chancery L",serif;white-space:nowrap}
 @media(width<=820px){body:has(>.collection-header) footer{grid-template:"brand copy" "links links" "note note"/1fr auto;gap:8px 12px;font-size:13px}footer>.footer-motto img{height:24px}footer .legal-links [href$=blog\.html]{display:none}footer>.legal-links{justify-content:flex-start;gap:0;margin:-4px -6px}footer>.legal-links a{padding-inline:6px}footer>small{font-size:12px}}
 .collection-header .skip-link{position:absolute;z-index:6;left:8px;top:-99px;padding:8px 14px;border-radius:10px;background:var(--ink);color:var(--paper);font-weight:700}
 .collection-header .skip-link:focus{top:8px}
@@ -34,4 +35,4 @@ html[data-play-focus] body .frame-drawer [data-stowed][data-stowed]{margin:0 0 1
 .frame-drawer .daily-route>div{position:static;box-shadow:none;border:0;padding:0;max-height:none;background:none}
 @media(min-width:361px){html[data-play-focus] body .game-bar-items .focus-mode-picker{display:none!important}}
 @media(width<320px){html body>.collection-header .nav-link{display:none}}
-@media(width>650px){.menu-phone{display:none!important}}@media(width<=650px){.collection-nav>.nav-link,.collection-header-actions>[data-settings-open]{display:none!important}}
+@media(width>650px){.menu-phone{display:none!important}}@media(width<=650px){.collection-header-actions>[data-settings-open]{display:none!important}}@media(width>=320px){.menu-link.menu-phone{display:none!important}}

@@ -556,4 +556,4 @@ function boot(){ const menu=menuResume();
 }
 boot();
 
-attachArrowHelp({ state, $, updateHud, saveSession, date: () => activeDailyDate, isNew: () => !archiveDate && !saved.completed.length && !saved.daily.length && !state.history.length && !saved.activeLevel && !saved.collected?.before && !Object.keys(saved.collected?.days || {}).length, learn: boards => startLearn(boards, boot) });
+attachArrowHelp({ state, $, updateHud, saveSession, archive: () => state.mode === 'archive' && archiveDate, date: () => activeDailyDate, isNew: () => !archiveDate && !saved.completed.length && !saved.daily.length && !state.history.length && !saved.activeLevel && !saved.collected?.before && !Object.keys(saved.collected?.days || {}).length, learn: boards => startLearn(boards, boot) });

@@ -63,3 +63,6 @@ html[data-wide-bar] body .game-bar :is(.focus-toggle,.assist-open,.drawer-button
 html[data-settling] body{opacity:0}@media (prefers-reduced-motion:no-preference){html:not([data-motion=calm]) body{transition:opacity .16s}}
 /* 2.114: the AjnaCS card writes "Ajna Consulting Services" in Apple Chancery, like the footer. */
 .promo-text strong.promo-brand{font:italic 17px/1.2 "Apple Chancery","Lucida Calligraphy","Monotype Corsiva","URW Chancery L",serif}
+
+/* 2.119.1 (6 Dec: phone top-bar buttons looked padded): the header buttons look 36 px tall on every screen; on touch screens an invisible edge keeps a 44 px tap area. */
+@media (pointer:coarse){html:root body>.collection-header :is(.header-button,.collection-menu>summary,.nav-group>summary,.nav-link){position:relative}html:root body>.collection-header :is(.header-button,.collection-menu>summary,.nav-group>summary,.nav-link)::before{content:"";position:absolute;inset:-5px -1px}}

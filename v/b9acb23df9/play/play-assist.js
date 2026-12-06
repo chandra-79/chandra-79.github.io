@@ -78,7 +78,7 @@ async function open(worked = false, lead = '') {
   else if (lead === 'hint' && hintButton && !hintButton.disabled) hintButton.focus(); else dialog.querySelector('button').focus();
 }
 export function registerAssistance(options) {
-  config = options;
+  config = options; globalThis.ZiggleHelpFor=()=>{const a=config.archive?.();return a?[gameId(),a,1]:[gameId(),date(),config.isDaily?.()]};
   if(document.querySelector('.milestone-dialog[open]'))pauseMilestone();
   if (options.howto) coach = registerHowTo({ id: options.id, snapshot: options.howto, suspend: options.suspend, defer: options.deferDemo, help: options.demoHelp });
   const bar = document.querySelector('.game-bar'); if (!bar) return;
