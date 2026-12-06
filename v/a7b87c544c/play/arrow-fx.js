@@ -1,7 +1,6 @@
-// Arrow Escape click effects (2.29.1): one soft ring that grows from a point, where the arrow was clicked or reached the edge.
-// Nothing here runs with Calmer motion or reduced motion.
+// Arrow Escape click rings (2.29.1); off with Calmer or reduced motion.
 const calm = () => globalThis.Ziggle?.calm?.() ?? matchMedia('(prefers-reduced-motion: reduce)').matches;
-// 2.77: an arrow leaves at one steady speed (no slow start), quick enough that a tap never feels like a wait. travel and step are in board units (the board is 530 across).
+// 2.77: one steady exit speed; units are board units (530 across).
 export const escapeDuration = (travel, step) => Math.round(Math.max(180, Math.min(1400, travel / Math.max(step * 24, 430) * 1000)));
 export function ringFx(x, y, color = '#f57863', size = 100, delay = 0) {
   if (calm()) return;
@@ -12,7 +11,7 @@ export function ringFx(x, y, color = '#f57863', size = 100, delay = 0) {
   ring.animate?.([{ transform: 'scale(.2)', opacity: .7 }, { transform: 'scale(2.2)', opacity: 0 }], { duration: 280, delay, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
   setTimeout(() => layer.remove(), 320 + delay);
 }
-// Where a blocked arrow meets the one in its way: a crisp thin ring and a few small sparks (no blur, no scaling of the arrows).
+// A blocked arrow's hit: a thin ring and a few sparks.
 export function contactFx(board, sx, sy, viewport) {
   if (calm()) return;
   const matrix = board.getScreenCTM?.(); if (!matrix || !board.createSVGPoint) return;
