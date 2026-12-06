@@ -1,5 +1,5 @@
 // 2.122 (6 Dec 2026): the Videos page. Every finished day's answers, newest first: the tall Short (when the
-// list names one) and the wide video with a button for each puzzle's part. Only days that are over everywhere
+// list names one) and the wide video with a button for each puzzle's part. Only days that are over for this player
 // (answer-link.js days()), so today's answers never show. Players load from YouTube only when tapped (video-player.js).
 import { days, dayName, clock } from './answer-link.js';
 import { player, note } from './video-player.js';
@@ -48,7 +48,7 @@ async function start() {
   if (kids()) { root.replaceChildren(el('p', 'videos-wait', 'Videos are switched off in kids mode.')); return; }
   const list = await fetch('/answer-videos.json', { cache: 'no-cache' }).then(r => (r.ok ? r.json() : {})).catch(() => ({}));
   const all = days(list);
-  if (!all.length) { root.replaceChildren(el('p', 'videos-wait', 'The first videos appear here once a day is over everywhere. Come back tomorrow!')); return; }
+  if (!all.length) { root.replaceChildren(el('p', 'videos-wait', 'The first videos appear here once a day is over. Come back tomorrow!')); return; }
   const [latest, ...rest] = all;
   const first = el('section', 'videos-latest');
   first.setAttribute('aria-labelledby', 'videos-latest-title');

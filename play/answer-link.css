@@ -32,13 +32,6 @@
 .vnote{margin:8px 0 0;font-size:12px;color:var(--muted);text-align:center}
 .vnote a{color:inherit}
 .level-end .vplayer{margin-top:12px}
-#ziggle-home .watch-card{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:24px;align-items:center;max-width:680px;padding:20px;border-radius:var(--r-card,16px);background:var(--surface);border:var(--bw,1px) solid var(--stroke)}
-#ziggle-home .watch-card:has(.is-wide){grid-template-columns:minmax(0,360px) minmax(0,1fr)}
-#ziggle-home .watch-text h3{margin:0 0 6px;font-size:20px;font-weight:700}
-#ziggle-home .watch-text p{margin:0 0 14px;color:var(--muted);font-size:14px}
-#ziggle-home .watch-more{font-weight:700;color:var(--accent)}
-#ziggle-home .watch-card:has(.is-playing.is-tall){grid-template-columns:minmax(0,320px) minmax(0,1fr)}
-@media (width<=650px){#ziggle-home .watch-card,#ziggle-home .watch-card:has(.is-wide){grid-template-columns:132px minmax(0,1fr);gap:14px;padding:14px}#ziggle-home .watch-card:has(.vplayer.is-playing){grid-template-columns:1fr}#ziggle-home .watch-card:has(.is-playing) .vplayer.is-tall{max-width:320px}#ziggle-home .watch-card:has(.is-wide:not(.is-playing)){grid-template-columns:1fr}#ziggle-home .watch-text h3{font-size:18px}.vposter-play{width:44px;height:44px}.vposter-play:after{left:17px;top:13px;border-width:9px 0 9px 14px}}
 /* The Videos page (play/videos.html). */
 .videos-page h2{margin:28px 0 4px;font-size:clamp(20px,2.2vw,24px)}
 .videos-date,.videos-wait{margin:0 0 14px;color:var(--muted);font-size:14px}

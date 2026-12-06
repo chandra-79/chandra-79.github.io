@@ -533,3 +533,30 @@ html[data-motion=calm][data-home-ready] #ziggle-home{animation:none}
 .activity-key .key-rest{flex-basis:100%;align-items:center;gap:4px;margin:0;display:flex}
 .activity-key .key-rest .is-rest{margin-left:0}
 .home-sub .keep{white-space:nowrap}
+/* 2.122.1: the card shares its row with the ad and a slim Surprises card, so nothing sits half-empty. */
+#ziggle-home .band-watch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);column-gap:24px;align-items:start}
+#ziggle-home .band-watch .watch-head{grid-column:1/-1}
+#ziggle-home .band-watch:not(.has-video){grid-template-columns:minmax(0,1fr)}
+#ziggle-home .band-watch:not(.has-video)>.watch-head,#ziggle-home .band-watch:not(.has-video)>.watch-card{display:none}
+#ziggle-home .band-watch:not(.has-video) .watch-side{max-width:760px;width:100%;margin-inline:auto}
+#ziggle-home .band-watch:not(.has-video):has(.egg-shelf-card[hidden]):has(.ad-slot:empty){display:none}
+#ziggle-home .watch-side{display:flex;flex-direction:column;gap:16px;min-width:0}
+#ziggle-home .watch-side .ad-slot.ad-banner{width:100%;margin:0;max-width:none}
+#ziggle-home .watch-side .ad-slot:empty{display:none}
+#ziggle-home .watch-card{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:28px;align-items:center;padding:20px;border-radius:var(--r-card,16px);background:var(--surface);border:var(--bw,1px) solid var(--stroke)}
+#ziggle-home .watch-card:has(.watch-player .is-wide){grid-template-columns:minmax(0,1fr)}
+#ziggle-home .watch-text h3{margin:0 0 6px;font-size:20px;font-weight:700}
+#ziggle-home .watch-text p{margin:0 0 14px;color:var(--muted);font-size:14px}
+#ziggle-home .watch-more{font-weight:700;color:var(--accent)}
+#ziggle-home .egg-shelf-card{margin:0;padding:16px 18px;border-radius:var(--r-card,16px);background:var(--surface);border:var(--bw,1px) solid var(--stroke)}
+#ziggle-home .egg-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+#ziggle-home .egg-head h2{margin:0 0 6px;font-size:20px;font-weight:700}
+#ziggle-home .egg-head span{color:var(--muted);font-size:14px}
+#ziggle-home .egg-shelf-card #egg-hint{margin:0 0 12px;font-size:14px}
+#ziggle-home .egg-shelf-card #egg-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0}
+#ziggle-home .egg-shelf-card #egg-grid .trophy[data-egg]{padding:10px 6px;gap:2px}
+#ziggle-home .egg-shelf-card #egg-grid .trophy-icon{font-size:26px}
+#ziggle-home .egg-shelf-card #egg-grid .trophy-name{font-size:14px}
+#ziggle-home .egg-shelf-card #egg-grid .trophy-detail{font-size:12px}
+@media (width<=1000px){#ziggle-home .band-watch{grid-template-columns:minmax(0,1fr);row-gap:16px}}
+@media (width<=650px){#ziggle-home .watch-card{grid-template-columns:132px minmax(0,1fr);gap:14px;padding:14px}#ziggle-home .watch-card:has(.watch-player .vplayer.is-playing),#ziggle-home .watch-card:has(.watch-player .is-wide){grid-template-columns:1fr}#ziggle-home .watch-card:has(.is-playing) .vplayer.is-tall{max-width:320px}#ziggle-home .watch-text h3{font-size:18px}.vposter-play{width:44px;height:44px}.vposter-play:after{left:17px;top:13px;border-width:9px 0 9px 14px}}
