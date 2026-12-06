@@ -9,10 +9,10 @@ const zoomFit = document.getElementById('board-zoom-fit');
 const zoomLabel = document.getElementById('board-zoom-level');
 let zoom = 1, boardSize = 0, viewWidth = 0, viewHeight = 0, maximized = false;
 let backgroundStates = [], pointing = false;
-// Arrow IDs (computers only) find their own clear spot; loaded on demand to keep the page light.
+// Arrow IDs (computers only) load on demand.
 if (board && globalThis.matchMedia?.('(hover: hover) and (pointer: fine)')?.matches) import('./arrow-labels.js').catch(() => {});
 
-// The board is the player's (2.104.4): zoom keeps the point under the finger or pointer (or the middle) where it was.
+// 2.104.4: zoom keeps the point under the pointer still.
 function resizeBoard(center = true, ax = viewWidth / 2, ay = viewHeight / 2) {
   const previousLeft = Math.max(12, (viewWidth - boardSize) / 2);
   const x = boardSize ? (viewport.scrollLeft + ax - previousLeft) / boardSize : .5;
@@ -80,7 +80,7 @@ document.addEventListener('keydown', event => {
   }
 }, true);
 
-// Only keyboard play follows the chosen arrow; a tap or click never moves the board the player placed.
+// Only keyboard play moves the board.
 viewport.addEventListener('pointerdown', () => { pointing = true; }, true);
 function revealArrow(arrow) {
   if (!arrow || zoom <= 1 || pointing) return;
@@ -120,7 +120,7 @@ new ResizeObserver(() => {
   resizeQueued = true;
   requestAnimationFrame(() => {
     resizeQueued = false;
-    // A small window or bar change (a phone's address bar, a longer message line) keeps the board the size the player chose.
+    // Small size changes keep the player's zoom.
     const fit = Math.max(1, Math.min(viewport.clientWidth, viewport.clientHeight) - 24);
     if (zoom > 1 && boardSize && Math.abs(fit / Math.max(1, Math.min(viewWidth, viewHeight) - 24) - 1) < .15) zoom = Math.min(MAX_ZOOM, Math.max(1, boardSize / fit));
     resizeBoard();
@@ -140,8 +140,8 @@ function fitNewBoard() {
 }
 
 resizeBoard(false);
-// The board may already be drawn before this file runs: size it now, so a first tap never lands on a board that then grows.
+// Size an already drawn board now, before a first tap.
 fitNewBoard();
 
-// Pinch, drag and wheel zoom load on demand (the page is at its size budget).
+// Pinch, drag and wheel zoom load on demand (size budget).
 import('./arrow-pan.js').then(m => m.default({ viewport, setZoom, zoom: () => zoom })).catch(() => {});

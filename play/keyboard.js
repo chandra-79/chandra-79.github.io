@@ -1,8 +1,8 @@
-/** Stable keyboard names and spatial navigation for an arrow board. */
+// Keyboard names and arrow-key moves on a board.
 const head = path => path.cells.at(-1);
 const spatialOrder = (a, b) => head(a)[1] - head(b)[1] || head(a)[0] - head(b)[0] || a.id - b.id;
 
-/** Column names: A–Z, then AA, AB… (also used for the board's axis letters). */
+// Columns: A–Z, then AA, AB…
 export function letters(index) {
   let label = '';
   for (let n = index + 1; n > 0; n = Math.floor((n - 1) / 26)) {
@@ -11,7 +11,7 @@ export function letters(index) {
   return label;
 }
 
-/** Pass the full initial board, not only remaining arrows, to preserve names. */
+// Pass the whole first board so names stay put.
 export function createIdentifiers(paths, size, mode = 'coordinates') {
   return new Map([...paths].sort(spatialOrder).map((path, index) => {
     const [x, y] = head(path);
@@ -31,11 +31,7 @@ const directions = {
   ArrowUp: [0, -1], ArrowDown: [0, 1],
 };
 
-/**
- * Move to the nearest head in the requested half-plane. At equal distance,
- * prefer the smallest perpendicular offset (the closest directional angle),
- * then reading order, so sparse boards stay predictable as arrows disappear.
- */
+// Nearest head that way; ties: straightest, then reading order.
 export function findDirectionalNeighbor(paths, currentId, key) {
   const ordered = [...paths].sort(spatialOrder);
   if (!ordered.length) return null;
@@ -55,7 +51,7 @@ export function findDirectionalNeighbor(paths, currentId, key) {
   return candidates[0]?.path.id ?? currentId;
 }
 
-/** Select a nearby remaining arrow after a removal, with stable spatial ties. */
+// After a removal, pick a nearby arrow.
 export function findNearestPath(paths, fromPath) {
   if (!paths.length) return null;
   if (!fromPath?.cells?.length) return [...paths].sort(spatialOrder)[0].id;

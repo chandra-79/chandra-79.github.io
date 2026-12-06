@@ -636,5 +636,5 @@ html:root body>.collection-header .header-label{display:none!important}
 html:root body>.collection-header .collection-header-actions{gap:6px!important;width:auto!important}
 html:root body>.collection-header :is(.collection-header-actions>.header-button,.collection-menu>summary){justify-content:center!important;width:40px!important;min-width:40px!important;flex-basis:40px!important;padding:0!important}
 html:root body>.collection-header .collection-nav{flex:1!important;gap:3px!important;width:auto!important;height:40px!important;margin:0!important;padding:0!important;position:static!important}
-html:root body>.collection-header :is(.header-button,.collection-menu>summary,.nav-group>summary,.nav-link){height:var(--tap,36px)!important;min-height:var(--tap,36px)!important;padding:0 5px!important;font-size:13px!important}}
+html:root body>.collection-header :is(.header-button,.collection-menu>summary,.nav-group>summary,.nav-link){height:36px!important;min-height:36px!important;padding:0 5px!important;font-size:13px!important}}
 @media (pointer:coarse){:root{--tap:44px}}
