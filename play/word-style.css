@@ -353,3 +353,6 @@ html[data-play-focus] body #game-drawer#game-drawer>.game-bar-items .variant-lis
 @media (min-width:1100px) and (min-height:1150px) and (pointer:fine){html body .word-shell .words-sidebar:not(:has(.clue-group)):has(.word-item:nth-child(9)):not(:has(.word-item:nth-child(15))) .ad-side:not([hidden]){display:grid!important}}
 @media (min-width:1100px) and (min-height:1540px) and (pointer:fine){html body .word-shell .words-sidebar:not(:has(.clue-group)):has(.word-item:nth-child(15)) .ad-side:not([hidden]){display:grid!important}}
 html:not([data-letter-keys]) .word-shell .active-clue{box-sizing:border-box;min-height:calc(3.2em + 22px)}
+/* 2.122: no keyboard ring on a letter picked by tap or click (word-main.mjs sets data-pointing) */
+#word-board[data-pointing] .letter-cell:focus-visible{outline:none}
+#word-board[tabindex="-1"]:focus{outline:none}
