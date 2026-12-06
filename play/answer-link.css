@@ -11,3 +11,50 @@
 .archive-links li.has-answer>a:first-child{padding-right:60px}
 .answer-chip{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--stroke);border-radius:50%;background:var(--surface);text-decoration:none}
 .answer-chip span{display:grid;place-items:center;width:26px;height:26px;padding-left:2px;box-sizing:border-box;border-radius:50%;background:var(--accent);color:var(--surface);font-size:11px}
+/* 2.122: videos that play on the page after a tap (video-player.js). The poster is Ziggle's own art; nothing from YouTube until the tap. */
+.vplayer{position:relative;width:100%;border-radius:var(--r-card,14px);overflow:hidden;background:var(--ink);box-shadow:0 2px 0 var(--relief-edge,rgba(0,0,0,.08))}
+.vplayer.is-wide{aspect-ratio:16/9}
+.vplayer.is-tall{aspect-ratio:9/16;max-height:min(78vh,640px);margin-inline:auto}
+.vplayer iframe{display:block;width:100%;height:100%;border:0}
+.vplayer .vposter{all:unset;box-sizing:border-box;position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9%;cursor:pointer;background:radial-gradient(120% 90% at 30% 10%,var(--accent-soft),var(--surface) 72%);color:var(--ink)}
+.is-wide .vposter{gap:7%}
+.vplayer .vposter:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.vposter-art{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:72%;max-width:220px}
+.vposter-art.n1{grid-template-columns:1fr;width:30%;max-width:96px}
+.is-wide .vposter-art{grid-template-columns:repeat(7,1fr);width:80%;max-width:520px}
+.is-wide .vposter-art.n1{grid-template-columns:1fr;width:18%;max-width:96px}
+.vposter-art img{width:100%;height:auto}
+.vposter-play{position:relative;flex:none;width:56px;height:56px;border-radius:50%;background:var(--accent);box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.vposter-play:after{content:"";position:absolute;left:22px;top:17px;border-style:solid;border-width:11px 0 11px 17px;border-color:transparent transparent transparent var(--surface)}
+.vplayer .vposter:hover .vposter-play{transform:scale(1.06)}
+.vposter-badge{position:absolute;left:10px;top:10px;padding:3px 10px;border-radius:999px;background:var(--surface);color:var(--ink);font-size:12px;font-weight:800}
+.vplayer[data-offline]:after{content:"Videos need an internet connection.";position:absolute;inset:auto 0 0;padding:8px;background:var(--surface);color:var(--ink);font-size:13px;text-align:center}
+.vnote{margin:8px 0 0;font-size:12px;color:var(--muted);text-align:center}
+.vnote a{color:inherit}
+.level-end .vplayer{margin-top:12px}
+#ziggle-home .watch-card{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:24px;align-items:center;max-width:680px;padding:20px;border-radius:var(--r-card,16px);background:var(--surface);border:var(--bw,1px) solid var(--stroke)}
+#ziggle-home .watch-card:has(.is-wide){grid-template-columns:minmax(0,360px) minmax(0,1fr)}
+#ziggle-home .watch-text h3{margin:0 0 6px;font-size:20px;font-weight:700}
+#ziggle-home .watch-text p{margin:0 0 14px;color:var(--muted);font-size:14px}
+#ziggle-home .watch-more{font-weight:700;color:var(--accent)}
+#ziggle-home .watch-card:has(.is-playing.is-tall){grid-template-columns:minmax(0,320px) minmax(0,1fr)}
+@media (width<=650px){#ziggle-home .watch-card,#ziggle-home .watch-card:has(.is-wide){grid-template-columns:132px minmax(0,1fr);gap:14px;padding:14px}#ziggle-home .watch-card:has(.vplayer.is-playing){grid-template-columns:1fr}#ziggle-home .watch-card:has(.is-playing) .vplayer.is-tall{max-width:320px}#ziggle-home .watch-card:has(.is-wide:not(.is-playing)){grid-template-columns:1fr}#ziggle-home .watch-text h3{font-size:18px}.vposter-play{width:44px;height:44px}.vposter-play:after{left:17px;top:13px;border-width:9px 0 9px 14px}}
+/* The Videos page (play/videos.html). */
+.videos-page h2{margin:28px 0 4px;font-size:clamp(20px,2.2vw,24px)}
+.videos-date,.videos-wait{margin:0 0 14px;color:var(--muted);font-size:14px}
+.videos-pair{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px;align-items:start}
+.videos-pair.wide-only{grid-template-columns:minmax(0,1fr)}
+.videos-pair figure{margin:0}
+.videos-pair figcaption{margin:10px 0 0;font-size:14px;font-weight:700}
+.videos-tall figcaption{text-align:center}
+.videos-parts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.videos-part{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 12px 6px 8px;border:var(--bw,1px) solid var(--stroke);border-radius:var(--r-btn,12px);background:var(--surface);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.videos-part:hover{background:var(--accent-soft)}
+.videos-part:focus-visible,.videos-earlier-day summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.videos-part small{color:var(--muted);font-size:12px}
+.videos-earlier-day{border:var(--bw,1px) solid var(--stroke);border-radius:var(--r-card,12px);background:var(--surface);margin:0 0 10px}
+.videos-earlier-day summary{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:6px 16px;cursor:pointer;font-weight:700}
+.videos-earlier-day summary small{color:var(--muted);font-weight:400;font-size:13px}
+.videos-earlier-day .videos-day{padding:0 16px 16px}
+.videos-channel{margin:28px 0 0;font-weight:700}
+@media (width<=650px){.videos-pair{grid-template-columns:minmax(0,1fr)}.videos-tall .vplayer{max-width:280px}}

@@ -373,3 +373,13 @@ html[data-play-focus][data-cloud-keys] body .sparks-meter{grid-area:4/2!importan
 @media (prefers-reduced-motion:reduce){.cloud-face{transition-delay:0s!important}}
 :root[data-motion=calm] .cloud-face{transition-delay:0s!important}
 :root{--bar-art:url(/play/art/weaver.svg);--bar-still:url(/play/art/still/weaver.svg);--game:#12a3d6;--gl:#0c6a8b;--gls:#cff1fc;--gd:#14b3eb;--gds:#1a3f4d}
+/* 2.122: words sit in the middle of each cloud's solid body (--lift from weaver-sky.js), and a finished word cloud centres "Solved!" and the word */
+.cloud-shape,.cloud-face svg{translate:0 var(--lift,0px)}
+.word-cloud:is(.won,.shown) .word-cloud-body{translate:0 var(--done-drop,0px);transition:translate .45s cubic-bezier(.2,.8,.3,1)}
+@media (prefers-reduced-motion:reduce){.word-cloud .word-cloud-body{transition:none!important}}
+:root[data-motion=calm] .word-cloud .word-cloud-body{transition:none!important}
+/* 2.122: letter spaces are sized from the word cloud's own width, so a long word never runs past the cloud's edge (tablets) */
+.word-cloud-body{container-type:inline-size}
+.word-cloud .weave-word{--slot-gap:7px}
+.word-cloud .weave-word.long{--slot-gap:2px}
+.word-cloud .slot{max-width:calc((100cqw - (var(--n) - 1) * var(--slot-gap)) / var(--n))}

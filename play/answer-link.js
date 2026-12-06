@@ -9,11 +9,28 @@
 export const GAMES = ['search', 'crossword', 'weaver', 'lock', 'arrows', 'sudoku', 'sums'];
 const NAMES = { search: 'Word Search', crossword: 'Crossword', weaver: 'Word Cloud', lock: 'Letter Lock', arrows: 'Arrow Escape', sudoku: 'Sudoku', sums: 'Sum Spark' };
 const DAY = 864e5;
+// 2.122 (6 Dec 2026): Ziggle launched, and the answer videos began, on 28 Nov 2026: no video card or link for an earlier day.
+export const FIRST_VIDEO_DAY = '2026-11-28';
 export const endedEverywhere = (date, now = Date.now()) => now >= Date.parse(`${date}T12:00:00Z`) + DAY;
+// 2.122: the days a visitor may watch in full (ended everywhere, already public), newest first, with the tall Short when the list names one.
+export function days(list, now = Date.now()) {
+  return Object.keys(list || {}).filter(date => videoFor(list, '', date, { now, whole: true })).sort().reverse()
+    .map(date => ({ date, video: list[date].video, short: /^[\w-]{6,20}$/.test(list[date].short || '') ? list[date].short : null,
+      at: Object.fromEntries(GAMES.filter(id => Number.isInteger(list[date].at?.[id])).map(id => [id, list[date].at[id]])) }));
+}
+// "Yesterday's", "Friday's" or "Dec 3's", from the visitor's own calendar.
+export function dayName(date, now = Date.now()) {
+  const local = new Date(now), key = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const back = n => key(new Date(local.getFullYear(), local.getMonth(), local.getDate() - n));
+  if (date === back(1)) return 'Yesterday’s';
+  const when = new Date(`${date}T12:00:00Z`);
+  for (let n = 2; n < 7; n++) if (date === back(n)) return `${when.toLocaleDateString('en-US', { weekday: 'long', timeZone: 'UTC' })}’s`;
+  return `${when.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })}’s`;
+}
 export const clock = seconds => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 // The pure rule, tested in answer-link.test.js. `whole` asks for the start of the video instead of one game's chapter.
 export function videoFor(list, game, date, { now = Date.now(), live = false, whole = false } = {}) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date || '') || (!whole && !GAMES.includes(game))) return null;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date || '') || date < FIRST_VIDEO_DAY || (!whole && !GAMES.includes(game))) return null;
   const day = list && Object.hasOwn(list, date) ? list[date] : null;
   if (!day || typeof day.video !== 'string' || !/^[\w-]{6,20}$/.test(day.video)) return null;
   const from = Date.parse(day.from || '');
@@ -31,6 +48,7 @@ const load = () => (list ??= fetch('/answer-videos.json', { cache: 'no-cache' })
 let styled = false;
 function style() {
   if (styled) return; styled = true;
+  if (document.querySelector('link[href*="answer-link.css"]')) return;
   const link = document.createElement('link'); link.rel = 'stylesheet'; link.href = new URL('./answer-link.css', import.meta.url).href; document.head.append(link);
 }
 const niceDate = date => new Date(`${date}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
@@ -60,12 +78,47 @@ async function addToHelp(dialog) {
   dialog.querySelector('.assist-actions')?.after(link);
 }
 
+// 2.122: the finish popup plays the video right there after one tap. An earlier day: that day's part. Today's win: this
+// game's part of the newest day that has ended everywhere (never today's own answers, CLAUDE.md rule 38).
 async function addToFinish(dialog) {
-  const now = current(); dialog.querySelector('.answer-link')?.remove();
+  const now = current(); dialog.querySelector('.answer-link')?.remove(); dialog.querySelector('.vplayer,.vnote')?.remove();
   if (!now || !now[2] || kids() || dialog.dataset.outcome === 'loss') return;
-  const [game, date] = now, video = videoFor(await load(), game, date);
+  const [game, date] = now, videos = await load();
+  let video = videoFor(videos, game, date), title = 'See how it’s solved';
+  let day = video ? date : null;
+  if (!video) {
+    day = days(videos).find(d => Number.isInteger(d.at[game]))?.date;
+    video = day && day !== date ? videoFor(videos, game, day) : null;
+    title = video ? `Watch ${dayName(day)} ${video.name} solved` : title;
+  }
   if (!video || !dialog.open || dialog.querySelector('.answer-link')) return;
-  dialog.querySelector('.le-actions')?.after(row(video, 'See how it’s solved', `On YouTube, from the ${video.name} part (${video.at})`));
+  const start = videos[day].at[game], id = videos[day].video;
+  const button = row(video, title, `${video.name} part, from ${video.at} · plays right here`);
+  button.setAttribute('aria-label', `${title}. The video plays here, from YouTube.`); button.querySelector('.answer-out')?.remove();
+  button.addEventListener('click', async event => {
+    event.preventDefault();
+    const { player, note } = await import('./video-player.js');
+    const box = player({ id, start, title: `${niceDate(day)} answers, ${video.name}`, games: [game] });
+    if (!box) return;
+    button.replaceWith(box, note(id, start)); box.querySelector('.vposter').click();
+  });
+  dialog.querySelector('.le-actions')?.after(button);
+}
+
+// Home: the "Puzzles solved" band. The newest finished day's tall Short (or its wide video), behind a poster.
+async function homeBand(band) {
+  if (kids()) { band.hidden = true; return; }
+  const [day] = days(await load());
+  if (!day || kids()) return;
+  const { player, note } = await import('./video-player.js');
+  const tall = Boolean(day.short), id = day.short || day.video, games = GAMES.filter(g => g in day.at);
+  const name = dayName(day.date);
+  const box = player({ id, tall, title: `${name} puzzles, solved`, badge: tall ? 'Short' : `${games.length} puzzles`, games });
+  if (!box) return;
+  band.querySelector('[data-watch-title]').textContent = `${name} puzzles, solved`;
+  band.querySelector('[data-watch-text]').textContent = `All ${games.length} of ${niceDate(day.date)}’s dailies, one after another, step by step. Today’s answers are never shown here.`;
+  band.querySelector('[data-watch-player]').replaceChildren(box, note(id, 0, tall));
+  band.hidden = false;
 }
 
 // Home: the earlier-day list. A small ▶ beside each game played that day, and the whole video at the bottom.
@@ -101,4 +154,6 @@ if (typeof document !== 'undefined' && typeof MutationObserver !== 'undefined') 
   new MutationObserver(records => { for (const r of records) if (r.target.matches?.('dialog.assist-dialog,dialog.level-end')) check(r.target); })
     .observe(document.body, { subtree: true, attributes: true, attributeFilter: ['open'] });
   document.querySelectorAll('dialog.assist-dialog[open],dialog.level-end[open]').forEach(check);
+  const band = document.getElementById('watch');
+  if (band) homeBand(band).catch(() => {});
 }
