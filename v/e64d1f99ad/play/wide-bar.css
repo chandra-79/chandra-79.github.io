@@ -1,0 +1,4 @@
+html[data-wide-bar] body .game-bar :is(.puzzle-settings,.puzzle-controls){display:flex!important;align-items:center;gap:8px;margin:0 0 0 12px!important;flex:0 1 auto;min-width:0}
+html[data-wide-bar] body .game-bar :is(.puzzle-settings,.puzzle-controls)>*{margin:0!important}
+html[data-wide-bar] body .game-bar :is(.puzzle-settings,.puzzle-controls) .difficulty-tabs button{min-height:34px!important;padding:4px 10px!important}
+html[data-wide-bar] body .game-bar .daily-note{display:none!important}

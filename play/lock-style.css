@@ -95,7 +95,7 @@ to{transform:rotateX(0)}
 .coach-left{color:var(--muted);font-weight:600}
 .lock-level-note{color:var(--muted);margin:2px 0 0;font-size:14px;font-weight:700}
 .lock-level-note[hidden]{display:none}
-.lock-lives{color:var(--muted);font-size:12px;white-space:nowrap}
+.lock-lives{color:var(--muted);font-size:12px;white-space:nowrap;min-width:64px;text-align:right}
 .lock-top-actions #lock-hint{min-height:40px;padding:6px 10px}
 @media (min-width:1100px) and (hover:hover) and (pointer:fine){
 html body #lock-level-note{font-size:18px;line-height:1.4}

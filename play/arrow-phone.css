@@ -26,3 +26,4 @@ html[data-focused] body .game-shell .frame-drawer{grid-template-columns:auto aut
 html[data-focused] body .game-shell .frame-drawer>*{grid-column:1/-1}
 html[data-focused] body .game-shell .frame-drawer>:is(.tools,#grid-button,.board-zoom-controls)[data-stowed]{grid-column:auto!important;align-self:start}
 html[data-focused] body .frame-drawer :is(#board-zoom-fit,#grid-button[data-stowed],.tools[data-stowed] .tool-button:not(#hint-button)){padding:0 10px!important}}
+@media (width<=650px),(max-height:520px) and (orientation:landscape){html[data-arriving] .game-shell :is(.game-heading,.board-zoom-controls,#grid-button,.game-panel>.tools):not([data-stowed]){display:none!important}}

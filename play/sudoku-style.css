@@ -214,3 +214,4 @@ html[data-play-focus] body #game-drawer#game-drawer>:is(.puzzle-settings,.puzzle
 .sudoku-shell .sudoku-board .cell[data-tint]:is(.related,.same):not(.selected,.conflict){background-color:color-mix(in srgb,var(--accent) 24%,color-mix(in srgb,var(--tint) var(--tint-mix),var(--surface)))}
 .sudoku-shell .sudoku-board .cell[data-tint].same:not(.selected,.conflict){background-color:color-mix(in srgb,var(--accent) 36%,color-mix(in srgb,var(--tint) var(--tint-mix),var(--surface)))}
 .sudoku-shell .sudoku-board .cell[data-tint] .cage{border-color:color-mix(in srgb,var(--tint) 45%,var(--ink))}
+html[data-arriving] .sudoku-main .puzzle-controls:not([data-stowed]){display:none!important}

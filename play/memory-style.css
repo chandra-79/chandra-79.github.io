@@ -109,7 +109,7 @@ h1,h2,h3,p{margin:0}
 .memory-badges span{color:var(--muted);border:1px dashed var(--stroke);border-radius:20px;padding:6px 8px;font-size:12px}
 .memory-badges .earned{background:var(--citrus);color:var(--citrus-ink);border:1px solid var(--citrus)}
 .memory-overlay{z-index:5;background:var(--surface);border:1px solid var(--stroke);text-align:center;border-radius:19px;flex-direction:column;justify-content:safe center;align-items:center;padding:15px;display:flex;position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain}
-.playground:has(>.memory-overlay:not([hidden])){display:grid}.playground:has(>.memory-overlay:not([hidden]))>.memory-board,.playground>.memory-overlay:not([hidden]){grid-area:1/1}.playground>.memory-overlay:not([hidden]){position:relative;inset:auto}
+@media (height<=520px) and (orientation:landscape) and (width>=651px){.memory-overlay{padding:8px}.memory-overlay :is(.result-symbol,.result-garden){display:none}}
 .result-more{flex-wrap:wrap;justify-content:center;gap:8px;margin-top:8px;display:flex}.result-more:not(:has(>:not([hidden]))){display:none}.result-more>.secondary-action{margin:0}
 .result-symbol{color:var(--accent);margin-bottom:8px;font-size:35px;line-height:1}
 .memory-overlay h3{letter-spacing:-.8px;margin:5px 0 8px;font-size:27px}
@@ -216,3 +216,4 @@ html[data-play-focus] .memory-shell .game-bar .bar-chip{display:none!important}
 @media (width<=650px){.memory-message{min-height:54px}}
 .story-switch{text-align:left;cursor:pointer;align-items:flex-start;gap:10px;margin-top:12px;display:flex}.story-switch input{accent-color:var(--accent);flex:none;width:18px;height:18px;margin-top:2px}.story-switch strong{font-size:13px;display:block}.story-switch small{color:var(--muted);font-size:12px;line-height:1.5}
 .stage-tag[hidden]{display:none}
+@media (min-width:360px) and (max-width:650px){html[data-play-focus] .stage-tag[hidden]{display:inline-block!important;visibility:hidden}.stage-tag:empty:before{content:"\200b"}}

@@ -251,6 +251,7 @@ h1{font-size:28px}
 @media(width<=650px){html[data-play-focus] body .word-shell .word-board{aspect-ratio:auto!important;height:min(var(--focus-board-height,9999px),calc(var(--focus-board-width,320px)*var(--rows,10)/var(--cols,10)*1.35))!important}html[data-play-focus] body .word-shell .word-board :is(.letter-cell,.crossword-cell,.crossword-block){aspect-ratio:auto}html[data-play-focus] body .word-shell .word-board :is(.letter-cell,.crossword-cell){font-size:calc(var(--focus-board-width,320px)/var(--cols,10)*.52)}html[data-play-focus] body .word-shell .word-board:not(.crossword-grid){height:min(var(--focus-board-height,9999px),calc(var(--focus-board-width,320px)*var(--rows,10)/var(--cols,10)))!important}}
 .cross-keys{gap:6px;width:min(100% - 16px,520px);margin:0 auto 10px;display:grid;grid-column:1/-1}
 .cross-keys[hidden]{display:none}
+.cross-keys.resting{opacity:.35}
 .cross-keys .key-row{justify-content:center;gap:5px;display:flex}
 .cross-keys .key{background:var(--surface-soft);max-width:46px;min-height:46px;color:var(--ink);touch-action:manipulation;-webkit-user-select:none;user-select:none;border-radius:9px;flex:1 1 0;padding:0;font-size:16px;font-weight:800}
 .cross-keys .key.wide{flex-grow:1.5;max-width:64px;font-size:18px}
@@ -308,3 +309,4 @@ html[data-play-focus] body #game-drawer#game-drawer>.game-bar-items .variant-lis
 html:not([data-letter-keys]) .word-shell .active-clue{box-sizing:border-box;min-height:calc(3.2em + 22px)}
 #word-board[data-pointing] .letter-cell:focus-visible{outline:none}
 #word-board[tabindex="-1"]:focus{outline:none}
+@media(width<=650px) and (max-height:600px){html[data-play-focus] body .word-shell :is(.board-toolbar,.puzzle-tools){padding-top:2px!important;padding-bottom:2px!important}html[data-play-focus] body .word-shell #puzzle-title{margin-top:0!important}html[data-play-focus] body .word-shell #game-message{margin-top:2px!important}html[data-play-focus] body .word-shell .collection-layout{gap:4px!important}}
