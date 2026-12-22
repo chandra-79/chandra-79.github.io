@@ -1,9 +1,6 @@
-/* The Settings panel. Loaded with the panel (settings-boot.js), not with every page. */
 .settings-top{z-index:3;background:var(--surface);border-bottom:1px solid var(--stroke);padding-bottom:12px;position:sticky;top:0}
 .settings-head{background:var(--surface);justify-content:space-between;align-items:center;padding:20px 22px 10px;display:flex}
 .settings-head h2{letter-spacing:-.5px;margin:0;font-size:24px}
-.settings-close{border:1px solid var(--stroke);background:var(--surface);width:44px;height:44px;color:var(--ink);cursor:pointer;border-radius:14px;font-size:22px;line-height:1}
-.settings-lede{color:var(--muted);margin:0 22px 18px;font-size:14px;line-height:1.5}
 .settings-group[hidden]{display:none}
 .settings-group legend{float:left;width:100%;margin-bottom:10px;padding:0;font-size:15px;font-weight:800}
 .settings-group legend small{color:var(--muted);font-size:13px;font-weight:500;display:block}
@@ -34,7 +31,6 @@
 .settings-status.error{color:var(--danger)}
 .settings-foot{background:var(--surface);border-top:1px solid var(--stroke);justify-content:flex-end;padding:12px 22px 18px;display:flex;position:sticky;bottom:0}
 @media (width<=480px){.settings-head,.settings-group{padding-left:16px;padding-right:16px}
-.settings-lede{margin:0 16px 16px}
 .settings-dialog .mode-option{flex-direction:column;gap:2px;font-size:13px}
 }
 .settings-dialog .setting[hidden]{display:none}
@@ -162,6 +158,6 @@
 #progress-slot .backup-file{border:1px solid var(--stroke);background:var(--surface-soft);min-height:44px;color:var(--ink);cursor:pointer;border-radius:12px;align-items:center;padding:8px 16px;font-size:15px;font-weight:800;display:inline-flex;position:relative}
 #progress-slot .backup-file input{opacity:0;cursor:pointer;width:100%;max-width:none;height:100%;margin:0;position:absolute;inset:0}
 #progress-slot .backup-file:focus-within{outline:3px solid var(--accent);outline-offset:2px}
-
-/* 2.59: on phones three colour columns pushed names past their boxes and broke "3-day streak" mid-phrase. */
 @media(max-width:480px){.settings-dialog .skin-options{grid-template-columns:repeat(2,minmax(0,1fr))}.settings-dialog #skin-options{grid-template-columns:minmax(0,1fr)}}
+html body #settings-body .settings-group{box-shadow:none}
+#progress-slot .backup-file.backup-file{font-size:14px;font-weight:700;margin-bottom:10px}

@@ -12,7 +12,6 @@ a{color:inherit;text-decoration:none}
 .uni-top{justify-content:space-between;align-items:flex-start;gap:12px;display:flex}
 .uni-kicker{letter-spacing:1.2px;color:var(--accent);font-size:12px;font-weight:800}
 .uni-top h2{letter-spacing:-.6px;margin:4px 0 0;font-size:26px}
-.circle-button{border:1px solid var(--stroke);background:var(--surface);border-radius:50%;flex:none;width:40px;height:40px;font-weight:800}
 .mode-tabs{background:var(--surface-soft);border-radius:14px;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:16px 0 8px;padding:4px;display:grid}
 .mode-tabs button{min-height:40px;color:var(--muted);border-radius:10px;font-size:14px;font-weight:800}
 .mode-tabs button[aria-pressed=true]{background:var(--surface);color:var(--accent);box-shadow:0 1px 0 var(--stroke)}
@@ -101,11 +100,6 @@ a{color:inherit;text-decoration:none}
 .known-note{color:var(--muted);margin:8px 0 0;font-size:12px;line-height:1.5}
 .history{gap:4px;margin:0;padding:0;font-size:14px;list-style:none;display:grid}
 .uni-footer{border-top:1px solid var(--stroke);width:100%;max-width:1240px;color:var(--muted);flex-wrap:wrap;justify-content:space-between;gap:12px;margin:36px auto 0;padding:18px 24px 28px;font-size:12px;display:flex}
-dialog{border:1px solid var(--stroke);background:var(--surface);width:calc(100% - 32px);max-width:520px;color:var(--ink);border-radius:22px;padding:28px}
-dialog::backdrop{backdrop-filter:blur(6px);background:#392a5860}
-dialog li,dialog p{font-size:15px;line-height:1.5}
-dialog kbd{border:1px solid var(--stroke);background:var(--surface-soft);border-radius:5px;padding:1px 6px;font:700 13px ui-monospace,Menlo,monospace}
-.dialog-close{float:right}
 .browse-detail .code-row code{color:var(--ink);background:var(--surface-soft);border-radius:6px;padding:1px 6px;font:600 13px ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere;-webkit-box-decoration-break:clone;box-decoration-break:clone;user-select:all}
 .detail-tools{grid-column:2;align-items:center;gap:10px;margin-top:6px;display:flex}
 .detail-copy{border:1px solid var(--stroke);background:var(--surface);border-radius:12px;min-height:36px;padding:6px 14px;font-size:14px;font-weight:800}
@@ -125,8 +119,6 @@ dialog kbd{border:1px solid var(--stroke);background:var(--surface-soft);border-
 .browse-grid.flags .tile svg{max-width:56px;max-height:38px}
 .uni-footer{padding:18px 16px 24px}
 }
-/* Round markers draw their star (29 Nov 2026): a typed symbol sits where each font puts it, off centre in its ring. Same rule in home, word, typing, emoji, cube and palace styles. */
 .level.passed .lv-mark:after{content:"";width:62%;aspect-ratio:1;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1.1 9.9 6.1 15.2 6.4 11 9.7 12.5 14.9 8 11.9 3.5 14.9 5 9.7.8 6.4 6.1 6.1z'/%3E%3C/svg%3E") 50%/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1.1 9.9 6.1 15.2 6.4 11 9.7 12.5 14.9 8 11.9 3.5 14.9 5 9.7.8 6.4 6.1 6.1z'/%3E%3C/svg%3E") 50%/contain no-repeat}
-/* Numbers and symbols in round badges sit on the centre of the capital letters, whatever the font (29 Nov 2026). */
 @supports (text-box:trim-both cap alphabetic){.circle-button:not(.dialog-close){display:block;line-height:1;text-box:trim-both cap alphabetic;align-content:center;padding-block:0}}
 :root{--bar-art:url(/play/art/emoji.svg);--bar-still:url(/play/art/still/emoji.svg);--game:#f6c744;--gl:#7c5d06;--gls:#fcf0cf;--gd:#f6c744;--gds:#4d3f1a}

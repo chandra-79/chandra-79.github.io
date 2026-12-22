@@ -1,4 +1,3 @@
-/* Full screen on computers and tablets (2.96, play/focus-mode.js sets data-full). Loaded only when a player chooses Full screen. */
 html[data-full] body .weave-card{display:flex;flex-wrap:wrap;align-items:center;column-gap:12px}
 html[data-full] body .weave-card>*{flex:1 0 100%}
 html[data-full] body .weave-card>.weave-tools{flex:1 1 auto;margin-block:0}

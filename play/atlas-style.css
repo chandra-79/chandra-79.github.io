@@ -10,7 +10,6 @@ a{color:inherit}
 .atlas-top{justify-content:space-between;align-items:flex-start;gap:12px;display:flex}
 .atlas-kicker{letter-spacing:1.2px;color:var(--accent);font-size:12px;font-weight:800}
 .atlas-top h2{letter-spacing:-.6px;margin:4px 0 0;font-size:26px}
-.circle-button{border:1px solid var(--stroke);background:var(--surface);border-radius:50%;flex:none;width:40px;height:40px;font-weight:800}
 .mode-tabs{background:var(--surface-soft);border-radius:14px;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin:16px 0 8px;padding:4px;display:grid}
 .mode-tabs button{min-height:44px;color:var(--muted);border-radius:10px;font-size:14px;font-weight:800}
 .mode-tabs button[aria-pressed=true]{background:var(--surface);color:var(--accent);box-shadow:0 1px 0 var(--stroke)}
@@ -81,15 +80,10 @@ a{color:inherit}
 .credit .note{margin:0;font-size:13px}
 .credit a{color:var(--accent);text-decoration:underline}
 .pal-footer{border-top:1px solid var(--stroke);width:100%;max-width:1240px;color:var(--muted);flex-wrap:wrap;justify-content:space-between;gap:12px;margin:36px auto 0;padding:18px 24px 28px;font-size:12px;display:flex}
-dialog{border:1px solid var(--stroke);background:var(--surface);width:calc(100% - 32px);max-width:520px;color:var(--ink);border-radius:22px;padding:28px}
-dialog::backdrop{backdrop-filter:blur(6px);background:#392a5860}
-dialog p{font-size:15px;line-height:1.5}
-.dialog-close{float:right}
 @media (width<=900px){.atlas-layout{grid-template-columns:1fr}.atlas-shell{padding:0 14px}}
 @media (width<=430px){.atlas-card{border-radius:20px;padding:16px 14px}.region-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.word-grid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}.region-tile{min-height:88px;padding:10px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 :root[data-motion=calm] *{animation:none!important;transition:none!important}
 .atlas-layout:not(:has(>aside:not(.frame-drawer))){grid-template-columns:minmax(0,1fr)!important}
-/* Numbers and symbols in round badges sit on the centre of the capital letters, whatever the font (29 Nov 2026). */
 @supports (text-box:trim-both cap alphabetic){.circle-button:not(.dialog-close){display:block;line-height:1;text-box:trim-both cap alphabetic;align-content:center;padding-block:0}}
 :root{--bar-art:url(/play/art/atlas.svg);--bar-still:url(/play/art/still/atlas.svg);--game:#217a8a;--gl:#1d6b7a;--gls:#cff5fc;--gd:#40bbd1;--gds:#1a454d}

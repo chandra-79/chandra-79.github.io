@@ -11,7 +11,6 @@ a{color:inherit}
 .twist-top{justify-content:space-between;align-items:flex-start;gap:12px;display:flex}
 .twist-kicker{letter-spacing:1.2px;color:var(--accent);font-size:12px;font-weight:800}
 .twist-top h2{letter-spacing:-.5px;margin:4px 0 0;font-size:24px}
-.circle-button{border:1px solid var(--stroke);background:var(--surface);border-radius:50%;width:40px;height:40px;font-weight:800}
 .twist-teach{background:var(--accent-soft);color:var(--ink);border-radius:14px;margin:12px 0 0;padding:10px 14px;font-size:15px;font-weight:600}
 .twist-teach[hidden]{display:none}
 .twist-hud{flex-wrap:wrap;align-items:center;gap:8px 14px;margin:14px 0 8px;display:flex}
@@ -35,7 +34,8 @@ a{color:inherit}
 .side-card{border:1px solid var(--stroke);background:var(--surface);border-radius:16px;padding:14px}
 .side-card h3{margin:0 0 8px;font-size:15px}
 .level-list{gap:4px;margin:0;padding:0;list-style:none;display:grid}
-.level-list button{text-align:left;border-radius:10px;width:100%;min-height:38px;padding:6px 10px;font-size:14px;font-weight:700}
+.level-list button{text-align:left;border-radius:10px;width:100%;min-height:38px;padding:6px 8px;font-size:14px;font-weight:500;display:grid;grid-template-columns:26px 1fr;align-items:center;gap:8px}
+.lv-mark{background:var(--surface-soft);border-radius:50%;place-items:center;width:24px;height:24px;font-size:12px;font-weight:800;display:grid}
 .level-list button:hover,.level-list button[aria-current=true]{background:var(--accent-soft);color:var(--accent)}
 .note{color:var(--muted);margin:10px 0 0;font-size:13px}
 .twist-legend{gap:10px;margin:0;padding:0;font-size:14px;list-style:none;display:grid}
@@ -45,10 +45,6 @@ a{color:inherit}
 .legend-art.oneway{background:repeating-linear-gradient(135deg, var(--surface-soft) 0 4px, var(--stroke) 4px 6px)}
 .legend-art.gate{border-color:var(--coral);border-width:3px}
 .twist-footer{border-top:1px solid var(--stroke);width:100%;max-width:1160px;color:var(--muted);flex-wrap:wrap;justify-content:space-between;gap:12px;margin:32px auto 0;padding:18px 24px 28px;font-size:12px;display:flex}
-dialog{border:1px solid var(--stroke);background:var(--surface);width:calc(100% - 32px);max-width:520px;color:var(--ink);border-radius:22px;padding:28px}
-dialog::backdrop{backdrop-filter:blur(6px);background:#392a5860}
-dialog li{margin-bottom:6px;font-size:15px;line-height:1.5}
-.dialog-close{float:right}
 .bar-link{background:var(--surface-soft);min-height:34px;color:var(--accent);border-radius:10px;align-items:center;padding:4px 12px;font-size:13px;font-weight:800;text-decoration:none;display:inline-flex}
 .twist-shell{--tw-0:#6842d6;--tw-1:#e0613f;--tw-2:#1f8a5b;--tw-3:#c58a00;--tw-4:#1f74c9}
 [data-appearance=dark] .twist-shell{--tw-0:#b49cff;--tw-1:#ff9a7a;--tw-2:#6fd6a3;--tw-3:#f2c84b;--tw-4:#7fb8ff}
@@ -101,9 +97,8 @@ dialog li{margin-bottom:6px;font-size:15px;line-height:1.5}
 .twist-tools{margin-left:0}
 .twist-wrap{height:min(calc(100vw - 32px), max(280px, calc(var(--room,600px) - 150px)))}
 }
-
 @media(width<=650px){html body #twist-hearts .heart:not(:first-child){display:none}html body #twist-hearts::after{content:attr(data-lives);font-weight:800;margin-left:3px}html body #twist-hint .tool-word{display:none}}
 .howto-gate .howto-tile:last-child{outline:2px solid var(--accent);outline-offset:-2px}
-/* Numbers and symbols in round badges sit on the centre of the capital letters, whatever the font (29 Nov 2026). */
 @supports (text-box:trim-both cap alphabetic){.tool-count{height:18px;line-height:1;text-box:trim-both cap alphabetic;align-content:center}}
 :root{--bar-art:url(/play/art/arrows.svg);--bar-still:url(/play/art/still/arrows.svg);--game:#e2584a;--gl:#b32b1d;--gls:#fcd3cf;--gd:#ea877d;--gds:#4d1e1a}
+.level-list button[aria-current=true]{font-weight:700}

@@ -1,4 +1,3 @@
-/* Reasons to come back (2.86): the tomorrow card and the reminder card. Loaded on demand by comeback.js. */
 .tomorrow-card{background:var(--secondary-soft);color:var(--ink);text-align:left;border-radius:14px;margin:12px 0 0;padding:10px 14px;font-size:14px;line-height:1.45}
 .tomorrow-card strong{color:var(--secondary);letter-spacing:.06em;text-transform:uppercase;font-size:12px;display:block}
 .tomorrow-card ul{margin:4px 0 0;padding:0;list-style:none}

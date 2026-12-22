@@ -14,7 +14,6 @@ a{color:inherit;text-decoration:none}
 .weave-top h2{letter-spacing:-.6px;margin:4px 0 0;font-size:26px}
 .weave-top-actions{align-items:center;gap:8px;display:flex}
 .category-chip{background:var(--accent-soft);color:var(--accent);border-radius:20px;padding:6px 12px;font-size:13px;font-weight:800}
-.circle-button{border:1px solid var(--stroke);background:var(--surface);border-radius:50%;width:40px;height:40px;font-weight:800}
 .sky{--cloud:color-mix(in srgb, var(--surface) 88%, #fff);--cloud-shut:color-mix(in srgb, var(--surface) 70%, #dfe9f5);--cloud-edge:color-mix(in srgb, var(--stroke) 75%, #9fb6cf);--cloud-shadow:#6f8fb338;--sky-top:color-mix(in srgb, #9fd0ff 50%, var(--paper));--sky-bottom:var(--hero);isolation:isolate;background:linear-gradient(180deg, var(--sky-top), var(--sky-bottom));border-radius:24px;grid-template-columns:minmax(0,1fr) minmax(300px,1.75fr) minmax(0,1fr);grid-template-areas:"s3 s0 s4""s1 c s2""s5 s6 s7";place-items:center;gap:12px 10px;margin:20px 0 14px;padding:26px 18px;display:grid;position:relative;overflow:hidden}
 [data-appearance=dark] .sky{--far-cloud:#5f9cc8;--cloud:color-mix(in srgb, var(--surface) 80%, #779ca4);--cloud-shut:color-mix(in srgb, var(--surface) 88%, #587f8a);--cloud-edge:color-mix(in srgb, var(--stroke) 60%, #9fc6ca);--cloud-shadow:#0000004d;--sky-top:#142936;background:radial-gradient(1.5px 1.5px at 12% 18%, #fff9 50%, transparent), radial-gradient(1px 1px at 38% 8%, #fff8 50%, transparent), radial-gradient(1.5px 1.5px at 71% 14%, #fffa 50%, transparent), radial-gradient(1px 1px at 88% 30%, #fff7 50%, transparent), radial-gradient(1px 1px at 22% 44%, #fff6 50%, transparent), linear-gradient(180deg, var(--sky-top), var(--sky-bottom))}
 .sky>*{z-index:1;position:relative}
@@ -62,7 +61,6 @@ to{transform:translate(var(--dx,4px), var(--dy,-6px))}
 to{opacity:1;scale:1}
 }
 .sky.arriving .cloud{animation:cloud-arrive .7s cubic-bezier(.2, .8, .3, 1) calc(var(--i,0) * 80ms) backwards, cloud-drift var(--dur,7s) ease-in-out var(--delay,0s) infinite alternate}
-/* 2.112: a new puzzle's answer cloud fades in where it belongs (it no longer vanishes and grows from small). */
 .sky.arriving .word-cloud{animation:.4s ease-out backwards word-arrive}
 @keyframes word-arrive{from{opacity:.15}}
 .cloud-inner{transform-style:preserve-3d;transition:transform .75s cubic-bezier(.3, 1.35, .5, 1) var(--flip-delay,0s);display:grid}
@@ -112,7 +110,7 @@ to{opacity:1;scale:1}
 .weave-message{min-height:22px;color:var(--ink);margin:10px 2px;font-size:15px}
 .weave-tools{flex-wrap:wrap;gap:8px;display:flex}
 .tool{border:1px solid var(--stroke);background:var(--surface-soft);border-radius:12px;min-height:42px;padding:8px 14px;font-size:14px;font-weight:700}
-.tool .cost{color:var(--muted);margin-left:4px;font-weight:800}
+.tool .cost{color:inherit;margin-left:4px;font-weight:800}
 .tool.quiet{color:var(--muted);background:0 0}
 .sparks-meter{background:var(--surface-soft);color:var(--muted);border-radius:14px;justify-content:space-between;align-items:baseline;margin-top:14px;padding:12px 14px;font-size:14px;display:flex}
 .sparks-meter strong{color:var(--accent);font-size:24px}
@@ -137,11 +135,6 @@ to{opacity:1;scale:1}
 .kind.synonym{background:var(--mint-soft);color:var(--mint-ink)}
 .kind.antonym{background:var(--danger-soft);color:var(--danger)}
 .weave-footer{border-top:1px solid var(--stroke);width:100%;max-width:1240px;color:var(--muted);flex-wrap:wrap;justify-content:space-between;gap:12px;margin:36px auto 0;padding:18px 24px 28px;font-size:12px;display:flex}
-dialog{border:1px solid var(--stroke);background:var(--surface);width:calc(100% - 32px);max-width:520px;color:var(--ink);border-radius:22px;padding:28px}
-dialog::backdrop{backdrop-filter:blur(6px);background:#392a5860}
-dialog li{margin-bottom:6px;font-size:15px;line-height:1.5}
-dialog p{font-size:15px;line-height:1.5}
-.dialog-close{float:right}
 @media (width<=900px){.weave-layout{grid-template-columns:minmax(0,1fr)}
 .weave-side{grid-template-columns:1fr 1fr}
 .legend-card{grid-column:1/-1}
@@ -254,10 +247,7 @@ to{opacity:0;translate:0 -10px;rotate:90deg;scale:.8}
 @media (prefers-reduced-motion:reduce){.cloud.open,.cloud.open .cloud-back path,.cloud.open .cloud-back:after,.cloud.open .cloud-back:before,.cloud.open .cloud-text{animation:none!important}
 }
 :root[data-motion=calm] :is(.cloud.open,.cloud.open .cloud-back path,.cloud.open .cloud-text){animation:none!important}
-
-/* SVG cloud silhouettes provide the depth; transparent hit areas stay unboxed. */
 .cloud-face{box-shadow:none!important}
-
 @media (min-width:1100px) and (hover:hover) and (pointer:fine){
 html body .cloud-text{font-size:21px;line-height:1.25}
 html body .cloud-kind{font-size:14px}
@@ -266,10 +256,6 @@ html body .cloud-q{font-size:34px}
 html body .type-hint{font-size:17px}
 }
 @media(width<=650px){html #weave-sky:not(:has(.cloud)),html[data-play-focus] #weave-sky:not(:has(.cloud)){min-height:min(474px,58vh)!important}}
-
-/* The sky fits the screen (2.41.2): on laptops and desktops the clouds, the word cloud and the hint row all fit
-   below --fit-top (fit.js measures #weave-sky), shrinking padding, gaps and type smoothly as the window gets
-   shorter. --sky-t runs from 0 (a short laptop) to 240px (room for the full 600px sky). Phones keep their own layout. */
 @media (width>=651px) and (height>520px){
 #weave-sky{--sky-t:clamp(0px, var(--room) - 472px, 240px);min-height:min(600px, max(360px, var(--room) - 112px));align-content:space-evenly;row-gap:calc(6px + var(--sky-t) * .083);padding:calc(12px + var(--sky-t) * .075) 22px}
 #weave-sky .cloud-face{min-height:calc(64px + var(--sky-t) * .175);padding:calc(12px + var(--sky-t) * .058) 24px calc(10px + var(--sky-t) * .058)}
@@ -284,13 +270,7 @@ html body #weave-sky .cloud-text{font-size:calc(16px + var(--sky-t) * .021)}
 html body #weave-sky .cloud-q{font-size:calc(22px + var(--sky-t) * .05)}
 html body #weave-sky .type-hint{font-size:calc(13px + var(--sky-t) * .017)}
 }
-
-/* 2.59: on tall phones keep a line free for the hint message, so the buttons below it do not jump when a letter is revealed. */
 @media(min-height:780px) and (orientation:portrait){html[data-play-focus] body .weave-card>.weave-message{min-height:22px!important}}
-
-/* 2.60: on upright phones the word cloud sits in the middle of the sky with the clue clouds floating around it
-   (one wide cloud and a pair above, two pairs below), the way it does on a big screen. Clouds bob gently in place;
-   Calmer motion and reduce motion keep them still. */
 @media (width<=650px) and (orientation:portrait){
 html[data-play-focus]:not([data-play-keyboard]):not([data-play-clues]) body #weave-sky{grid-template-columns:1fr 1fr!important;align-items:center!important}
 html[data-play-focus]:not([data-play-keyboard]):not([data-play-clues]) body #weave-sky .cloud.slot-0{grid-area:1/1/auto/-1!important;justify-self:center!important;width:86%!important}
@@ -303,7 +283,6 @@ html[data-play-focus]:not([data-play-keyboard]):not([data-play-clues]) body #wea
 html[data-play-focus]:not([data-play-keyboard]):not([data-play-clues]) body #weave-sky .cloud.slot-5{grid-area:5/1!important}
 html[data-play-focus]:not([data-play-keyboard]):not([data-play-clues]) body #weave-sky .cloud.slot-6{grid-area:5/2!important}
 }
-/* Shorter phones: a closed cloud shows its "?" and its cost on one line, and the sky tightens, so more of the page fits. */
 @media (width<=650px) and (orientation:portrait) and (height<=720px){
 html[data-play-focus]:not([data-play-keyboard]) body #weave-sky{gap:8px 10px!important;padding-block:8px!important}
 html[data-play-focus] body #weave-sky .cloud-front{grid-template-columns:auto auto!important;justify-content:center!important;column-gap:6px!important;min-height:54px!important}
@@ -316,12 +295,9 @@ html[data-play-focus][data-daily-run] body .weave-card{padding-top:6px!important
 @media (width<=650px) and (orientation:portrait) and (prefers-reduced-motion:no-preference){
 html[data-play-focus]:not([data-motion=calm]):not([data-play-keyboard]) body #weave-sky .cloud{animation:cloud-bob var(--dur,7s) ease-in-out var(--delay,0s) infinite alternate!important}
 }
-/* The typing ring hugs the letter blanks instead of boxing the whole cloud. */
 html[data-play-focus] body .word-cloud .slots-wrap:focus-within{outline-width:2px;outline-offset:0;border-radius:12px}
 #weave-form:focus-visible{outline:none}
 #weave-form:focus-visible .slots-wrap{outline:2px solid var(--accent);outline-offset:0;border-radius:12px}
-
-/* 2.61: Ziggle letter keys. On touch screens the word is typed with these, and the Guess key replaces the button in the cloud. */
 .weave-keys{gap:6px;width:min(100%,520px);margin:8px auto 2px;display:grid}
 .weave-keys[hidden]{display:none}
 .weave-keys .key-row{justify-content:center;gap:5px;display:flex}
@@ -334,8 +310,6 @@ html[data-play-focus] body .word-cloud .slots-wrap:focus-within{outline-width:2p
 html[data-cloud-keys]:not([data-play-keyboard]) .word-cloud .weave-go{display:none!important}
 html[data-play-keyboard] .weave-keys{display:none}
 @media (height<=700px){.weave-keys{gap:4px;margin-top:6px}.weave-keys .key-row{gap:4px}.weave-keys .key{min-height:40px}}
-/* With the keys on a phone: no title row (the name is in the bar, the category sits with the letter count), tapping a cloud is the
-   way to open one, the ⌫ key clears, and the sparks sit at the end of the hint row. */
 @media (width<=650px) and (orientation:portrait){
 html[data-cloud-keys][data-focused][data-play-focus] body .weave-top{display:none!important}
 html[data-cloud-keys][data-play-focus] body .weave-tools :is(#reveal-clue,#clear-guess){display:none!important}
@@ -345,9 +319,6 @@ html[data-cloud-keys][data-play-focus] body .sparks-meter span{clip:rect(0 0 0 0
 html[data-cloud-keys][data-play-focus] body .sparks-meter:before{content:"✦";color:var(--accent);font-size:16px}
 }
 @media (width<=650px) and (orientation:portrait) and (height<=660px){.weave-keys{gap:3px;margin-top:4px}.weave-keys .key-row{gap:3px}.weave-keys .key{min-height:38px}html[data-cloud-keys][data-play-focus]:not([data-play-keyboard]) body #weave-sky{padding-block:6px!important;gap:6px 10px!important}html[data-cloud-keys][data-play-focus] body .weave-tools{margin-top:4px!important}}
-
-/* 2.96: phones held sideways type with Ziggle's letter keys: the sky (two columns, the word cloud in the middle) on the left, the keys,
-   hint buttons and sparks on the right. The category moves into the word cloud's title, so the row above the sky is put away. */
 @media (max-height:520px) and (orientation:landscape) and (min-width:651px){
 html[data-play-focus][data-cloud-keys] body .weave-card{grid-template-columns:minmax(0,1fr) minmax(290px,46%)!important;grid-template-rows:auto auto auto minmax(0,1fr)!important;align-items:start!important;gap:6px 12px!important}
 html[data-play-focus][data-cloud-keys] body .weave-top{display:none!important}
@@ -373,12 +344,10 @@ html[data-play-focus][data-cloud-keys] body .sparks-meter{grid-area:4/2!importan
 @media (prefers-reduced-motion:reduce){.cloud-face{transition-delay:0s!important}}
 :root[data-motion=calm] .cloud-face{transition-delay:0s!important}
 :root{--bar-art:url(/play/art/weaver.svg);--bar-still:url(/play/art/still/weaver.svg);--game:#12a3d6;--gl:#0c6a8b;--gls:#cff1fc;--gd:#14b3eb;--gds:#1a3f4d}
-/* 2.122: words sit in the middle of each cloud's solid body (--lift from weaver-sky.js), and a finished word cloud centres "Solved!" and the word */
 .cloud-shape,.cloud-face svg{translate:0 var(--lift,0px)}
 .word-cloud:is(.won,.shown) .word-cloud-body{translate:0 var(--done-drop,0px);transition:translate .45s cubic-bezier(.2,.8,.3,1)}
 @media (prefers-reduced-motion:reduce){.word-cloud .word-cloud-body{transition:none!important}}
 :root[data-motion=calm] .word-cloud .word-cloud-body{transition:none!important}
-/* 2.122: letter spaces are sized from the word cloud's own width, so a long word never runs past the cloud's edge (tablets) */
 .word-cloud-body{container-type:inline-size}
 .word-cloud .weave-word{--slot-gap:7px}
 .word-cloud .weave-word.long{--slot-gap:2px}

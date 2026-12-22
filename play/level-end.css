@@ -1,6 +1,5 @@
 .level-end .le-ad{border:1px solid var(--stroke);background:var(--surface-soft,var(--surface));border-radius:14px;margin:14px 0 0;padding:6px 4px 2px;position:relative;text-align:left}
 .level-end .le-ad[hidden],html[data-kids="true"] .level-end .le-ad{display:none}
-.level-end .le-ad .ad-label{position:absolute;top:4px;right:10px;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.4px}
 .level-end .le-ad .promo{min-height:56px;padding:8px 10px;gap:10px;display:flex;align-items:center;color:var(--ink);text-decoration:none}
 .level-end .le-ad .promo-art{width:38px;height:38px;border-radius:10px;font-size:20px;flex:none;display:grid;place-items:center;background:var(--accent-soft)}
 .level-end .le-ad .promo-text{flex:auto;min-width:0;display:grid}
@@ -18,4 +17,3 @@
 .level-end .le-actions>:is([data-action=share],[data-action=share]+[data-action=stay]){padding-inline:8px}
 .level-end .le-actions .le-pick{width:auto;border:1px solid var(--stroke);border-radius:99px;background:var(--surface);color:var(--ink);font-size:13px;font-weight:700;min-height:36px;padding:4px 12px 4px 6px;gap:6px;align-items:center;display:inline-flex}
 @media(hover:none) and (pointer:coarse){.level-end .le-actions .le-pick{min-height:44px}}
-html[data-play-focus] [data-game-name]:before{content:attr(data-game-name) " · ";color:var(--muted)}

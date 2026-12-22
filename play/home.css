@@ -53,11 +53,8 @@ img.game-art,.game-card img.game-art{object-fit:contain}
 .game-card--weaver .game-art{background:var(--hero)}
 .game-card--lock .game-art{background:color-mix(in srgb, var(--mint-ink) 14%, var(--surface))}
 .game-card--sudoku .game-art{background:color-mix(in srgb, var(--citrus) 35%, var(--surface))}
-.game-card-kicker{color:var(--muted);letter-spacing:.7px;text-transform:uppercase;font-size:12px;font-weight:800}
 .game-card-title{letter-spacing:-.5px;font-size:20px;font-weight:700}
-.game-card-copy{color:var(--muted);flex:1;font-size:14px;line-height:1.5}
-.game-card-go{color:var(--accent);margin-top:8px;font-size:14px;font-weight:800}
-.board-section,.your-ziggle{margin-top:40px}
+.board-section{margin-top:40px}
 .section-head{flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px;display:flex}
 .section-head .home-section-title{margin-bottom:4px}
 .section-lede{color:var(--muted);margin:0 0 14px;font-size:14px}
@@ -72,7 +69,6 @@ img.game-art,.game-card img.game-art{object-fit:contain}
 .leaderboard .who{text-overflow:ellipsis;white-space:nowrap;font-weight:700;overflow:hidden}
 .leaderboard .hearts{color:var(--coral);letter-spacing:1px}
 .leaderboard .time{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
-.your-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:14px;display:grid}
 .panel{border:1px solid var(--stroke);background:var(--surface);border-radius:18px;padding:0}
 .panel>summary{cursor:pointer;padding:16px 18px;font-size:16px;font-weight:800;list-style:none}
 .panel>summary::-webkit-details-marker{display:none}
@@ -87,7 +83,6 @@ img.game-art,.game-card img.game-art{object-fit:contain}
 .panel .backup-file{flex-direction:column;gap:6px;margin-top:6px;font-size:14px;font-weight:700;display:inline-flex}
 .panel .backup-status,.panel-status{color:var(--muted);font-size:13px}
 .panel .error,.panel-status.error{color:var(--danger)}
-.panel-actions{flex-wrap:wrap;gap:8px;margin-bottom:12px;display:flex}
 .secondary-button,.ziggle-home .secondary-button{border:1px solid var(--stroke);background:var(--surface-soft);border-radius:12px;min-height:40px;padding:8px 14px;font-size:14px;font-weight:800}
 .secondary-button:hover{border-color:var(--accent);color:var(--accent)}
 .inline-form{grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:6px 8px;margin-bottom:12px;display:grid}
@@ -108,11 +103,10 @@ img.game-art,.game-card img.game-art{object-fit:contain}
 .home-notes p{background:var(--surface-soft);color:var(--muted);border-radius:16px;margin:0;padding:16px 18px;font-size:14px;line-height:1.5}
 .home-notes strong{color:var(--ink);font-size:15px;display:block}
 .home-footer{border-top:1px solid var(--stroke);color:var(--muted);flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:40px;padding-top:18px;padding-bottom:28px;font-size:13px;display:flex}
-.ziggle-home :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:14px}
+.ziggle-home :focus-visible:not(.earlier-close,.settings-close,.dialog-close,.keys-close,.le-close){outline:3px solid var(--accent);outline-offset:3px;border-radius:14px}
 @media (width<=1100px){.trophy-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.game-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media (width<=900px){.home-hero{grid-template-columns:minmax(0,1fr);padding:28px}
-.your-grid{grid-template-columns:minmax(0,1fr)}
 .game-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media (width<=650px){.home-shell,.home-footer{padding:0 16px}
@@ -157,10 +151,6 @@ img.game-art,.game-card img.game-art{object-fit:contain}
 .skin-midnight .swatch{background:linear-gradient(135deg,#1b1f3a 50%,#ffd166 50%)}
 @media (width<=650px){.trophy-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-.history-section{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:40px;display:grid}
-.history-card{border:1px solid var(--stroke);background:var(--surface);border-radius:20px;padding:20px}
-.history-card .section-head{margin-bottom:10px}
-.history-card .home-section-title{font-size:20px}
 .activity{grid-template-rows:repeat(7,1fr);grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;gap:4px;max-width:420px;display:grid}
 .activity i,.activity-key i{aspect-ratio:1;background:var(--surface-soft);border-radius:4px;display:block}
 .activity .lvl--1{background:0 0}
@@ -185,8 +175,6 @@ img.game-art,.game-card img.game-art{object-fit:contain}
 .archive-empty[hidden]{display:none}
 .a11y-list{gap:8px;margin:0 0 10px;padding-left:18px;font-size:14px;line-height:1.5;display:grid}
 .home-notes a{color:var(--accent);text-underline-offset:2px;font-weight:700;text-decoration:underline}
-@media (width<=900px){.history-section{grid-template-columns:minmax(0,1fr)}
-}
 .training-section{margin-top:40px}
 .training-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none;display:grid}
 .training-card{border:1px solid var(--stroke);background:var(--surface);height:100%;color:var(--ink);border-radius:18px;gap:6px;padding:18px;text-decoration:none;display:grid}
@@ -214,9 +202,6 @@ img.game-art,.game-card img.game-art{object-fit:contain}
 @media (width<=900px){.blog-section .post-grid{grid-template-columns:minmax(0,1fr)}
 }
 .look-contrast .swatch{background:linear-gradient(135deg,#fff 50%,#000 50%)}
-.settings-pointer{flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;display:flex}
-.settings-pointer p{color:var(--muted);flex:260px;margin:0;font-size:14px;line-height:1.5}
-.settings-pointer strong{color:var(--ink)}
 .season-head{margin-top:18px}
 .season-trophy-title{margin:0;font-size:16px}
 .trophy-grid.season-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -226,9 +211,7 @@ img.game-art,.game-card img.game-art{object-fit:contain}
 @media (width<=650px){.trophy-grid.season-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 .board-picks{flex-wrap:wrap;align-items:center;gap:8px 14px;display:inline-flex}
-.history-section{align-items:start}
-.your-grid>.panel:first-child{grid-column:1/-1}
-.your-grid>.panel,.inline-form{min-width:0}
+.inline-form{min-width:0}
 .inline-form input{box-sizing:border-box;width:100%;min-width:0}
 @media (width<=1100px) and (width>=900px){.game-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .game-grid .game-card p{font-size:13px}
@@ -265,9 +248,6 @@ img.game-art,.game-card img.game-art{object-fit:contain}
 #ziggle-home .band-trophies .trophy.earned{box-shadow:0 -3px 0 var(--accent) inset}
 #ziggle-home .band-trophies .season-head{margin-top:30px}
 #ziggle-home .band-trophies .season-grid{border-bottom-width:6px}
-#ziggle-home .band-history{--band:var(--accent-soft)}
-#ziggle-home .band-history .history-section{margin:0}
-#ziggle-home .band-history .history-card{box-shadow:0 2px 0 var(--stroke);border:0}
 #ziggle-home .board-layout{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:start;gap:18px;display:grid}
 #ziggle-home .band-boards .leaderboard{background:var(--hero);border:0;max-width:none;padding:10px}
 #ziggle-home .band-boards .leaderboard li:nth-child(odd):not(.empty){background:var(--surface)}
@@ -307,14 +287,11 @@ img.game-art,.game-card img.game-art{object-fit:contain}
 .home-more{text-align:center;margin:4px 0 28px;font-size:14px}
 .home-more a{color:var(--muted,inherit);text-underline-offset:3px;text-decoration:underline}
 .home-more a:hover,.home-more a:focus-visible{color:var(--accent,inherit)}
-
-/* Completed dailies and optional extra play retain separate, readable lines. */
 .today-list a{grid-template-columns:26px 34px minmax(0,1fr);column-gap:10px;row-gap:3px}
 .today-list .today-check{grid-row:1/3}
 .today-list a>small{grid-column:3;line-height:1.4;font-weight:600}
 .today-list .today-extra{display:block;color:var(--accent);font-weight:800}
 .today-top{flex-wrap:wrap}
-
 .today-toggle{width:100%;min-height:44px;margin:2px 0 0;padding:9px 12px;border:1px solid var(--stroke);border-radius:12px;background:var(--surface-soft);color:var(--ink);text-align:left;font:inherit;font-weight:800;font-size:13px;cursor:pointer}
 .today-toggle[hidden],#today-content[hidden]{display:none}
 .today-toggle[aria-expanded=true]{margin-bottom:14px}
@@ -328,7 +305,6 @@ img.game-art,.game-card img.game-art{object-fit:contain}
 .home-hero:has(.today-card[data-complete]) h1{font-size:clamp(24px,7vw,30px);letter-spacing:-.6px;max-width:19ch;margin-bottom:12px}
 .today-card[data-complete] .today-top{margin-bottom:8px}
 }
-
 @media(max-width:359px){.game-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (width>900px){.home-hero>.hero-copy{align-self:start;position:sticky;top:88px;padding-top:24px}}
 .home-sub{color:var(--muted);max-width:34ch;margin:-4px 0 20px;font-size:17px;font-weight:700;line-height:1.4}
@@ -376,10 +352,8 @@ img.game-art,.game-card img.game-art{object-fit:contain}
 .stats-list .stats-extra{margin-top:4px}
 .stats-list .stats-extra[hidden]{display:none}
 .earlier-dialog{border:1px solid var(--stroke);background:var(--surface);box-sizing:border-box;width:min(460px,100% - 24px);max-height:calc(100dvh - 24px);color:var(--ink);border-radius:22px;padding:20px}
-.earlier-dialog::backdrop{background:#0009}
 .earlier-head{justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px;display:flex}
 .earlier-head h2{margin:0;font-size:22px;font-weight:700}
-.earlier-close{border:1px solid var(--stroke);background:var(--surface-soft);width:44px;height:44px;color:var(--ink);cursor:pointer;border-radius:50%;flex:none;padding:0;font-size:22px;line-height:1}
 .earlier-dialog .section-lede{margin:0 0 12px}
 .earlier-dialog .archive-links .today-art{border-radius:9px;flex:none}
 @media (width<=650px){.look-back{grid-template-columns:minmax(0,1fr);gap:12px 14px;margin-top:20px;padding:14px}
@@ -398,6 +372,7 @@ img.game-art,.game-card img.game-art{object-fit:contain}
 .today-list .today-art{width:44px;height:44px}
 .today-dot{border:2px solid var(--surface);background:var(--secondary);border-radius:50%;width:10px;height:10px;display:block;position:absolute;bottom:-3px;right:-3px}
 .today-dot[data-tier=medium],.today-key i[data-tier=medium]{background:var(--citrus)}
+.today-dot[data-tier=easy],.today-key i[data-tier=easy]{background:var(--mint-ink)}
 .today-dot[data-tier=hard],.today-key i[data-tier=hard]{background:var(--danger)}
 .today-list .today-check{display:none}
 .today-list a.done .today-check{border:2px solid var(--surface);z-index:1;width:20px;height:20px;font-size:11px;display:grid;position:absolute;top:0;left:calc(50% + 14px)}
@@ -430,9 +405,8 @@ img.game-art,.game-card img.game-art{object-fit:contain}
 @media (width<=650px){.train-row{gap:8px}.train-tile{border-radius:14px;padding:12px 4px}.train-tile img{width:54px;height:54px}.train-tile .game-card-title{font-size:13px}}
 @media (prefers-reduced-motion:reduce){.train-tile{transition:none}}
 :root[data-motion=calm] .train-tile{transition:none}
-/* Gentle float (2.83): Today's Ziggle pictures bob while the card is on screen (home.js adds .afloat), a finished ring turns through its game's colours, and a ring just finished fills once. Still under Calmer motion and reduce motion. */
 .today-list a[data-game=search]{--c1:#4ca196;--c2:#197166}
-.today-list a[data-game=crossword]{--c1:#7d77a8;--c2:#302b51}
+.today-list a[data-game=crossword]{--c1:#5f86e8;--c2:#1f4fbf}
 .today-list a[data-game=weaver]{--c1:#5799dc;--c2:#2568ad}
 .today-list a[data-game=lock]{--c1:#f3c354;--c2:#c59422}
 .today-list a[data-game=arrows]{--c1:#e8796e;--c2:#b9483d}
@@ -453,7 +427,6 @@ img.game-art,.game-card img.game-art{object-fit:contain}
 }
 :root[data-motion=calm] .today-list.afloat .today-art,:root[data-motion=calm] .today-list.afloat a.done.done .today-ring:before,:root[data-motion=calm] .today-list a.just-done .today-check{animation:none}
 @media (prefers-reduced-motion:reduce){.today-list.afloat .today-art,.today-list.afloat a.done.done .today-ring:before,.today-list a.just-done .today-check{animation:none}}
-/* Opening hello (2.83, play/opening.js): the mark pops in and glides to the header (A), letters tumble in on a special day (B), then one line says hello (D). Touch screens and the installed app, once a day; opening.js never starts it with Calmer motion or reduce motion. */
 .opening{position:fixed;inset:0;z-index:1000;display:grid;place-content:center;justify-items:center;gap:14px;background:var(--paper);transition:background-color .35s;touch-action:none}
 .opening-mark{width:min(30vmin,140px);height:auto;aspect-ratio:1;opacity:0}
 html[data-opening=on] .brand :is(.brand-symbol,.brand-love){animation-play-state:paused}
@@ -464,7 +437,7 @@ html[data-opening=on] .brand :is(.brand-symbol,.brand-love){animation-play-state
 .opening.out{background-color:#0000;pointer-events:none}
 .opening.out .opening-word,.opening-b.out>*{opacity:0;transition:opacity .3s}
 .opening-row{display:flex;gap:min(1.6vmin,8px);position:relative}
-.opening-row span{box-sizing:border-box;width:min(11vmin,56px);height:min(14vmin,72px);border-radius:min(3vmin,14px);background:#f46f66;color:#28223d;font-family:var(--hf,var(--f0));font-size:min(9vmin,46px);font-weight:700;line-height:min(14vmin,72px);text-align:center;box-shadow:0 4px 0 #140c2840;animation:opening-drop .5s cubic-bezier(.3,1.4,.5,1) backwards}
+.opening-row span{box-sizing:border-box;width:min(11vmin,56px);height:min(14vmin,72px);border-radius:min(3vmin,14px);background:#f46f66;color:#28223d;font-family:var(--hf,var(--f0));font-size:min(9vmin,46px);font-weight:700;line-height:min(14vmin,72px);text-align:center;box-shadow:0 4px 0 #22190f40;animation:opening-drop .5s cubic-bezier(.3,1.4,.5,1) backwards}
 .opening-row span:nth-child(even){background:#d8f36a}
 .opening-row span:nth-child(2){animation-delay:60ms}
 .opening-row span:nth-child(3){animation:opening-drop .5s .12s cubic-bezier(.3,1.4,.5,1) backwards,opening-wig .34s .72s}
@@ -473,7 +446,7 @@ html[data-opening=on] .brand :is(.brand-symbol,.brand-love){animation-play-state
 .opening-row span:nth-child(6){animation-delay:.3s}
 .opening-row::before{content:"";position:absolute;left:min(15.1vmin,76px);top:max(-5vmin,-26px);width:min(4vmin,20px);aspect-ratio:1;background:#d8f36a;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);filter:drop-shadow(0 0 1px #28223d);animation:opening-pop .3s .62s backwards}
 .opening-tag{margin:0;color:var(--ink);font-size:clamp(17px,4.5vmin,22px);font-weight:800;line-height:1.3;text-align:center;animation:opening-rise .3s .5s backwards}
-.opening-line{position:fixed;z-index:30;left:50%;top:calc(env(safe-area-inset-top,0px) + 76px);box-sizing:border-box;width:max-content;max-width:calc(100vw - 32px);margin:0;padding:8px 16px;border:1px solid var(--stroke);border-radius:999px;background:var(--surface);color:var(--ink);font-size:15px;font-weight:700;line-height:1.3;text-align:center;pointer-events:none;box-shadow:0 8px 22px #140c2826;transform:translateX(-50%);animation:opening-line 3.1s both}
+.opening-line{position:fixed;z-index:30;left:50%;top:calc(env(safe-area-inset-top,0px) + 76px);box-sizing:border-box;width:max-content;max-width:calc(100vw - 32px);margin:0;padding:8px 16px;border:1px solid var(--stroke);border-radius:999px;background:var(--surface);color:var(--ink);font-size:15px;font-weight:700;line-height:1.3;text-align:center;pointer-events:none;box-shadow:0 8px 22px #22190f26;transform:translateX(-50%);animation:opening-line 3.1s both}
 .opening-still,:root[data-motion=calm] .opening-line{animation:none}
 @keyframes opening-pop{from{transform:scale(.4);opacity:0}}
 @keyframes opening-rise{from{transform:translateY(10px);opacity:0}}
@@ -481,7 +454,6 @@ html[data-opening=on] .brand :is(.brand-symbol,.brand-love){animation-play-state
 @keyframes opening-wig{25%{transform:rotate(-13deg)}75%{transform:rotate(13deg)}}
 @keyframes opening-line{0%,100%{opacity:0;transform:translate(-50%,-10px)}9%,86%{opacity:1;transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.opening{display:none}.opening-line{animation:none}}
-/* 2.88: reasons to come back. A rest day is a green square; the welcome line and the first-week path sit with the squares. */
 .activity .is-rest,.activity-key .is-rest{background:var(--secondary)!important}
 .activity-key .is-rest{margin-left:10px}
 .look-welcome{color:var(--ink);margin:0;font-size:15px;font-weight:600;line-height:1.45}
@@ -491,13 +463,10 @@ html[data-opening=on] .brand :is(.brand-symbol,.brand-love){animation-play-state
 .first-week-dots li{background:var(--surface-soft);border:1px solid var(--stroke);border-radius:50%;width:12px;height:12px}
 .first-week-dots li.on{background:var(--accent);border-color:var(--accent)}
 .share-row{margin:12px 0 0}
-/* Round markers draw their tick (29 Nov 2026): a typed symbol sits where each font puts it, off centre in its ring. Same rule in home, word, typing, emoji, cube and palace styles. */
 .today-list a.done .today-check:after,.archive-links a.done .archive-check:after{content:"";width:72%;aspect-ratio:1;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 8.5 6 12l7.5-8' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 50%/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 8.5 6 12l7.5-8' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 50%/contain no-repeat}
-/* 2.99: game tiles wear the same card as the Train a skill tiles in every look */
 :root:root .game-grid .game-card.game-card{border:1px solid var(--stroke);box-shadow:0 4px 0 var(--stroke)}
 :root:root .game-grid .game-card.game-card:hover{box-shadow:0 7px 0 var(--stroke);border-color:var(--accent)}
 :root:root .game-grid .game-card img.game-art{filter:none}
-/* 2.99: the Surprises shelf uses the same tile size as the game and Train a skill tiles */
 #egg-grid{grid-template-columns:repeat(8,minmax(0,1fr));gap:14px}
 #egg-grid .trophy[data-egg]{height:100%;box-sizing:border-box;align-content:start;justify-items:center;text-align:center;gap:6px;padding:18px 8px 16px;border-width:1px;border-radius:22px}
 :root[data-look]:not([data-look="contrast"]) #egg-grid .trophy[data-egg]{border-radius:min(var(--r-card),18px)}
@@ -508,19 +477,16 @@ html[data-opening=on] .brand :is(.brand-symbol,.brand-love){animation-play-state
 @media (width<=650px){#egg-grid{gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}#egg-grid .trophy[data-egg]{padding:12px 4px;border-radius:14px}#egg-grid .trophy-icon{font-size:30px}#egg-grid .trophy-name{font-size:13px}#egg-grid .trophy-detail{font-size:11px}}
 @media(max-width:359px){#egg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (width>650px){.today-list a{box-shadow:inset 4px 0 0 var(--g,transparent)}.today-list a[data-game=search]{--g:#1d9e5a}.today-list a[data-game=crossword]{--g:#2f5fd8}.today-list a[data-game=weaver]{--g:#12a3d6}.today-list a[data-game=lock]{--g:#f0b429}.today-list a[data-game=arrows]{--g:#e2584a}.today-list a[data-game=memory]{--g:#e0418f}.today-list a[data-game=sudoku]{--g:#7ab51d}.today-list a[data-game=sums]{--g:#f07b1a}}
-/* 2.112: the home page appears in one piece, once today's theme card is in place, instead of parts landing one after another and pushing the page down. A slow script never hides it for more than a second. */
 html:not([data-home-ready]) #ziggle-home{opacity:0;animation:home-late 0s 1s forwards}
 @keyframes home-late{to{opacity:1}}
 html[data-home-ready] #ziggle-home{animation:home-in .18s ease-out}
 @keyframes home-in{from{opacity:0}}
 html[data-motion=calm][data-home-ready] #ziggle-home{animation:none}
 @media (prefers-reduced-motion:reduce){html[data-home-ready] #ziggle-home{animation:none}}
-/* 2.109: the 12 weeks fill their space: each week a full column of seven (days to come drawn as empty outlines), every square alike, the grid centred. */
 .look-back .activity{justify-self:center;margin-inline:auto}
 .look-back .activity button{box-shadow:none}
 .activity .lvl--1{background:0 0;box-shadow:inset 0 0 0 1.5px var(--surface-soft)}
 @media (width<=650px){.look-back .activity{gap:4px;width:100%;max-width:440px}}
-/* 2.109: tidy text beside the 12 weeks: balanced headline, no lone last word, key labels kept whole, even spacing, top edges lined up. */
 .look-count{text-wrap-style:balance}
 .look-back :is(.look-nudge,.look-welcome){text-wrap-style:pretty}
 .look-text{display:flex;flex-direction:column;gap:8px}
@@ -533,7 +499,6 @@ html[data-motion=calm][data-home-ready] #ziggle-home{animation:none}
 .activity-key .key-rest{flex-basis:100%;align-items:center;gap:4px;margin:0;display:flex}
 .activity-key .key-rest .is-rest{margin-left:0}
 .home-sub .keep{white-space:nowrap}
-/* 2.122.1: the card shares its row with the ad and a slim Surprises card, so nothing sits half-empty. */
 #ziggle-home .band-watch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);column-gap:24px;align-items:start}
 #ziggle-home .band-watch .watch-head{grid-column:1/-1}
 #ziggle-home .band-watch:not(.has-video){grid-template-columns:minmax(0,1fr)}
@@ -560,3 +525,4 @@ html[data-motion=calm][data-home-ready] #ziggle-home{animation:none}
 #ziggle-home .egg-shelf-card #egg-grid .trophy-detail{font-size:12px}
 @media (width<=1000px){#ziggle-home .band-watch{grid-template-columns:minmax(0,1fr);row-gap:16px}}
 @media (width<=650px){#ziggle-home .watch-card{grid-template-columns:132px minmax(0,1fr);gap:14px;padding:14px}#ziggle-home .watch-card:has(.watch-player .vplayer.is-playing),#ziggle-home .watch-card:has(.watch-player .is-wide){grid-template-columns:1fr}#ziggle-home .watch-card:has(.is-playing) .vplayer.is-tall{max-width:320px}#ziggle-home .watch-text h3{font-size:18px}.vposter-play{width:44px;height:44px}.vposter-play:after{left:17px;top:13px;border-width:9px 0 9px 14px}}
+.look-nudge a{color:var(--accent);font-weight:700}

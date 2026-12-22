@@ -10,7 +10,6 @@ button:disabled{cursor:default}
 .sum-top{justify-content:space-between;align-items:flex-start;gap:12px;display:flex}
 .sum-kicker{letter-spacing:1.2px;color:var(--accent);font-size:12px;font-weight:800}
 .sum-top h2{letter-spacing:-.6px;margin:4px 0 0;font-size:26px}
-.circle-button{border:1px solid var(--stroke);background:var(--surface);border-radius:50%;width:40px;height:40px;font-weight:800}
 .round-tabs{background:var(--surface-soft);border-radius:14px;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:14px 0;padding:4px;display:grid}
 .round-tabs button{min-height:40px;color:var(--muted);border-radius:10px;padding:6px 8px;font-size:14px;font-weight:800}
 .round-tabs button[aria-pressed=true]{background:var(--surface);color:var(--accent);box-shadow:0 1px 0 var(--stroke)}
@@ -82,10 +81,6 @@ button:disabled{cursor:default}
 .round-legend{margin:0;padding-left:20px;font-size:14px;line-height:1.6}
 .note{color:var(--muted);margin:10px 0 0;font-size:13px}
 .sum-footer{border-top:1px solid var(--stroke);width:100%;max-width:1160px;color:var(--muted);flex-wrap:wrap;justify-content:space-between;gap:12px;margin:32px auto 0;padding:18px 24px 28px;font-size:12px;display:flex}
-dialog{border:1px solid var(--stroke);background:var(--surface);width:calc(100% - 32px);max-width:520px;color:var(--ink);border-radius:22px;padding:28px}
-dialog::backdrop{backdrop-filter:blur(6px);background:#392a5860}
-dialog li{margin-bottom:6px;font-size:15px;line-height:1.5}
-.dialog-close{float:right}
 @media (width<=650px){.sum-shell{padding:0 16px}
 .sum-card{border-radius:18px;padding:12px}
 .sum-top h2{font-size:20px}
@@ -136,7 +131,6 @@ dialog li{margin-bottom:6px;font-size:15px;line-height:1.5}
 }
 :root[data-motion=calm] :is(.tile,.tile.hinted,.meter-fill,.now){transition:none;animation:none}
 .howto-equation{grid-column:1/-1;text-align:center;font-size:14px}
-/* Numbers and symbols in round badges sit on the centre of the capital letters, whatever the font (29 Nov 2026). */
 @supports (text-box:trim-both cap alphabetic){.tool-count{height:18px;line-height:1;text-box:trim-both cap alphabetic;align-content:center}}
 .now{position:relative}.now[data-empty]:after{content:"";position:absolute;inset:0;width:.42em;height:.13em;margin:auto;background:currentColor;border-radius:.05em}
 :root{--bar-art:url(/play/art/sums.svg);--bar-still:url(/play/art/still/sums.svg);--game:#f07b1a;--gl:#9c4c0a;--gls:#fce3cf;--gd:#f1862d;--gds:#4d311a}

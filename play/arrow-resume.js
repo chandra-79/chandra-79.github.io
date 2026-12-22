@@ -1,14 +1,1 @@
-export const levelSnapshot = state => ({ mode: state.mode, level: state.level, remaining: state.remaining.map(p => p.id), history: state.history.map(p => p.id), lives: state.lives, hints: state.hints, elapsed: state.elapsed });
-export const isPractice = mode => mode === 'levels' || mode === 'endless';
-export function menuResume() {
-  let menu = false;
-  try { const url = new URL(location.href); menu = url.searchParams.get('resume') === '1'; if (menu) { url.searchParams.delete('resume'); window.history.replaceState(null, '', url); } } catch { /* Plain open. */ }
-  return menu;
-}
-export function practiceStart(saved, levels = 12) {
-  const half = saved.activeLevel;
-  if (half?.remaining?.length) return { level: half.level, mode: half.mode, resume: true };
-  const done = new Set(saved.completed || []);
-  for (let level = 0; level < levels; level++) if (!done.has(level)) return { level, mode: 'levels', resume: false };
-  return { level: levels + (saved.endless || 0), mode: 'endless', resume: false };
-}
+export const levelSnapshot=e=>({mode:e.mode,level:e.level,remaining:e.remaining.map(e=>e.id),history:e.history.map(e=>e.id),lives:e.lives,hints:e.hints,elapsed:e.elapsed});export const isPractice=e=>"levels"===e||"endless"===e;export function menuResume(){let e=!1;try{const t=new URL(location.href);e="1"===t.searchParams.get("resume"),e&&(t.searchParams.delete("resume"),window.history.replaceState(null,"",t))}catch{}return e}export function practiceStart(e,t=12){const l=e.activeLevel;if(l?.remaining?.length)return{level:l.level,mode:l.mode,resume:!0};const s=new Set(e.completed||[]);for(let e=0;e<t;e++)if(!s.has(e))return{level:e,mode:"levels",resume:!1};return{level:t+(e.endless||0),mode:"endless",resume:!1}}

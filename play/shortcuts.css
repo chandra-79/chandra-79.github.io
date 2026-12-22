@@ -1,4 +1,3 @@
-/* Keyboard shortcuts (2.67): a small key label beside a control, where there is a keyboard (a computer, or a tablet with one attached), and the list of keys. */
 @media (min-width:901px){
 html[data-keyboard] [data-key-hint]::after{content:attr(data-key-hint);display:inline-block;flex:none;box-sizing:border-box;min-width:17px;margin-left:6px;padding:1px 4px;border:1px solid currentColor;border-radius:5px;font:700 11px/13px ui-monospace,Menlo,Consolas,monospace;letter-spacing:0;text-align:center;text-transform:none;vertical-align:middle;opacity:.62;pointer-events:none}
 html[data-keyboard] .nav-panel>[data-key-hint]::after{margin-left:auto}
@@ -6,8 +5,7 @@ html[data-keyboard] [data-key-room]::after{content:"";display:inline-block;flex:
 html[data-keyboard] .collection-nav .nav-group[data-group=games] .nav-panel:has(>[data-key-hint]){grid-template-columns:repeat(2,minmax(214px,1fr));min-width:448px}
 }
 .keys-dialog[open]{display:flex;flex-direction:column}
-.keys-dialog{width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 32px);padding:0;border:1px solid var(--stroke);border-radius:20px;background:var(--surface);color:var(--ink);box-shadow:0 24px 60px rgba(20,10,40,.28);overflow:hidden}
-.keys-dialog::backdrop{background:rgba(20,12,36,.45)}
+.keys-dialog{width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 32px);padding:0;border:1px solid var(--stroke);border-radius:20px;background:var(--surface);color:var(--ink);box-shadow:0 24px 60px #22190f47;overflow:hidden}
 .keys-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px 4px}
 .keys-head h2{margin:0;font-size:20px}
 .keys-close{width:40px;height:40px;border:1px solid var(--stroke);border-radius:50%;background:none;color:inherit;font-size:22px;line-height:1;cursor:pointer}
