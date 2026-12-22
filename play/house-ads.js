@@ -2,7 +2,7 @@
 
 export const PROMOS = [
   { href: '/play/words.html?game=search', title: 'Word Search', line: 'Sixteen themes and a fresh grid every day.', art: '🔎', go: 'Play' },
-  { href: '/play/words.html?game=crossword', title: 'Crossword', line: 'Friendly clues, a small grid, one coffee long.', art: '✏️', go: 'Play' },
+  { href: '/play/crossword.html', title: 'Crossword', line: 'Friendly clues, a small grid, one coffee long.', art: '✏️', go: 'Play' },
   { href: '/play/weaver.html', title: 'Word Cloud', line: 'Flip the clue clouds and type the hidden word.', art: '☁️', go: 'Play' },
   { href: '/play/lock.html', title: 'Letter Lock', line: 'Crack today’s five-letter lock in six tries.', art: '🔐', go: 'Play' },
   { href: '/play/index.html', title: 'Arrow escape', line: 'Send every arrow out the way it points.', art: '➡️', go: 'Play' },
@@ -40,7 +40,7 @@ const POSTS = {
 };
 const POSTS_FOR = {
   '/play/words.html?game=search': ['who-invented-the-word-search', 'what-word-games-train', 'tip-of-the-tongue'],
-  '/play/words.html?game=crossword': ['the-first-crossword', 'the-unfinished-crossword', 'what-word-games-train'],
+  '/play/crossword.html': ['the-first-crossword', 'the-unfinished-crossword', 'what-word-games-train'],
   '/play/weaver.html': ['tip-of-the-tongue', 'what-word-games-train', 'the-ikea-effect'],
   '/play/lock.html': ['bulls-cows-and-the-five-letter-lock', 'the-maths-of-a-good-guess', 'what-word-games-train'],
   '/play/index.html': ['the-fifteen-puzzle-craze', 'the-next-obvious-move', 'what-chess-masters-see'],
