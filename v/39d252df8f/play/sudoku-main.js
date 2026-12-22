@@ -348,7 +348,7 @@ function afterChange() {
     const more = isDaily() && !onLadder && ladder() ? [{ id: 'ladder', label: `More of today: ${ladder().label}`, run: climbOn }] : [];
     $('completion-detail').textContent = `Solved in ${formatTime(session.elapsed)}${session.hintsUsed ? ` with ${session.hintsUsed} hint${session.hintsUsed === 1 ? '' : 's'}` : ' with no hints'}.`;
     $('share-sudoku').hidden = !isDaily();
-    $('share-sudoku').onclick = async () => { $('share-sudoku-status').textContent = await hub()?.share?.('sudoku', result) || ''; };
+    $('share-sudoku').onclick = async () => { $('share-sudoku-status').textContent = await hub()?.share?.('sudoku', { ...result, tier: dailyLevel() }) || ''; };
     $('game-message').textContent = 'Solved! A tidy little win.';
     // The end of a level (2.5).
     const info = VARIANTS[puzzle.variant], used = session.hintsUsed;
@@ -356,7 +356,7 @@ function afterChange() {
       title: used ? 'Solved!' : 'Solved with no hints!', earn: !isDaily() && !isArchiveDaily(),
       stats: [['time', formatTime(session.elapsed)], ['hints used', used], ['size', `${puzzle.size}×${puzzle.size}`]],
       actions: [{ id: 'next', label: onLadder ? `Next: ${ladder().label} →` : 'Next puzzle →', primary: true, run: () => $('play-next').click() }, ...more,
-        ...(isDaily() ? [{ id: 'share', label: 'Share result', keepOpen: true, run: () => hub()?.share?.('sudoku', result) }] : []),
+        ...(isDaily() ? [{ id: 'share', label: 'Share result', keepOpen: true, run: () => hub()?.share?.('sudoku', { ...result, tier: dailyLevel() }) }] : []),
         { id: 'stay', label: 'Look at the grid' }],
       onDismiss: () => {}, focus:()=>complete?$('play-next'):cells[selected] });
   }

@@ -3,7 +3,8 @@
 // privacy-enhanced player (youtube-nocookie.com), the one outside frame the CSP allows (frame-src in security-headers.mjs).
 // Callers: answer-link.js (finish popup, home "Puzzles solved" band) and videos.js (the Videos page). Never in kids mode.
 const ID = /^[\w-]{6,20}$/;
-export const embedUrl = (id, start = 0) => `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1${start > 0 ? `&start=${start}` : ''}`;
+// end (2.122.1): stop at the end of that puzzle's chapter, so a finish popup plays only its own puzzle.
+export const embedUrl = (id, start = 0, end = 0) => `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1${start > 0 ? `&start=${start}` : ''}${end > start ? `&end=${end}` : ''}`;
 export const watchUrl = (id, start = 0, tall = false) => tall ? `https://www.youtube.com/shorts/${id}` : `https://www.youtube.com/watch?v=${id}${start > 0 ? `&t=${start}s` : ''}`;
 const ART = ['search', 'crossword', 'weaver', 'lock', 'arrows', 'sudoku', 'sums'];
 let styled = false;
@@ -14,8 +15,8 @@ export function style() {
 }
 const el = (tag, cls, text) => { const node = document.createElement(tag); if (cls) node.className = cls; if (text) node.textContent = text; return node; };
 
-// { id, start, tall, title, badge, games: ['sudoku'] } → a poster button that turns into the player when tapped.
-export function player({ id, start = 0, tall = false, title, badge = '', games = ART }) {
+// { id, start, end, tall, title, badge, games: ['sudoku'] } → a poster button that turns into the player when tapped.
+export function player({ id, start = 0, end = 0, tall = false, title, badge = '', games = ART }) {
   if (!ID.test(id || '')) return null;
   style();
   const box = el('div', `vplayer ${tall ? 'is-tall' : 'is-wide'}`);
@@ -33,7 +34,7 @@ export function player({ id, start = 0, tall = false, title, badge = '', games =
   poster.addEventListener('click', () => {
     if (navigator.onLine === false) { box.dataset.offline = ''; poster.setAttribute('aria-label', 'Videos need an internet connection.'); return; }
     const frame = document.createElement('iframe');
-    frame.src = embedUrl(id, start);
+    frame.src = embedUrl(id, start, end);
     frame.title = title;
     frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     frame.allowFullscreen = true;
