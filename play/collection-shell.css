@@ -35,6 +35,7 @@ html[data-play-focus] body .frame-drawer [data-stowed][data-stowed]{margin:0 0 1
 @media(min-width:361px){html[data-play-focus] body .game-bar-items .focus-mode-picker{display:none!important}}
 @media(width<320px){html body>.collection-header .nav-link{display:none}}
 @media(width>650px){.menu-phone{display:none!important}}@media(width<=650px){.collection-header-actions>[data-settings-open]{display:none!important}}@media(width>=320px){.menu-link.menu-phone{display:none!important}}
+html body .game-bar .focus-toggle.in-more{display:none!important}
 html[data-arriving] body .game-bar.game-bar{display:flex!important;justify-content:flex-end!important;flex-wrap:nowrap!important;align-items:center;gap:8px;height:56px!important;min-height:44px!important;max-height:none!important;padding:5px 8px!important;margin:0 0 4px!important;box-sizing:border-box!important;overflow:hidden}
 html[data-arriving] main :is(#mm-help,#weaver-help,#lock-help,#sudoku-help,#sum-help,#twist-help){display:none!important}
 html[data-arriving] body .game-bar :is(h1,.game-bar-items,.mode-switch){position:absolute!important;visibility:hidden!important}
