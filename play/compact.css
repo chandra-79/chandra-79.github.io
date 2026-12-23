@@ -559,9 +559,9 @@ html[data-play-focus] .uni-card #quiz-live .options-symbol .opt-emoji{font-size:
 html[data-play-focus] .memory-shell .stage-heading{min-height:0!important}
 @media(width<=650px) and (max-height:700px){html[data-play-focus] .memory-shell .playground{min-height:0!important}html[data-play-focus] .memory-overlay :is(.result-symbol,.result-garden){display:none}}
 @media(width<=650px){
-html[data-play-focus] .memory-shell:has(.fresh-friend) .recall-trail{min-height:37px!important}
-html[data-play-focus] .memory-shell:has(.fresh-friend) .game-actions{min-height:0!important;padding:0!important}
-html[data-play-focus] .memory-shell:has(.fresh-friend) .game-actions button{min-height:44px!important}
+html[data-play-focus] .memory-shell .recall-trail{min-height:37px!important}
+html[data-play-focus] .memory-shell .game-actions{min-height:44px!important;padding:0!important}
+html[data-play-focus] .memory-shell .game-actions button{min-height:44px!important}
 }
 @media(width<=520px){html[data-play-focus] .sudoku-main .puzzle-controls{flex-wrap:wrap!important;row-gap:6px!important}}
 html:not([data-look=contrast]) :is(.home-hero,.today-card,.game-card,.training-card,.type-card,.uni-card,.pal-card,.cube-card,.weave-card,.lock-card,.sum-card,.memory-card,.side-card,.choose-card,.daily-card,.legend-card,.panel,.game-bar,.board-card,.puzzle-card,.stat-card,.sync-panel,.blog-card,.collection-welcome,.settings-group,.ad-slot){border-color:transparent}

@@ -479,7 +479,7 @@ html[data-opening=on] .brand :is(.brand-symbol,.brand-love){animation-play-state
 @media (width>650px){.today-list a{box-shadow:inset 4px 0 0 var(--g,transparent)}.today-list a[data-game=search]{--g:#1d9e5a}.today-list a[data-game=crossword]{--g:#2f5fd8}.today-list a[data-game=weaver]{--g:#12a3d6}.today-list a[data-game=lock]{--g:#f0b429}.today-list a[data-game=arrows]{--g:#e2584a}.today-list a[data-game=memory]{--g:#e0418f}.today-list a[data-game=sudoku]{--g:#7ab51d}.today-list a[data-game=sums]{--g:#f07b1a}}
 html:not([data-home-ready]) #ziggle-home{opacity:0;animation:home-late 0s 1s forwards}
 @keyframes home-late{to{opacity:1}}
-html[data-home-ready] #ziggle-home{animation:home-in .18s ease-out}
+html[data-home-ready=""] #ziggle-home{animation:home-in .18s ease-out}
 @keyframes home-in{from{opacity:0}}
 html[data-motion=calm][data-home-ready] #ziggle-home{animation:none}
 @media (prefers-reduced-motion:reduce){html[data-home-ready] #ziggle-home{animation:none}}

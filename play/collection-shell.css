@@ -43,7 +43,8 @@ html[data-arriving] body .game-bar .drawer-button[data-drawer-open]{margin-left:
 html[data-arriving] body .game-bar:has(.assist-open) .assist-open{margin-left:auto}
 html[data-arriving] body .game-bar:has(.assist-open) .drawer-button[data-drawer-open]{margin-left:0}
 html[data-arriving] :is(body>footer,.collection-welcome,.word-shell .puzzle-settings:not([data-stowed]),#daily-route:not([data-stowed])){display:none!important}
-html[data-arriving] .bar-brand{position:absolute!important;left:18px}
+html[data-arriving] .bar-brand{position:absolute!important;left:calc(var(--shell-pad) + 9px)}@media(width<=370px){html[data-arriving] .bar-brand{left:calc(var(--shell-pad) + 7px)}}
 html[data-arriving-wide] .game-bar{flex-wrap:nowrap!important;overflow:hidden}
+html:is([data-arriving],[data-arriving-wide]) .game-bar>:not(.bar-brand){opacity:0}@media (prefers-reduced-motion:no-preference){html:not([data-motion=calm]) .game-bar>*{transition:opacity .16s}}
 @media(max-height:520px) and (orientation:landscape) and (min-width:651px){html[data-arriving] body .game-bar.game-bar{height:46px!important;padding:0 6px!important;margin:0 0 2px!important}}
 html[data-play-focus] .word-shell .word-list-card:has(#word-list:empty){min-height:105px}
