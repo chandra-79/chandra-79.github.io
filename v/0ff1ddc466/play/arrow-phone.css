@@ -4,7 +4,7 @@ html[data-focused] body .game-shell #hearts:after{content:none!important}
 html[data-focused] body .game-shell .game-panel>.board-progress{background:0 0!important;border:0!important;height:auto!important;min-height:0!important;margin:0!important;padding:0 10px 4px!important;display:block!important}
 html[data-focused] body .game-shell .game-panel>.board-progress{grid-area:2/1/auto/-1!important;order:1!important}
 html[data-focused] body .game-shell .game-panel>.board-view{grid-area:3/1/auto/-1!important;order:2!important}
-html[data-focused] body .game-shell .board-hud{justify-content:flex-start!important;gap:12px!important}
+html[data-focused] body .game-shell .board-hud{grid-area:1/2!important}html[data-focused] body .game-shell .board-view-controls{grid-area:1/1!important;justify-content:flex-start!important}
 html[data-focused] body .game-shell .board-hud .heart svg{width:20px!important;height:20px!important}
 html[data-focused] body .game-shell .board-progress .progress-track{width:100%!important;height:3px!important;margin:0!important}
 html[data-focused] body .game-shell .game-panel~#game-message{clip-path:inset(50%)!important;white-space:nowrap!important;width:1px!important;height:1px!important;min-height:0!important;margin:0!important;padding:0!important;position:absolute!important;overflow:hidden!important}
@@ -20,8 +20,8 @@ html[data-focused] body .frame-drawer :is(#board-zoom-fit,#grid-button[data-stow
 html[data-focused] body .frame-drawer #grid-button[data-stowed]>span{display:inline!important}
 html[data-focused] body .game-shell #hearts{gap:5px!important}
 html[data-focused][data-play-focus] body .game-shell .play-layout[data-big] :is(.board-hud,.board-view-controls){width:auto!important;position:static!important}
-html[data-focused][data-play-focus] body .game-shell .play-layout[data-big] .board-hud{padding:0 0 0 16px!important}
-html[data-focused][data-play-focus] body .game-shell .play-layout[data-big] .board-view-controls{padding:6px 6px 0 0!important}
+html[data-focused][data-play-focus] body .game-shell .play-layout[data-big] .board-hud{padding:0 14px 0 0!important}
+html[data-focused][data-play-focus] body .game-shell .play-layout[data-big] .board-view-controls{padding:6px 0 0 6px!important}
 html[data-focused] body .game-shell .frame-drawer{grid-template-columns:auto auto minmax(0,1fr)!important;column-gap:8px!important}
 html[data-focused] body .game-shell .frame-drawer>*{grid-column:1/-1}
 html[data-focused] body .game-shell .frame-drawer>:is(.tools,#grid-button,.board-zoom-controls)[data-stowed]{grid-column:auto!important;align-self:start}

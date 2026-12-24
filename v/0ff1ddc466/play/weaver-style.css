@@ -14,7 +14,7 @@ a{color:inherit;text-decoration:none}
 .weave-top h2{letter-spacing:-.6px;margin:4px 0 0;font-size:26px}
 .weave-top-actions{align-items:center;gap:8px;display:flex}
 .category-chip{background:var(--accent-soft);color:var(--accent);border-radius:20px;padding:6px 12px;font-size:13px;font-weight:800}
-.sky{--cloud:color-mix(in srgb, var(--surface) 88%, #fff);--cloud-shut:color-mix(in srgb, var(--surface) 70%, #dfe9f5);--cloud-edge:color-mix(in srgb, var(--stroke) 75%, #9fb6cf);--cloud-shadow:#6f8fb338;--sky-top:color-mix(in srgb, #9fd0ff 50%, var(--paper));--sky-bottom:var(--hero);isolation:isolate;background:linear-gradient(180deg, var(--sky-top), var(--sky-bottom));border-radius:24px;grid-template-columns:minmax(0,1fr) minmax(300px,1.75fr) minmax(0,1fr);grid-template-areas:"s3 s0 s4""s1 c s2""s5 . s6";place-items:center;gap:12px 10px;margin:20px 0 14px;padding:26px 18px;display:grid;position:relative;overflow:hidden}
+.sky{--cloud:color-mix(in srgb, var(--surface) 88%, #fff);--cloud-shut:color-mix(in srgb, var(--surface) 70%, #dfe9f5);--cloud-edge:color-mix(in srgb, var(--stroke) 75%, #9fb6cf);--cloud-shadow:#6f8fb338;--sky-top:color-mix(in srgb, #9fd0ff 50%, var(--paper));--sky-bottom:var(--hero);isolation:isolate;background:linear-gradient(180deg, var(--sky-top), var(--sky-bottom));border-radius:24px;grid-template-columns:minmax(0,1fr) minmax(300px,1.75fr) minmax(0,1fr);grid-template-areas:"s3 s0 s4""s1 c s2""s5 s6 s7";place-items:center;gap:12px 10px;margin:20px 0 14px;padding:26px 18px;display:grid;position:relative;overflow:hidden}
 [data-appearance=dark] .sky{--far-cloud:#5f9cc8;--cloud:color-mix(in srgb, var(--surface) 80%, #779ca4);--cloud-shut:color-mix(in srgb, var(--surface) 88%, #587f8a);--cloud-edge:color-mix(in srgb, var(--stroke) 60%, #9fc6ca);--cloud-shadow:#0000004d;--sky-top:#142936;background:radial-gradient(1.5px 1.5px at 12% 18%, #fff9 50%, transparent), radial-gradient(1px 1px at 38% 8%, #fff8 50%, transparent), radial-gradient(1.5px 1.5px at 71% 14%, #fffa 50%, transparent), radial-gradient(1px 1px at 88% 30%, #fff7 50%, transparent), radial-gradient(1px 1px at 22% 44%, #fff6 50%, transparent), linear-gradient(180deg, var(--sky-top), var(--sky-bottom))}
 .sky>*{z-index:1;position:relative}
 .sky-far{pointer-events:none;inset:0;z-index:0!important;position:absolute!important}
@@ -94,8 +94,6 @@ to{opacity:1;scale:1}
 .slot-4{grid-area:s4}
 .slot-5{grid-area:s5}
 .slot-6{grid-area:s6}
-.sky:has(.slot-5){grid-template-areas:"s3 s0 s4""s5 c s6""s1 c s2"}
-@media (width>=651px){.sky:has(.slot-5)>.word-cloud{align-self:end}}
 .sky.settling .cloud-inner,.sky.settling .cloud{transition:none!important}
 .guess-trail{flex-wrap:wrap;gap:6px;margin:0 0 4px;padding:0;list-style:none;display:flex}
 .guess-trail:empty{display:none}
@@ -145,7 +143,7 @@ to{opacity:1;scale:1}
 .weave-card{border-radius:18px;padding:14px}
 .weave-top h2{font-size:22px}
 .sky{flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 4px;margin:14px 0 10px;padding:16px 8px 18px;display:flex}
-.word-cloud{flex:100%;order:9;width:100%;margin-bottom:4px;padding:30px 22px 24px}
+.word-cloud{flex:100%;order:-1;width:100%;margin-bottom:4px;padding:30px 22px 24px}
 .cloud{width:31%;translate:calc(var(--ox,0px) * .25) calc(var(--oy,0px) * .3);transition:width .45s cubic-bezier(.3,1.2,.5,1)}
 .cloud.open.size-s{width:47%}
 .cloud.open.size-m{width:60%}
@@ -259,7 +257,9 @@ html body .type-hint{font-size:17px}
 }
 @media(width<=650px){html #weave-sky:not(:has(.cloud)),html[data-play-focus] #weave-sky:not(:has(.cloud)){min-height:min(474px,58vh)!important}}
 @media (width>=651px) and (height>520px){
-#weave-sky{--sky-t:clamp(0px, var(--room) - 472px, 240px);min-height:min(600px, max(360px, var(--room) - 112px));align-content:space-evenly;row-gap:calc(6px + var(--sky-t) * .083);padding:calc(12px + var(--sky-t) * .075) 22px}
+.weave-card>.weave-tools{margin:10px 0 0;min-height:44px;align-items:center}
+.weave-card>.sparks-meter{align-items:center;gap:10px;width:max-content;min-height:40px;margin:-42px 0 12px auto;padding:4px 14px}
+#weave-sky{--sky-t:clamp(0px, var(--room) - 422px, 240px);min-height:min(600px, max(360px, var(--room) - 62px));align-content:space-evenly;row-gap:calc(6px + var(--sky-t) * .083);padding:calc(12px + var(--sky-t) * .075) 22px}
 #weave-sky .cloud-face{min-height:calc(64px + var(--sky-t) * .175);padding:calc(12px + var(--sky-t) * .058) 24px calc(10px + var(--sky-t) * .058)}
 #weave-sky .word-cloud{padding:calc(16px + var(--sky-t) * .092) 30px calc(12px + var(--sky-t) * .075)}
 #weave-sky .word-cloud-body{gap:calc(3px + var(--sky-t) * .021)}
@@ -275,8 +275,15 @@ html body #weave-sky .type-hint{font-size:calc(13px + var(--sky-t) * .017)}
 @media(min-height:780px) and (orientation:portrait){html[data-play-focus] body .weave-card>.weave-message{min-height:22px!important}}
 @media (width<=650px) and (orientation:portrait){
 html[data-play-focus]:not([data-play-keyboard]):not([data-play-clues]) body #weave-sky{grid-template-columns:1fr 1fr!important;align-items:center!important}
-html[data-play-focus]:not([data-play-keyboard]):not([data-play-clues]) body #weave-sky .cloud.slot-0{justify-self:center!important;width:86%!important}
+html[data-play-focus]:not([data-play-keyboard]):not([data-play-clues]) body #weave-sky .cloud.slot-0{grid-area:1/1/auto/-1!important;justify-self:center!important;width:86%!important}
 html[data-play-focus] body #weave-sky .cloud-face{padding:15px 12px 5px!important}
+html[data-play-focus]:not([data-play-keyboard]):not([data-play-clues]) body #weave-sky .cloud.slot-1{grid-area:2/1!important}
+html[data-play-focus]:not([data-play-keyboard]):not([data-play-clues]) body #weave-sky .cloud.slot-2{grid-area:2/2!important}
+html[data-play-focus]:not([data-play-keyboard]):not([data-play-clues]) body #weave-sky #weave-form{grid-area:3/1/auto/-1!important}
+html[data-play-focus]:not([data-play-keyboard]):not([data-play-clues]) body #weave-sky .cloud.slot-3{grid-area:4/1!important}
+html[data-play-focus]:not([data-play-keyboard]):not([data-play-clues]) body #weave-sky .cloud.slot-4{grid-area:4/2!important}
+html[data-play-focus]:not([data-play-keyboard]):not([data-play-clues]) body #weave-sky .cloud.slot-5{grid-area:5/1!important}
+html[data-play-focus]:not([data-play-keyboard]):not([data-play-clues]) body #weave-sky .cloud.slot-6{grid-area:5/2!important}
 }
 @media (width<=650px) and (orientation:portrait) and (height<=720px){
 html[data-play-focus]:not([data-play-keyboard]) body #weave-sky{gap:8px 10px!important;padding-block:8px!important}
@@ -308,26 +315,30 @@ html[data-play-keyboard] .weave-keys{display:none}
 @media (width<=650px) and (orientation:portrait){
 html[data-cloud-keys][data-focused][data-play-focus] body .weave-top{display:none!important}
 html[data-cloud-keys][data-play-focus] body .weave-tools :is(#reveal-clue,#clear-guess){display:none!important}
-html[data-cloud-keys][data-play-focus] body .weave-tools{justify-content:flex-start!important;margin:6px 96px 0 0!important}
-html[data-cloud-keys][data-play-focus] body .sparks-meter{width:max-content;margin:-42px 0 0 auto!important;padding:0 4px!important;background:none!important;align-items:center;gap:6px;min-height:40px}
+html[data-cloud-keys][data-play-focus] body .weave-tools{justify-content:flex-start!important;margin:0 96px 0 0!important}
+html[data-cloud-keys][data-play-focus] body .sparks-meter{width:max-content;margin:-40px 0 8px auto!important;padding:0 4px!important;background:none!important;align-items:center;gap:6px;min-height:40px}
 html[data-cloud-keys][data-play-focus] body .sparks-meter span{clip:rect(0 0 0 0);white-space:nowrap;width:1px;height:1px;position:absolute;overflow:hidden}
 html[data-cloud-keys][data-play-focus] body .sparks-meter:before{content:"✦";color:var(--accent);font-size:16px}
 }
-@media (width<=650px) and (orientation:portrait) and (height<=660px){.weave-keys{gap:3px;margin-top:4px}.weave-keys .key-row{gap:3px}.weave-keys .key{min-height:38px}html[data-cloud-keys][data-play-focus]:not([data-play-keyboard]) body #weave-sky{padding-block:6px!important;gap:6px 10px!important}html[data-cloud-keys][data-play-focus] body .weave-tools{margin-top:4px!important}}
+@media (width<=650px) and (orientation:portrait) and (height<=660px){.weave-keys{gap:3px;margin-top:4px}.weave-keys .key-row{gap:3px}.weave-keys .key{min-height:38px}html[data-cloud-keys][data-play-focus]:not([data-play-keyboard]) body #weave-sky{padding-block:6px!important;gap:6px 10px!important}html[data-cloud-keys][data-play-focus] body .sparks-meter{margin-bottom:5px!important}}
 @media (max-height:520px) and (orientation:landscape) and (min-width:651px){
 html[data-play-focus][data-cloud-keys] body .weave-card{grid-template-columns:minmax(0,1fr) minmax(290px,46%)!important;grid-template-rows:auto auto auto minmax(0,1fr)!important;align-items:start!important;gap:6px 12px!important}
 html[data-play-focus][data-cloud-keys] body .weave-top{display:none!important}
 html[data-play-focus][data-cloud-keys] body #weave-sky{grid-area:1/1/span 5!important;align-self:stretch!important;grid-template-columns:1fr 1fr!important;align-content:space-evenly!important;gap:6px 8px!important;padding:8px 10px!important}
-html[data-play-focus][data-cloud-keys] body #weave-sky #weave-form{grid-area:auto/1/auto/-1!important;order:9;padding:8px 12px!important}
-html[data-play-focus][data-cloud-keys] body #weave-sky .cloud.slot-0{grid-area:auto/1/auto/-1!important}
+html[data-play-focus][data-cloud-keys] body #weave-sky #weave-form{grid-area:2/1/auto/-1!important;padding:8px 12px!important}
+html[data-play-focus][data-cloud-keys] body #weave-sky .cloud.slot-0{grid-area:1/1/auto/-1!important}
+html[data-play-focus][data-cloud-keys] body #weave-sky .cloud.slot-1{grid-area:3/1!important}
+html[data-play-focus][data-cloud-keys] body #weave-sky .cloud.slot-2{grid-area:3/2!important}
+html[data-play-focus][data-cloud-keys] body #weave-sky .cloud.slot-3{grid-area:4/1!important}
+html[data-play-focus][data-cloud-keys] body #weave-sky .cloud.slot-4{grid-area:4/2!important}
 html[data-play-focus][data-cloud-keys] body #weave-sky .cloud-face{min-height:40px!important;padding:5px 8px!important}
-html[data-play-focus][data-cloud-keys] body .weave-keys{grid-area:2/2!important;width:100%!important;margin:0!important;gap:4px!important}
+html[data-play-focus][data-cloud-keys] body .weave-keys{grid-area:4/2!important;width:100%!important;margin:0!important;gap:4px!important}
 html[data-play-focus][data-cloud-keys] body .weave-keys .key-row{gap:3px!important}
 html[data-play-focus][data-cloud-keys] body .weave-keys .key{min-height:36px!important;font-size:14px!important}
-html[data-play-focus][data-cloud-keys] body .weave-card>.weave-message{grid-area:1/2!important;min-height:16px!important}
-html[data-play-focus][data-cloud-keys] body .weave-tools{grid-area:3/2!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}
+html[data-play-focus][data-cloud-keys] body .weave-card>.weave-message{grid-area:3/2!important;min-height:16px!important}
+html[data-play-focus][data-cloud-keys] body .weave-tools{grid-area:1/2!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}
 html[data-play-focus][data-cloud-keys] body .weave-tools button{padding:4px!important;font-size:11px!important;min-height:36px!important;line-height:1.15!important}
-html[data-play-focus][data-cloud-keys] body .sparks-meter{grid-area:4/2!important;padding:4px 10px!important;min-height:0!important}
+html[data-play-focus][data-cloud-keys] body .sparks-meter{grid-area:2/2!important;padding:4px 10px!important;min-height:0!important}
 }
 .cloud.open .cloud-front,.cloud:not(.open) .cloud-back{visibility:hidden}
 .cloud.open .cloud-face{transition:visibility 0s linear calc(var(--flip-delay,0s) + .1s)}
@@ -343,3 +354,8 @@ html[data-play-focus][data-cloud-keys] body .sparks-meter{grid-area:4/2!importan
 .word-cloud .weave-word{--slot-gap:7px}
 .word-cloud .weave-word.long{--slot-gap:2px}
 .word-cloud .slot{max-width:calc((100cqw - (var(--n) - 1) * var(--slot-gap)) / var(--n))}
+@media (width>=651px) and (width<=900px) and (height>520px){.weave-card>.sparks-meter span{clip:rect(0 0 0 0);white-space:nowrap;width:1px;height:1px;position:absolute;overflow:hidden}}
+@media (max-height:520px) and (orientation:landscape) and (max-width:650px){html[data-play-focus] body .weave-card{display:flex!important;flex-direction:column;align-items:stretch}
+html[data-play-focus] body .weave-top{order:-2}html[data-play-focus] body #weave-sky{order:-1}}
+#reveal-letter::before{content:"💡";margin-right:5px;font-size:15px;font-weight:400}
+@media (width>360px) and (width<=650px){html[data-play-focus] body .weave-tools button{font-size:14px!important}}
