@@ -14,18 +14,18 @@
   <link rel="icon" type="image/svg+xml" href="/play/logo.svg">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/play/icons/apple-touch-icon.png">
-  <script type="module" src="/v/5f5770a5c4/play/hub.js"></script>
-  <script src="/v/5f5770a5c4/play/appearance.js"></script>
-  <script type="module" src="/v/5f5770a5c4/play/settings-boot.js"></script>
-  <link rel="stylesheet" href="/v/5f5770a5c4/play/appearance.css">
-  <link rel="stylesheet" href="/v/5f5770a5c4/play/sudoku-style.css">
-  <link rel="stylesheet" href="/v/5f5770a5c4/play/collection-shell.css">
-  <link rel="stylesheet" href="/v/5f5770a5c4/play/level-end.css">
-  <link rel="stylesheet" href="/v/5f5770a5c4/play/desktop-read.css">
-  <link rel="stylesheet" href="/v/5f5770a5c4/play/compact-focus.css">
-  <link rel="stylesheet" href="/v/5f5770a5c4/play/compact.css">
-  <!--modulepreload--><link rel="modulepreload" href="/v/5f5770a5c4/play/ad-slots.js"><link rel="modulepreload" href="/v/5f5770a5c4/play/daily-journey.js"><link rel="modulepreload" href="/v/5f5770a5c4/play/fit.js"><link rel="modulepreload" href="/v/5f5770a5c4/play/fx.js"><link rel="modulepreload" href="/v/5f5770a5c4/play/game-frame.js"><link rel="modulepreload" href="/v/5f5770a5c4/play/howto-boot.js"><link rel="modulepreload" href="/v/5f5770a5c4/play/howto-store.js"><link rel="modulepreload" href="/v/5f5770a5c4/play/hub-core.js"><link rel="modulepreload" href="/v/5f5770a5c4/play/level-end.js"><link rel="modulepreload" href="/v/5f5770a5c4/play/play-assist.js"><link rel="modulepreload" href="/v/5f5770a5c4/play/progress.js"><link rel="modulepreload" href="/v/5f5770a5c4/play/sudoku-engine.js"><link rel="modulepreload" href="/v/5f5770a5c4/play/sudoku-main.js"><link rel="modulepreload" href="/v/5f5770a5c4/play/sudoku-progress.js"><!--/modulepreload-->
-  <script src="/v/5f5770a5c4/play/collection-shell.js"></script>
+  <script type="module" src="/v/cf5f03b969/play/hub.js"></script>
+  <script src="/v/cf5f03b969/play/appearance.js"></script>
+  <script type="module" src="/v/cf5f03b969/play/settings-boot.js"></script>
+  <link rel="stylesheet" href="/v/cf5f03b969/play/appearance.css">
+  <link rel="stylesheet" href="/v/cf5f03b969/play/sudoku-style.css">
+  <link rel="stylesheet" href="/v/cf5f03b969/play/collection-shell.css">
+  <link rel="stylesheet" href="/v/cf5f03b969/play/level-end.css">
+  <link rel="stylesheet" href="/v/cf5f03b969/play/desktop-read.css">
+  <link rel="stylesheet" href="/v/cf5f03b969/play/compact-focus.css">
+  <link rel="stylesheet" href="/v/cf5f03b969/play/compact.css">
+  <!--modulepreload--><link rel="modulepreload" href="/v/cf5f03b969/play/ad-slots.js"><link rel="modulepreload" href="/v/cf5f03b969/play/daily-journey.js"><link rel="modulepreload" href="/v/cf5f03b969/play/fit.js"><link rel="modulepreload" href="/v/cf5f03b969/play/fx.js"><link rel="modulepreload" href="/v/cf5f03b969/play/game-frame.js"><link rel="modulepreload" href="/v/cf5f03b969/play/howto-boot.js"><link rel="modulepreload" href="/v/cf5f03b969/play/howto-store.js"><link rel="modulepreload" href="/v/cf5f03b969/play/hub-core.js"><link rel="modulepreload" href="/v/cf5f03b969/play/level-end.js"><link rel="modulepreload" href="/v/cf5f03b969/play/play-assist.js"><link rel="modulepreload" href="/v/cf5f03b969/play/progress.js"><link rel="modulepreload" href="/v/cf5f03b969/play/sudoku-engine.js"><link rel="modulepreload" href="/v/cf5f03b969/play/sudoku-main.js"><link rel="modulepreload" href="/v/cf5f03b969/play/sudoku-progress.js"><!--/modulepreload-->
+  <script src="/v/cf5f03b969/play/collection-shell.js"></script>
   <!-- Ziggle sharing -->
   <meta property="og:title" content="Sudoku — free daily puzzles, easy to expert | Ziggle">
   <meta property="og:description" content="Free online sudoku with a new puzzle every day, from easy to expert. Play classic, diagonal, mini 6×6, even/odd and Addoku, sudoku with sums. No sign-up.">
@@ -62,14 +62,14 @@
         <div class="puzzle-controls"><div id="difficulty-tabs" class="difficulty-tabs" role="group" aria-label="Difficulty"></div><div class="puzzle-picker"><button id="previous-puzzle" type="button" aria-label="Previous puzzle">‹</button><label class="visually-hidden" for="puzzle-number">Puzzle number</label><select id="puzzle-number"></select><button id="next-puzzle" type="button" aria-label="Next puzzle">›</button><span id="daily-note" class="daily-note"></span></div></div>
         <div class="board-card">
           <div class="board-main">
-          <div class="board-top"><span id="progress-label">0 of 81 cells filled</span><p id="cell-status" class="cell-status" role="status" aria-live="polite"></p><span class="timer-chip"><button id="pause-button" type="button" aria-label="Pause puzzle"><span id="pause-symbol" aria-hidden="true">Ⅱ</span></button><span id="timer">00:00</span></span></div>
+          <div class="board-top"><span class="top-tools"><button id="hint-button" type="button" class="tool hint">Hint <span id="hint-count">3</span><span class="sr-only"> left</span></button><button id="restart-button" type="button" class="tool">Restart</button></span><span id="progress-label">0 of 81 cells filled</span><p id="cell-status" class="cell-status" role="status" aria-live="polite"></p><span class="timer-chip"><button id="pause-button" type="button" aria-label="Pause puzzle"><span id="pause-symbol" aria-hidden="true">Ⅱ</span></button><span id="timer">00:00</span></span></div>
           <div class="board-wrap"><div id="sudoku-board" class="sudoku-board" role="group"></div><div id="pause-overlay" class="pause-overlay" hidden><p>Paused. Your puzzle will wait.</p><button id="resume-button" class="primary-button" type="button">Keep solving</button></div></div>
           <p id="legend" class="legend" hidden><span class="legend-even" aria-hidden="true"></span> even digit &nbsp; <span class="legend-odd" aria-hidden="true"></span> odd digit</p>
           </div>
           <div class="board-side">
           <p id="game-message" class="game-message" role="status" aria-live="polite"></p>
           <div id="number-pad" class="number-pad" aria-label="Number pad"></div>
-          <div class="tool-row"><button id="notes-button" type="button" class="tool" aria-pressed="false">Notes: off</button><button id="fill-notes-button" type="button" class="tool">Fill notes</button><button id="erase-button" type="button" class="tool">Erase</button><button id="undo-button" type="button" class="tool" disabled>Undo</button><button id="redo-button" type="button" class="tool" disabled>Redo</button><button id="hint-button" type="button" class="tool hint">Hint <span id="hint-count">3</span><span class="sr-only"> left</span></button><button id="restart-button" type="button" class="tool">Restart</button></div>
+          <div class="tool-row"><button id="notes-button" type="button" class="tool" aria-pressed="false">Notes: off</button><button id="fill-notes-button" type="button" class="tool">Fill notes</button><button id="erase-button" type="button" class="tool">Erase</button><button id="undo-button" type="button" class="tool" disabled>Undo</button><button id="redo-button" type="button" class="tool" disabled>Redo</button></div>
           <div class="progress-track" aria-hidden="true"><span id="progress-fill"></span></div>
           <label class="mistakes-toggle"><input type="checkbox" id="mistakes-toggle" checked> Mark numbers that break a rule</label>
           <section id="completion" class="completion" hidden aria-labelledby="completion-title"><span aria-hidden="true">✦</span><div><h3 id="completion-title">Solved!</h3><p id="completion-detail"></p></div><div class="completion-actions"><button id="share-sudoku" class="secondary-button" type="button" hidden>Share result</button><button id="play-next" class="primary-button" type="button">Next puzzle →</button></div><p id="share-sudoku-status" class="share-status" role="status" aria-live="polite"></p><p id="sudoku-board-status" class="share-status" role="status" aria-live="polite" data-grownups data-online></p></section>
@@ -83,6 +83,6 @@
   </main>
   <footer class="sudoku-footer"><a class="footer-motto" href="/"><img src="/play/art/still/ziggle.svg" alt="" width="28" height="28"><img class="brand-wordmark" src="/play/wordmark.svg" alt="Ziggle" width="83" height="28"></a><span class="legal-links"><a href="/play/blog.html">Blog</a><a href="/about.html">About</a><a href="/about.html#credits">Credits</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/accessibility.html">Accessibility</a></span><span class="footer-note" hidden><span id="save-status">Progress saves in this browser</span></span><small>© 2026 <a href="/about.html#maker"><img data-art="ajnacs" src="/play/art/still/ajnacs.svg" alt="" width="20" height="20">AjnaCS</a> · v1.1</small></footer>
   <dialog id="sudoku-dialog" aria-labelledby="sudoku-help-title"><button id="close-help" class="circle-button dialog-close" type="button" aria-label="Close how to play">×</button><span class="puzzle-kicker">FIVE KINDS OF SUDOKU</span><h2 id="sudoku-help-title">Fill every square.</h2><ul><li><strong>Classic:</strong> every row, every column and every 3×3 box has the numbers 1 to 9, once each.</li><li><strong>Addoku:</strong> Classic rules, plus the numbers inside each dashed cage add up to the small number in its corner. A number never repeats inside a cage.</li><li><strong>Diagonal:</strong> Classic rules, plus each of the two long diagonals has 1 to 9, once each.</li><li><strong>Mini 6×6:</strong> every row, every column and every 2×3 box has the numbers 1 to 6, once each.</li><li><strong>Even / Odd:</strong> Classic rules, plus a round marker takes an even number (2, 4, 6, 8) and a square marker takes an odd number (1, 3, 5, 7, 9).</li></ul><p>Every puzzle has exactly one answer. The numbers that come with the puzzle cannot be changed.</p><p>A number that breaks a rule is marked, for example a second 5 in a row. A number that is not marked only fits so far: it can still turn out to be wrong.</p><p>Notes let you pencil small numbers into a square while you decide. A hint fills one square correctly; you get three per puzzle.</p><button id="help-done" class="primary-button" type="button">Let’s solve →</button></dialog>
-  <script type="module" src="/v/5f5770a5c4/play/sudoku-main.js"></script>
+  <script type="module" src="/v/cf5f03b969/play/sudoku-main.js"></script>
 </body>
 </html>

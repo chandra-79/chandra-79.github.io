@@ -84,11 +84,11 @@ html[data-play-focus] .game-bar .drawer-button{flex:none!important}
 html[data-play-focus] .how-it-works,html[data-play-focus]:not([data-header-back]) body:not(:has(>main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell)))>footer{display:none!important}
 html[data-play-focus] main{width:100%!important;margin:0!important;padding:6px 10px!important;flex:none!important;min-height:0!important}
 html[data-play-focus] .collection-header{margin-bottom:0!important}
-html[data-play-focus] :is(.lock-card,.memory-card,.sum-card,.sudoku-main .board-card,.type-card,.uni-card,.pal-card,.cube-card,.twist-card){border-radius:16px!important}
-html[data-play-focus] :is(.lock-card,.sum-card,.type-card,.uni-card,.pal-card,.twist-card){padding:10px!important}
-html[data-play-focus] :is(.lock-top,.sum-top,.puzzle-head,.adventure-topline,.type-top,.uni-top,.pal-top,.cube-top,.twist-top){gap:6px!important;margin:0 0 6px!important}
-html[data-play-focus] :is(.lock-top,.sum-top,.puzzle-head,.adventure-topline,.type-top,.uni-top,.pal-top,.cube-top,.twist-top) h2{margin:2px 0!important;font-size:17px!important}
-html[data-play-focus] :is(.lock-kicker,.sum-kicker,.variant-blurb,.puzzle-head .puzzle-kicker,.memory-eyebrow,.type-kicker,.uni-kicker,.pal-kicker,.cube-kicker,.twist-kicker){display:none!important}
+html[data-play-focus] :is(.lock-card,.memory-card,.sum-card,.sudoku-main .board-card,.type-card,.uni-card,.pal-card,.cube-card,.twist-card,.vocab-card){border-radius:16px!important}
+html[data-play-focus] :is(.lock-card,.sum-card,.type-card,.uni-card,.pal-card,.twist-card,.vocab-card){padding:10px!important}
+html[data-play-focus] :is(.lock-top,.sum-top,.puzzle-head,.adventure-topline,.type-top,.uni-top,.pal-top,.cube-top,.twist-top,.vocab-top){gap:6px!important;margin:0 0 6px!important}
+html[data-play-focus] :is(.lock-top,.sum-top,.puzzle-head,.adventure-topline,.type-top,.uni-top,.pal-top,.cube-top,.twist-top,.vocab-top) h2{margin:2px 0!important;font-size:17px!important}
+html[data-play-focus] :is(.lock-kicker,.sum-kicker,.variant-blurb,.puzzle-head .puzzle-kicker,.memory-eyebrow,.type-kicker,.uni-kicker,.pal-kicker,.cube-kicker,.twist-kicker,.vocab-kicker){display:none!important}
 html[data-play-focus] .lock-board{width:min(100%,calc(var(--focus-board-height,300px)*5/6))!important;--g:5px;margin:6px auto!important}
 html[data-play-focus] .lock-tile{min-height:0!important;font-size:min(clamp(18px,5vw,28px),calc((100cqw - 4*var(--g))/5*.56))!important}
 html[data-play-focus] .keyboard{gap:5px!important}
@@ -180,7 +180,7 @@ html[data-play-focus] .cube-main .note{margin:4px 0!important;font-size:12px!imp
 html[data-play-focus] .twist-wrap{height:min(calc(var(--play-height,740px) - 270px),var(--focus-board-height,360px))!important;min-height:160px!important}
 html[data-play-focus] .twist-message{margin:4px 0!important;font-size:12px!important}
 html[data-play-focus] .twist-hud{gap:6px!important;margin:5px 0!important}
-html[data-play-focus] .twist-hud button{min-height:36px!important;padding:5px 8px!important;font-size:12px!important}
+html[data-play-focus] .twist-hud button{min-height:40px!important;font-size:14px!important}
 html[data-play-focus] .focus-reference{border:1px solid var(--stroke);background:var(--surface-soft);border-radius:10px;margin:6px 0}
 html[data-play-focus] .focus-reference>summary{cursor:pointer;min-height:32px;padding:6px 10px;font-size:12px;font-weight:700}
 html[data-play-focus] .focus-reference .lesson{margin:6px 0!important;padding:0 12px 6px 28px!important;font-size:13px!important;line-height:1.4!important}
@@ -197,9 +197,9 @@ html[data-play-focus] .game-bar .drawer-icon{width:14px!important}
 }
 html[data-play-focus] .word-shell .word-board{aspect-ratio:var(--cols)/var(--rows);grid-template-rows:repeat(var(--rows),minmax(0,1fr))!important;height:auto!important}
 html[data-play-focus] .word-shell .letter-cell{min-width:0!important;min-height:0!important;padding:0!important;line-height:1!important}
-html[data-play-focus] #learn-panel:not([hidden]):has(.focus-reference){grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:6px!important;display:grid!important}
+html[data-play-focus] #learn-panel:not([hidden]):has(.focus-reference){grid-template-columns:minmax(0,1fr);justify-items:start;gap:10px!important;display:grid!important}
 html[data-play-focus] #learn-panel>.focus-reference,html[data-play-focus] #learn-panel>.learn-actions{margin:0!important}
-html[data-play-focus] #learn-panel>.learn-actions button{min-height:36px!important;padding:6px 10px!important;font-size:12px!important}
+html[data-play-focus] #learn-panel>.focus-reference{justify-self:stretch}
 html[data-play-focus] #learn-panel>.round{grid-column:1/-1}
 html[data-play-focus] .cube-options{justify-content:center;flex-wrap:wrap!important;display:flex!important}
 @media (height<=680px) and (width<=650px){
@@ -540,7 +540,6 @@ html[data-play-focus] .game-bar:has(.mode-switch) .drawer-button>span{position:a
 html[data-play-focus] .game-bar:has(.mode-switch) .drawer-button{justify-content:center!important;flex:0 0 36px!important}
 html[data-play-focus] .game-bar:has(.mode-switch) .drawer-button:has(>span)::before{content:"\22EF";font-size:20px;line-height:1;font-weight:900}
 }
-html[data-play-focus] .word-shell .puzzle-tools #hint-button{min-width:48px!important}
 html[data-play-focus] .weave-tools #clear-guess{padding-inline:6px!important;flex:0 0 auto!important}
 @media(max-height:520px) and (orientation:landscape) and (min-width:651px){
 html[data-play-focus] .game-shell .game-panel{align-items:start!important}

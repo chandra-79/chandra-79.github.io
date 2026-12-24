@@ -16,7 +16,7 @@ html[data-focused][data-play-focus] .sudoku-shell .board-top{grid-area:2/2!impor
 html[data-focused][data-play-focus] .sudoku-shell .board-wrap{grid-area:1/1/span 3!important;width:min(52vw,var(--focus-board-height,300px))!important;max-width:none!important;margin:0!important;padding:0!important}
 html[data-focused][data-play-focus] .sudoku-shell #legend{grid-area:4/1!important}
 html[data-focused][data-play-focus] .sudoku-shell .board-side{grid-area:3/2!important;margin:0!important;gap:6px!important}
-html[data-focused][data-play-focus] .sudoku-shell .board-side .tool-row{grid-template-columns:repeat(4,minmax(0,1fr))!important;margin-top:6px!important}
+html[data-focused][data-play-focus] .sudoku-shell .board-side .tool-row{grid-template-columns:repeat(5,minmax(0,1fr))!important;margin-top:6px!important}
 html[data-focused][data-play-focus] .sudoku-shell .board-side :is(.number-pad button,.tool-row button){min-height:40px!important;height:40px!important}
 html[data-focused][data-play-focus] .sudoku-shell .play-instructions{display:none!important}
 html[data-focused][data-play-focus] .memory-shell #memory-board{width:min(100%,calc((var(--play-height,390px) - 150px)*1.65))!important}
@@ -28,6 +28,7 @@ html[data-focused][data-play-focus] .memory-shell .game-actions button{min-heigh
 html[data-focused][data-play-focus] .memory-shell .recall-trail{min-height:36px!important;flex-wrap:wrap;gap:4px!important}
 html[data-focused][data-play-focus] .game-shell .puzzle-column{display:grid!important;grid-template-columns:minmax(0,1fr) 200px;grid-template-rows:auto auto auto auto auto auto minmax(0,1fr);column-gap:8px;row-gap:4px;align-items:start}
 html[data-focused][data-play-focus] .game-shell .game-panel{display:contents!important}
+html[data-focused][data-play-focus] .game-shell .board-view-controls{order:-1!important}
 html[data-focused][data-play-focus] .game-shell .puzzle-column>*,html[data-focused][data-play-focus] .game-shell .game-panel>*{grid-column:2!important;grid-row:auto!important;min-width:0!important;margin:0!important}
 html[data-focused][data-play-focus] .game-shell .game-panel>.board-view{grid-area:1/1/8/2!important;background:var(--surface,#fff);border-radius:18px}
 html[data-focused][data-play-focus] .game-shell .puzzle-column>#game-message{grid-area:8/1/9/2!important;margin:2px 8px 0!important}

@@ -180,3 +180,4 @@ html body #arrow-completion button{flex:0 1 auto;min-width:150px;min-height:44px
 #board[inert]{opacity:.9}
 #board[inert] :is(.gates,.ties){display:none}
 :root{--bar-art:url(/play/art/arrows.svg);--bar-still:url(/play/art/still/arrows.svg);--game:#e2584a;--gl:#b32b1d;--gls:#fcd3cf;--gd:#ea877d;--gds:#4d1e1a}
+@media (width>=651px) and (height>520px){.puzzle-column{border:1px solid var(--stroke);background:var(--surface);box-shadow:0 4px 0 var(--stroke);border-radius:22px;padding:14px 0}.game-shell .game-heading{padding:0 18px}.game-shell .puzzle-column .game-panel{margin:0;border:0;box-shadow:none}}

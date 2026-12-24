@@ -97,8 +97,12 @@ a{color:inherit}
 .twist-tools{margin-left:0}
 .twist-wrap{height:min(calc(100vw - 32px), max(280px, calc(var(--room,600px) - 150px)))}
 }
-@media(width<=650px){html body #twist-hearts .heart:not(:first-child){display:none}html body #twist-hearts::after{content:attr(data-lives);font-weight:800;margin-left:3px}html body #twist-hint .tool-word{display:none}}
+@media(width<=650px){html body #twist-hearts .heart:not(:first-child){display:none}html body #twist-hearts::after{content:attr(data-lives);font-weight:800;margin-left:3px}}
 .howto-gate .howto-tile:last-child{outline:2px solid var(--accent);outline-offset:-2px}
 @supports (text-box:trim-both cap alphabetic){.tool-count{height:18px;line-height:1;text-box:trim-both cap alphabetic;align-content:center}}
 :root{--bar-art:url(/play/art/arrows.svg);--bar-still:url(/play/art/still/arrows.svg);--game:#e2584a;--gl:#b32b1d;--gls:#fcd3cf;--gd:#ea877d;--gds:#4d1e1a}
 .level-list button[aria-current=true]{font-weight:700}
+html body #twist-hint#twist-hint{display:inline-flex;align-items:center;justify-content:center;gap:0;flex:none;min-height:40px;padding:0 12px;font-size:14px;font-weight:700;white-space:nowrap}#twist-hint::before{content:"💡";margin-right:5px;font-size:15px;font-weight:400}#twist-hints{margin-left:6px}
+.twist-tools{margin-left:0}#twist-hearts{margin-left:auto}
+#twist-restart::before{content:"↻";margin-right:5px;font-size:16px;line-height:1}html body #twist-restart{min-height:40px;padding:0 12px;background:var(--surface);font-size:14px;font-weight:700}
+@media (width<=650px){html body #twist-restart#twist-restart{width:40px;padding:0!important;font-size:0!important}#twist-restart::before{margin:0;font-size:18px}}

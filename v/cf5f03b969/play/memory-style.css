@@ -217,3 +217,4 @@ html[data-play-focus] .memory-shell .game-bar .bar-chip{display:none!important}
 .story-switch{text-align:left;cursor:pointer;align-items:flex-start;gap:10px;margin-top:12px;display:flex}.story-switch input{accent-color:var(--accent);flex:none;width:18px;height:18px;margin-top:2px}.story-switch strong{font-size:13px;display:block}.story-switch small{color:var(--muted);font-size:12px;line-height:1.5}
 .stage-tag[hidden]{display:none}
 @media (width<=650px){html[data-play-focus] .stage-tag[hidden]{display:inline-block!important;visibility:hidden}.stage-tag:empty:before{content:"\a0"}}
+@media (width>=651px) and (height>520px){html:not([data-play-focus]) .adventure{border:1px solid var(--stroke);background:var(--surface);box-shadow:0 4px 0 var(--stroke);border-radius:22px;padding:18px}html:not([data-play-focus]) .adventure>.memory-card{max-width:none;border:0;border-radius:16px;box-shadow:none}}

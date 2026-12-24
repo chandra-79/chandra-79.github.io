@@ -28,9 +28,8 @@ body{position:relative}
 .word-shell .board-toolbar{grid-area:1/2;padding:8px 10px 4px 0}
 .word-shell #grid-summary{display:none}
 .word-shell .puzzle-tools{background:0 0;border:0;flex-wrap:nowrap;grid-area:1/1;justify-content:flex-start;gap:6px;padding:8px 0 4px 10px}
-.word-shell .puzzle-tools button{background:var(--surface-soft);border-radius:12px;gap:0;width:40px;height:40px;min-height:40px;padding:0;font-size:0}
-.word-shell .puzzle-tools button>span[aria-hidden]{font-size:18px}
-.word-shell .puzzle-tools #hint-count{width:18px;height:18px;font-size:11px;font-weight:800;position:absolute;top:-4px;right:-4px}
+.word-shell .puzzle-tools button{background:var(--surface-soft);border-radius:12px;gap:0;min-width:40px;height:40px;min-height:40px;padding:0}.word-shell .puzzle-tools button:not(#hint-button){font-size:0}.word-shell #hint-button{gap:5px;padding:0 10px;font-size:14px}
+.word-shell .puzzle-tools button:not(#hint-button)>span[aria-hidden]{font-size:18px}
 .word-shell :is(.board-frame,.active-clue,.puzzle-progress){grid-column:1/-1}
 .word-shell .board-frame{padding:4px 8px 10px}
 .word-shell .puzzle-progress{margin:0 12px;padding:8px 0 10px}
@@ -155,10 +154,10 @@ body{position:relative}
 .game-shell .game-heading{margin-bottom:4px}
 .game-shell .level-title{font-size:18px}
 }
-@media (hover:none) and (pointer:coarse){.game-shell .game-panel{grid-template-columns:minmax(0,1fr) auto;align-items:center;display:grid}
+@media (hover:none) and (pointer:coarse){.game-shell .game-panel{grid-template-columns:auto minmax(0,1fr);align-items:center;display:grid}
 .game-shell .game-panel>*{grid-column:1/-1}
-.game-shell .game-panel>.board-hud{grid-area:1/1}
-.game-shell .game-panel>.board-view-controls{background:0 0;border:0;grid-area:1/2;margin:0;padding:0 12px 0 0}
+.game-shell .game-panel>.board-hud{grid-area:1/2;justify-content:flex-end;gap:10px}.game-shell .board-hud .hearts{order:-1;position:static;transform:none;margin:0}
+.game-shell .game-panel>.board-view-controls{background:0 0;border:0;grid-area:1/1;margin:0;padding:0 0 0 12px}
 :is(.game-card,.home-cta,.primary-button,.primary-action,.tool-button,.collection-nav a):active{transition:transform 80ms;transform:scale(.97)}
 }
 @media (hover:none) and (pointer:coarse) and (width<=400px){.game-shell #board-zoom-level{display:none}
@@ -196,8 +195,7 @@ body{position:relative}
 .board-view-controls .hint-top,.board-view-controls .lanes-button{align-items:center;gap:5px}
 .board-view-controls .lanes-button{display:inline-flex}
 .board-view-controls :is(.lanes-button,.hint-top) [data-icon] svg{fill:none;stroke:currentColor;stroke-width:2px;stroke-linecap:round;stroke-linejoin:round;width:16px;height:16px}
-@media (hover:none) and (pointer:coarse){.game-shell .hint-top{background:var(--citrus);color:var(--citrus-ink);border-color:#0000;font-weight:800;display:inline-flex}
-.game-shell .hint-top .tool-count{background:var(--citrus-ink);min-width:18px;color:var(--citrus);text-align:center;border-radius:9px;padding:0 5px;font-size:11px;line-height:18px}
+@media (hover:none) and (pointer:coarse){.game-shell .hint-top{order:-1;font-weight:800;display:inline-flex}
 .game-shell .tools #hint-button{display:none}
 .game-shell #board .arrow-label{display:none!important}
 .game-shell .game-panel>.board-view-controls{gap:6px}
@@ -529,7 +527,6 @@ html body>.collection-header .collection-nav{gap:3px!important}
 html body>.collection-header .collection-nav :is(.nav-group>summary,.nav-link){padding-inline:0!important;gap:2px!important}
 html body>.collection-header .nav-group>summary::after{width:6px;height:6px;margin-left:0}
 }
-.word-shell .puzzle-tools .hint-button{background:var(--citrus);color:var(--citrus-ink)}
 @media(max-width:900px) and (max-height:700px){html[data-play-focus] .uni-card:has(#quiz-live:not([hidden]))>.uni-top,html[data-play-focus] .uni-card:has(#quiz-live:not([hidden]))>.focus-mode-picker,html[data-play-focus] .uni-card:has(#quiz-live:not([hidden]))>.mode-tabs{display:none!important}html[data-play-focus] .uni-card:has(#quiz-live:not([hidden])) .prompt{min-height:60px!important}html[data-play-focus] .uni-card:has(#quiz-live:not([hidden])) .prompt-emoji{font-size:56px!important}html[data-play-focus] .uni-card:has(#quiz-live:not([hidden])) .prompt-flag .flag-box svg{height:56px!important}html[data-play-focus] .uni-card:has(#quiz-live:not([hidden])) .prompt-code .opt-code{font-size:14px!important;overflow-wrap:anywhere}}
 @media(max-width:650px) and (max-height:700px) and (orientation:portrait){
 html[data-play-focus] .uni-card #quiz-live:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px}

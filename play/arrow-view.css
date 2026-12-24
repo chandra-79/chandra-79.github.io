@@ -41,11 +41,11 @@
 @media (width>=1000px) and (height>=600px){body .game-shell .game-panel{padding-bottom:12px;grid-template:"hud hud""board tools""board controls"minmax(0,1fr)"keys keys"/minmax(0,1fr) 176px!important;column-gap:16px!important}
 body .game-shell .game-panel>.board-hud{grid-area:hud;align-items:center;gap:14px;padding:12px 18px 6px;display:flex}
 body .game-shell .game-panel>.board-hud .timer{margin-left:0}
-body .game-shell .game-panel>.board-progress{background:0 0;border:0;grid-area:hud;place-self:center;width:min(44%,420px);margin:6px 0 0;padding:0}
+body .game-shell .game-panel>.board-progress{background:0 0;border:0;grid-area:hud;place-self:center;width:min(30%,420px);margin:6px 0 0;padding:0}
 body .game-shell .game-panel>.board-view{grid-area:board;padding:0 0 0 12px}
 body .game-shell .game-panel>.board-view-help{display:none}
-body .game-shell .game-panel>.tools{flex-direction:column;grid-area:tools;gap:6px;margin:8px 18px 0 0!important;display:flex!important}
-body .game-shell .game-panel>.tools .tool-button{border:1px solid var(--stroke);background:var(--surface);border-radius:12px;justify-content:flex-start;width:100%;min-height:44px;padding:0 12px}
+body .game-shell .game-panel>.tools{grid-area:hud;justify-self:start;gap:6px;margin:10px 0 0 18px!important;padding:0;z-index:1;display:flex!important}
+body .game-shell .game-panel>.tools .tool-button{border:1px solid var(--stroke);background:var(--surface);border-radius:12px;min-height:40px;padding:0 12px}
 body .game-shell .game-panel>.board-view-controls{border-top:1px dashed var(--stroke);flex-direction:column;grid-area:controls;align-items:stretch;gap:6px;margin:12px 18px 0 0;padding:12px 0 0;display:flex}
 body .game-shell .game-panel>.board-view-controls .board-zoom-controls{justify-content:space-between;margin:0}
 body .game-shell .game-panel>.board-view-controls>button{justify-content:flex-start}
@@ -62,10 +62,9 @@ body .game-shell .game-panel>.keyboard-panel #fire-button{min-height:36px}
 body .game-shell .game-panel>.keyboard-panel .selection-status{flex:200px;margin:0;font-size:13px}
 body .game-shell .game-panel>.keyboard-panel .keyboard-help{gap:10px;margin:0;font-size:12px;display:flex}
 }
-@media (width>=1000px) and (height>=600px){body .game-shell .game-panel>.board-hud{justify-content:flex-start}
-body .game-shell .game-panel>.board-hud .hearts{margin:0;position:static;transform:none}
-body .game-shell .game-panel>.board-hud .timer{margin-left:auto}
-body .game-shell .game-panel{grid-template:"hud hud""board tools""board controls""board keys"minmax(0,1fr)/minmax(0,1fr) 196px!important}
+@media (width>=1000px) and (height>=600px){body .game-shell .game-panel>.board-hud{justify-content:flex-end;min-height:58px}
+body .game-shell .game-panel>.board-hud .hearts{order:-1;margin:0;position:static;transform:none}
+body .game-shell .game-panel{grid-template:"hud hud""board controls""board keys"minmax(0,1fr)/minmax(0,1fr) 196px!important}
 body .game-shell .game-panel>.keyboard-panel{flex-flow:column;align-self:start;align-items:stretch;gap:6px;padding:10px;margin:12px 18px 0 0!important}
 body .game-shell .game-panel>.keyboard-panel .keyboard-heading{font-size:13px}
 body .game-shell .game-panel>.keyboard-panel .arrow-command{flex-direction:column;align-items:stretch;gap:4px}
@@ -76,12 +75,8 @@ body .game-shell .game-panel>.keyboard-panel .keyboard-help{display:none}
 body .game-shell .board-view .board-wrap{height:max(320px, calc(var(--room) - 70px))!important}
 body .game-shell .game-heading{margin-bottom:6px}
 }
-@media (width>=1000px) and (height>=600px) and (height<=860px){body .game-shell .game-panel>.tools .tool-button{min-height:38px}
-body .game-shell .game-panel>.board-view-controls>button{min-height:32px}
+@media (width>=1000px) and (height>=600px) and (height<=860px){body .game-shell .game-panel>.board-view-controls>button{min-height:32px}
 body .game-shell .game-panel>.board-view-controls{gap:4px;margin-top:8px;padding-top:8px}
-body .game-shell .game-panel>.tools{grid-template-columns:1fr 1fr;display:grid!important}
-body .game-shell .game-panel>.tools .hint-tool{grid-column:1/-1}
-body .game-shell .game-panel>.tools .tool-button{padding:0 8px;font-size:13px}
 body .game-shell .game-panel>.board-view-controls{grid-template-columns:1fr 1fr;display:grid}
 body .game-shell .game-panel>.board-view-controls .board-zoom-controls,body .game-shell .game-panel>.board-view-controls #board-maximize{grid-column:1/-1}
 body .game-shell .game-panel>.board-view-controls>button{justify-content:center;padding:4px 6px}
@@ -102,8 +97,8 @@ html[data-play-focus] .play-layout .level-title{font-size:clamp(18px,5.4vw,22px)
 @media(width<=650px){
 html[data-play-focus] .play-layout[data-big] .game-panel{position:relative!important}
 html[data-play-focus] .play-layout[data-big] :is(.board-hud,.board-view-controls){position:absolute!important;top:6px!important;z-index:4!important;margin:0!important;padding:0!important;min-height:0!important;width:max-content!important;flex-wrap:nowrap!important}
-html[data-play-focus] .play-layout[data-big] .board-hud{left:8px!important}
-html[data-play-focus] .play-layout[data-big] .board-view-controls{right:8px!important}
+html[data-play-focus] .play-layout[data-big] .board-hud{right:8px!important}
+html[data-play-focus] .play-layout[data-big] .board-view-controls{left:8px!important}
 html[data-play-focus] .play-layout[data-big] .game-heading{min-height:0!important;height:36px!important;padding-block:0!important}
 html[data-play-focus] .play-layout[data-big] #game-message{display:none!important}
 }
@@ -120,7 +115,6 @@ html:is([data-immersive],[data-focused]) .play-layout[data-big] :is(.board-hud,.
 @media(width<=650px){
 html body #hearts .heart:not(:first-child){display:none}
 html body #hearts::after{content:attr(data-lives);font-weight:800;margin-left:3px}
-html body .hint-top .tool-word{display:none}
 html body .board-view-controls .view-more{display:inline-flex;min-height:44px;align-items:center;justify-content:center;padding:0 12px}
 html body .board-view-controls:not([data-view-open]) :is(.board-zoom-controls,#lanes-button,#grid-button,#board-labels-button,#board-maximize){display:none!important}
 html body .board-view-controls[data-view-open]{flex-wrap:wrap}
@@ -129,3 +123,4 @@ html:is([data-immersive],[data-focused])[data-play-focus] body>.collection-heade
 html:is([data-immersive],[data-focused])[data-play-focus] body>.collection-header .skip-link{visibility:visible!important}
 html[data-play-focus] .game-shell .board-hud .hearts{position:static!important;transform:none!important;margin:0!important}
 .game-shell #board-maximize#board-maximize{display:none!important}
+body .game-shell :is(#hint-top,#hint-button){font-size:14px!important}body .game-shell .board-view-controls #hint-top{min-height:40px!important}
