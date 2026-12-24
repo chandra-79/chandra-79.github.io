@@ -73,18 +73,9 @@ html[data-kids="true"] [data-tip-link],html[data-app="true"] [data-tip-link]{dis
 .collection-nav>:is(a,button):focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
 .collection-page-heading{align-items:center;height:54px;display:flex}
 .collection-page-heading h1{letter-spacing:-.7px;margin:0;font-size:25px;font-weight:700;line-height:1.2}
-.collection-welcome{border:1px solid var(--stroke);background:var(--hero);border-radius:12px;justify-content:space-between;align-items:center;gap:12px;min-height:52px;margin:0 0 22px;padding:7px 9px 7px 16px;display:flex}
-.collection-welcome p{color:var(--muted);margin:0;font-size:12px;line-height:1.5}
-.collection-welcome strong{color:var(--ink);font-weight:700}
-.collection-welcome button{width:36px;height:36px;color:var(--muted);border-radius:9px;flex:0 0 36px;font-size:24px;line-height:1}
-.collection-welcome button:hover{background:var(--surface);color:var(--ink)}
-html[data-welcome-hidden=true] .collection-welcome{display:none}
 @media (width<=650px){.collection-header,.collection-nav,main:is(.word-shell,.game-shell,.memory-shell){padding-left:16px;padding-right:16px}
 .collection-page-heading{height:50px}
 .collection-page-heading h1{font-size:22px}
-.collection-welcome{margin-bottom:18px;padding-left:12px}
-.collection-welcome p{font-size:12px}
-.collection-welcome strong{display:block}
 }
 @media (width<=359px){.header-label{clip:rect(0 0 0 0);white-space:nowrap;width:1px;height:1px;position:absolute;overflow:hidden}
 .header-button,.collection-menu>summary{width:40px;padding:0}
@@ -151,7 +142,6 @@ html[data-welcome-hidden=true] .collection-welcome{display:none}
 :root:has([data-nav][aria-current]:not([data-nav=blog])):not([data-look=contrast]){--accent:var(--gl);--accent-soft:var(--gls);--hero-accent:var(--gl)}
 [data-appearance=dark]:has([data-nav][aria-current]:not([data-nav=blog])):not([data-look=contrast]){--gl:var(--gd);--gls:var(--gds)}
 html:is([data-immersive],[data-focused])[data-play-focus]:root:has([data-nav][aria-current]:not([data-nav=blog])) body .game-bar{box-shadow:0 3px 0 var(--game)!important}
-html:root:has([data-nav][aria-current]:not([data-nav=blog])) body>footer{border-top:3px solid var(--game)!important}
 .collection-nav img.nav-icon.nav-tile{background:none!important;box-shadow:none!important;border-radius:9px;flex:0 0 32px;width:32px;height:32px;padding:0;filter:drop-shadow(0 2px 3px var(--shadow));transition:transform .2s cubic-bezier(.34,1.56,.64,1)}
 @media (hover:hover){.collection-nav :is(a,button):hover>img.nav-tile{transform:scale(1.12) rotate(-4deg)}}
 :root[data-motion=calm] .collection-nav img.nav-tile{transition:none}

@@ -1,13 +1,19 @@
-body:has(>.collection-header) footer{display:grid;grid-template:"brand links copy" "note note note"/minmax(0,1fr) auto auto;align-items:center;gap:8px 24px;font-size:13.5px;line-height:1.5;color:var(--muted)}
+body:has(>.collection-header)>footer{--side:color-mix(in srgb,var(--surface),#6b3a10 26%);--rim:#ffffffd9;display:grid;grid-template:"brand more" "line line" "links copy" "end end" "note note"/1fr auto;align-items:center;gap:0 24px;font-size:13px;line-height:1.5;color:var(--muted)}
+:root[data-appearance=dark] body>footer{--side:#000;--rim:#ffffff1f}
+footer:before{content:"";grid-area:line;border-top:1px solid var(--stroke);margin:14px 0 4px}
 footer>.footer-motto{grid-area:brand;display:flex;gap:10px;justify-self:start}
-footer>.footer-motto img{height:28px;width:auto}
-footer>.legal-links{grid-area:links;justify-content:flex-end!important;gap:0 6px;margin:-7px 0}
-footer>.legal-links a{text-decoration:none;color:var(--ink)}footer>.legal-links a:is(:hover,:focus-visible){color:var(--accent);text-decoration:underline}footer [aria-current=page]{font-weight:700}
+footer>.footer-motto img{height:28px;width:auto;filter:drop-shadow(0 3px 2px var(--relief-edge))}
+footer>.footer-more{grid-area:more;display:flex;flex-wrap:wrap;gap:10px;margin:0}
+footer>.footer-more>*{display:flex;flex:auto;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:0;border-radius:14px;font:inherit;color:var(--ink);text-decoration:none;cursor:pointer;background:linear-gradient(color-mix(in srgb,var(--surface-soft),#fff 12%),var(--surface-soft))!important;box-shadow:inset 0 1px 0 var(--rim),0 3px 0 var(--side),0 6px 12px var(--relief-edge)!important}
+footer>.footer-more>:active{translate:0 3px;box-shadow:inset 0 2px 4px var(--relief-edge)!important}
+footer>.legal-links{grid-area:links;justify-content:flex-start!important;gap:0 6px;margin:0 -8px}
+footer>.legal-links a{text-decoration:none;color:var(--ink)}footer a:is(:hover,:focus-visible){color:var(--accent)!important;text-decoration:underline!important}footer [aria-current=page]{font-weight:700}
 footer>.footer-note{grid-area:note}footer>.footer-note>*{font:inherit;color:var(--danger);padding:0;margin:0;background:none;border:0;min-height:0}
-footer>small{grid-area:copy;font-size:13px}
+footer>small{grid-area:copy;justify-self:end;font-size:13px}
 footer>small img{vertical-align:-5px;margin-right:4px}
-footer>small a{color:inherit;text-decoration:none;font:italic 1.2em/1 "Apple Chancery","Lucida Calligraphy","Monotype Corsiva","URW Chancery L",serif;white-space:nowrap}footer>small a:is(:hover,:focus-visible){color:var(--accent);text-decoration:underline}
-@media(width<=820px){body:has(>.collection-header) footer{grid-template:"brand copy" "links links" "note note"/1fr auto;gap:8px 12px;font-size:13px}footer>.footer-motto img{height:24px}footer .legal-links [href$=blog\.html]{display:none}footer>.legal-links{justify-content:flex-start;gap:0;margin:-4px -6px}footer>.legal-links a{padding-inline:6px}footer>small{font-size:12px}}
+footer>small a{color:inherit;text-decoration:none;font:italic 1.2em/1 "Apple Chancery","Lucida Calligraphy","Monotype Corsiva","URW Chancery L",serif;white-space:nowrap}
+footer>.footer-copy{grid-area:end;margin:4px 0 0}
+@media(width<=820px){body:has(>.collection-header)>footer{grid-template:"brand" "more" "line" "links" "copy" "end" "note"/1fr}footer>.footer-more{gap:8px;margin-top:14px}footer>.footer-more>*{padding:0 6px}footer>.legal-links{gap:0;margin:0 -4px}footer>.legal-links a{padding-inline:4px}footer>small{justify-self:start}}
 .collection-header .skip-link{position:absolute;z-index:6;left:8px;top:-99px;padding:8px 14px;border-radius:10px;background:var(--ink);color:var(--paper);font-weight:700}
 .collection-header .skip-link:focus{top:8px}
 @media(width<=650px)and (pointer:coarse){html body>.collection-header :is(.nav-group>summary,.nav-link,.header-button,.collection-menu>summary){min-height:44px;min-width:44px}html body :is(.drawer-button,.secondary-button,.circle-button,.level-picker,.section-chips button,.assist-open,.lives-how,.daily-route>summary){min-height:44px}.circle-button{min-width:44px}}

@@ -63,6 +63,8 @@ a{color:inherit}
 .tw-arrow{cursor:pointer;outline:none}
 .tw-hit{fill:none;stroke:#0000;stroke-width:26px;stroke-linecap:round;stroke-linejoin:round}
 .tw-ink{fill:none;stroke-width:5px;stroke-linecap:round;stroke-linejoin:round}
+.picture .tw-ink{stroke-width:8px}
+.picture .tw-lane:not(.hinted,.used){opacity:.1}
 .tw-head{stroke-width:2px;stroke-linejoin:round}
 .tw-arrow.double .tw-ink{stroke-dasharray:none}
 .tw-arrow:focus-visible .tw-ink{stroke-width:7px}

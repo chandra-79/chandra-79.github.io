@@ -28,8 +28,8 @@ h1 em{color:var(--accent);font-style:normal}
 .theme-button{text-align:left;color:var(--muted);border:1px solid #0000;border-radius:12px;align-items:center;gap:10px;width:100%;min-height:48px;padding:12px 10px;font-size:12px;font-weight:650;display:flex}
 .theme-button:hover{color:var(--muted);background:var(--surface-soft)}
 .theme-button.active{color:var(--accent);background:var(--accent-soft);border-color:var(--stroke)}
-:is(.theme-emoji,.theme-icon){text-align:center;flex:0 0 25px;width:25px;font-size:19px;line-height:1}
-:is(.theme-name,.theme-copy){flex:1;line-height:1.4}
+.theme-icon{text-align:center;flex:0 0 25px;width:25px;font-size:19px;line-height:1}
+.theme-copy{flex:1;line-height:1.4}
 .theme-arrow{color:var(--muted);opacity:0;font-size:16px}
 .theme-button.active .theme-arrow{opacity:1}
 .little-wins{background:var(--surface-soft);border:1px solid var(--stroke);border-radius:16px;grid-template-columns:33px 1fr;align-items:center;gap:9px;margin-top:26px;padding:18px 15px 15px;display:grid}
@@ -119,12 +119,12 @@ h1 em{color:var(--accent);font-style:normal}
 .direction-note>span{color:var(--muted);white-space:nowrap;font-size:15px}
 .clue-group+.clue-group{margin-top:16px}
 .clue-group h3{color:var(--muted);text-transform:uppercase;letter-spacing:1.3px;margin:1px 0 9px;font-size:12px}
-:is(.clue-item,.clue-button){text-align:left;color:var(--muted);border-radius:8px;align-items:flex-start;gap:8px;width:100%;margin:1px 0;padding:9px 7px;font-size:12px;line-height:1.6;display:flex}
-:is(.clue-item,.clue-button):hover{background:var(--surface-soft)}
-:is(.clue-item,.clue-button).active{color:var(--accent);background:var(--accent-soft)}
+.clue-button{text-align:left;color:var(--muted);border-radius:8px;align-items:flex-start;gap:8px;width:100%;margin:1px 0;padding:9px 7px;font-size:12px;line-height:1.6;display:flex}
+.clue-button:hover{background:var(--surface-soft)}
+.clue-button.active{color:var(--accent);background:var(--accent-soft)}
 .clue-number{color:var(--muted);min-width:15px;padding-top:1px;font-size:12px;font-weight:800}
 .clue-text{flex:1}
-:is(.clue-item,.clue-button).solved,:is(.clue-item,.clue-button).solved .clue-number{color:#398367}
+.clue-button.solved,.clue-button.solved .clue-number{color:#398367}
 .theme-note{background:#fff3cc;border:1px solid #f0e2b1;border-radius:18px;padding:21px 20px;position:relative;overflow:hidden}
 #theme-note-icon{color:#ecd385;font-size:43px;position:absolute;top:11px;right:16px;transform:rotate(10deg)}
 .theme-note .eyebrow{color:#9a813d;margin:3px 0 12px;font-size:11px;position:relative}
@@ -132,7 +132,6 @@ h1 em{color:var(--accent);font-style:normal}
 .theme-note p{color:#88723e;margin-bottom:16px;font-size:12px;line-height:1.8}
 .theme-note button{color:#84672d;background:#fffbec;border:1px solid #eddda5;border-radius:9px;justify-content:space-between;width:100%;padding:10px 12px;font-size:12px;font-weight:700;display:flex}
 .theme-note button:hover{background:#fff}
-.word-footer{color:var(--muted);border-top:1px solid var(--stroke);justify-content:space-between;align-items:center;gap:15px;margin-top:29px;padding:21px 0 27px;font-size:12px;line-height:1.6;display:flex}
 #dialog-content ul,#dialog-content ol{padding-left:20px}
 #dialog-content li{margin-bottom:9px}
 .dialog-actions{gap:9px;margin-top:23px;display:flex}
@@ -142,7 +141,7 @@ h1 em{color:var(--accent);font-style:normal}
 @media (width<=1120px){
 .collection-layout{grid-template-columns:165px minmax(0,1fr) 216px;gap:19px}
 .theme-button{gap:6px;padding:11px 8px;font-size:12px}
-:is(.theme-emoji,.theme-icon){font-size:17px}
+.theme-icon{font-size:17px}
 .word-list-card,.theme-note{padding:17px}
 .puzzle-heading h2{font-size:23px}
 .puzzle-stepper{gap:2px}
@@ -157,7 +156,7 @@ h1 em{color:var(--accent);font-style:normal}
 .theme-list{scrollbar-width:thin;scrollbar-color:var(--stroke) transparent;flex-direction:row;gap:6px;padding:3px 3px 7px;overflow-x:auto}
 .theme-button{white-space:nowrap;background:var(--surface-soft);flex:none;width:auto;min-height:42px;padding:10px 12px}
 .theme-arrow{display:none}
-:is(.theme-emoji,.theme-icon){flex-basis:20px;width:20px}
+.theme-icon{flex-basis:20px;width:20px}
 .little-wins{display:none}
 .words-sidebar{padding-top:82px}
 .welcome{padding:28px 0}
@@ -212,7 +211,7 @@ h1{letter-spacing:-1.3px;margin:9px 0 10px;font-size:31px;line-height:1.15}
 .word-item{letter-spacing:.8px;padding:10px;font-size:12px}
 .word-list:has(.clue-group){display:block}
 .clue-group h3{font-size:12px}
-:is(.clue-item,.clue-button){padding:10px 8px;font-size:12px}
+.clue-button{padding:10px 8px;font-size:12px}
 .clue-group+.clue-group{margin-top:19px}
 #word-list-subtitle{margin:9px 0 14px;font-size:12px}
 .direction-note{margin-top:15px;padding-top:13px;font-size:12px}
@@ -222,7 +221,6 @@ h1{letter-spacing:-1.3px;margin:9px 0 10px;font-size:31px;line-height:1.15}
 .theme-note .eyebrow{font-size:12px}
 #theme-note-icon{font-size:50px;top:9px;right:23px}
 .theme-note button{padding:11px 13px;font-size:12px}
-.word-footer{flex-direction:column;gap:6px;margin-top:22px;padding:19px 0 23px;font-size:12px}
 .completion{flex-wrap:wrap;gap:9px;padding:17px 15px}
 .completion h3{font-size:16px}
 .completion button{margin-left:38px}

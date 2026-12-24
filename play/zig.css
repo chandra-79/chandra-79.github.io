@@ -37,5 +37,5 @@ html[data-zig-pad] body{padding-bottom:var(--zig-pad)!important}
 .zig-sheet{position:fixed;inset:0;z-index:2147483000;cursor:help}
 [data-zig-mark]{outline:3px solid var(--accent)!important;outline-offset:2px}
 @media (height<=520px) and (orientation:landscape){.zig-panel{padding:4px 10px;gap:4px 10px}.zig-panel .zig-act{min-height:36px;padding:3px 12px}}
-@media (width<=650px){html[data-zig-foot] body>footer{padding-bottom:78px} html[data-zig-foot] body>footer a{scroll-margin-bottom:74px}}
+@media (width<=650px){html[data-zig-foot] body>footer{margin-bottom:78px!important} html[data-zig-foot] body>footer a{scroll-margin-bottom:74px}}
 @media print{[data-zig]{display:none!important}}

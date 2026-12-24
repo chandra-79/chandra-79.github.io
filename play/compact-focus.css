@@ -1,7 +1,7 @@
 html[data-play-focus]{--header-h:48px!important;--shell-pad:max(10px,var(--inline-safe))!important}
 @media(pointer:coarse){html[data-play-focus]{--tap:44px}}
 html[data-play-focus] .game-bar{height:38px!important;min-height:38px!important;box-shadow:0 3px 0 var(--relief-edge)!important;border-radius:12px!important;gap:4px!important;margin:0 0 8px!important;padding:0 8px!important}
-html[data-play-focus] .game-bar :is(.stat-chip,.bar-chip,.stat-pill,.bar-stats,.game-stats){display:none!important}
+html[data-play-focus] .game-bar :is(.bar-chip){display:none!important}
 html[data-play-focus] .game-bar h1{clip:auto!important;width:auto!important;height:auto!important;display:block!important;position:static!important}
 html[data-play-focus] .game-bar .drawer-button{height:var(--tap,32px)!important;min-height:var(--tap,32px)!important;padding:0 10px!important;font-size:12px!important}
 html[data-play-focus] :is(.ad-slot,main>footer,.collection-welcome){display:none!important}
@@ -24,7 +24,6 @@ html[data-play-focus] .word-shell .word-item .word-check{display:none!important}
 html[data-play-focus] .game-shell .game-heading{margin:0 0 6px!important}
 html[data-play-focus] .game-shell .board-hud{gap:6px!important;padding:6px!important}
 html[data-play-focus] .game-shell .board-progress{padding:6px!important}
-html[data-play-focus] .game-shell .game-footer{display:none!important}
 html[data-play-focus] .weave-card{border-radius:18px!important;padding:10px!important}
 html[data-play-focus] .weave-top{gap:6px!important;margin:0 0 6px!important}
 html[data-play-focus] .weave-top h2{margin:2px 0!important;font-size:18px!important}

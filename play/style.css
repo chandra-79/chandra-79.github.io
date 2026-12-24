@@ -69,8 +69,6 @@ h1 span{color:var(--accent)}
 .daily-overview-heading{justify-content:space-between;align-items:center;margin-bottom:17px;display:flex}
 .daily-overview-heading .eyebrow{color:var(--muted);margin-bottom:7px;font-size:11px}
 .daily-overview h2{letter-spacing:-.6px;margin:0;font-size:20px;font-weight:800}
-.section-icon{color:var(--accent);background:var(--accent-soft);border-radius:11px;place-items:center;width:34px;height:34px;display:grid;transform:rotate(10deg)}
-.section-icon svg{width:21px;height:21px}
 .daily-stats{grid-template-columns:repeat(2,1fr);gap:9px;display:grid}
 .daily-stats>div{border-radius:13px;min-width:0;padding:13px 14px 12px;position:relative}
 .daily-stats strong{letter-spacing:-1px;font-variant-numeric:tabular-nums;font-size:29px;font-weight:800;line-height:1.15;display:block}
@@ -85,10 +83,6 @@ h1 span{color:var(--accent)}
 .live-dot{width:4px;height:4px}
 #challenge-date{margin-left:auto;font-size:12px}
 .keyboard-panel{border:1px solid var(--stroke);background:#fff;border-radius:20px;padding:20px}
-.keyboard-heading{justify-content:space-between;align-items:center;gap:8px;margin-bottom:17px;display:flex}
-.keyboard-title{letter-spacing:-.3px;align-items:center;gap:8px;font-size:14px;font-weight:800;display:flex}
-.keyboard-title svg{color:var(--muted);width:19px;height:19px}
-.keyboard-badge{letter-spacing:1px;color:var(--muted);font-size:11px;font-weight:800}
 .arrow-command{margin-top:15px}
 .arrow-command label{color:var(--muted);margin-bottom:7px;font-size:12px;font-weight:700;display:block}
 .command-entry{gap:7px;display:flex}
@@ -232,7 +226,6 @@ to{opacity:1}
 .heading-right{gap:4px}
 .level-title{font-size:22px}
 .difficulty{padding:7px;font-size:12px}
-.keyboard-badge{display:none}
 }
 @media (width<=760px){
 .daily-button{padding:11px}
@@ -267,8 +260,6 @@ h1{letter-spacing:-1.3px;font-size:31px}
 .daily-stats span:not(.stat-icon){margin-top:6px;font-size:12px}
 .stat-icon{display:none}
 .daily-footnote,#challenge-date{font-size:12px}
-.keyboard-title{font-size:16px}
-.keyboard-badge{font-size:11px}
 .arrow-command label{font-size:12px}
 .arrow-command input{padding:12px;font-size:16px}
 .arrow-command button{min-width:85px}

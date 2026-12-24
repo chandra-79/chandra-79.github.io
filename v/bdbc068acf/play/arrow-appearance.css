@@ -1,10 +1,10 @@
 .game-panel,.keyboard-panel,.board-progress,.tools,.keyboard-help,.daily-overview,.setting-row,.trophy-item,.backup-panel{border-color:var(--stroke)}
 .game-panel,.keyboard-panel,.modal{background:var(--surface);color:var(--ink)}
 .game-panel{box-shadow:0 8px 28px var(--shadow)}
-.daily-button,.new-day-button,.level-title [data-icon],.section-icon,.modal-symbol,.instruction>span{background:var(--accent-soft);color:var(--accent)}
+.daily-button,.new-day-button,.level-title [data-icon],.modal-symbol,.instruction>span{background:var(--accent-soft);color:var(--accent)}
 .daily-button:hover,.new-day-button:hover{background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
 .tool-divider{background:var(--stroke)}
-.icon-button,.timer,.timer svg,.muted,.board-label,.board-progress,.game-message,.eyebrow,.daily-overview-heading .eyebrow,.daily-footnote,.keyboard-badge,.arrow-command label,.selection-status,.keyboard-help,.modal p,.stats-row small,.theme-option small,.level-cell small,.trophy-item small,.daily-date,.backup-file,.backup-file input,.modal .backup-panel .backup-tip{color:var(--muted)}
+.icon-button,.timer,.timer svg,.muted,.board-label,.board-progress,.game-message,.eyebrow,.daily-overview-heading .eyebrow,.daily-footnote,.arrow-command label,.selection-status,.keyboard-help,.modal p,.stats-row small,.theme-option small,.level-cell small,.trophy-item small,.daily-date,.backup-file,.backup-file input,.modal .backup-panel .backup-tip{color:var(--muted)}
 .icon-button:hover,.tool-button:not(:disabled):hover,.secondary-button:hover{background:var(--accent-soft);color:var(--accent)}
 .difficulty{background:var(--mint-soft);color:var(--mint-ink)}
 .difficulty i,.daily-button i,.live-dot{background:var(--mint-ink)}
@@ -26,7 +26,6 @@
 .stat-points{background:var(--citrus);color:var(--citrus-ink)}
 .stat-points span:not(.stat-icon){color:var(--citrus-ink)}
 .stat-wins{background:var(--mint-soft);color:var(--mint-ink)}
-.keyboard-title svg{color:var(--accent)}
 .theme-option.active,.level-cell.current{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
 .arrow-command input::placeholder,.email-signup input::placeholder{color:var(--muted)}
 .arrow-command input[aria-invalid=true]{border-color:var(--danger)}
@@ -50,7 +49,7 @@
 .theme-border .arrow-inner{stroke:var(--surface)}
 .modal-root{background:#19161099}
 .modal{border-color:var(--stroke);box-shadow:0 25px 100px var(--shadow)}
-.modal .eyebrow,.stats-row strong,.theme-preview svg,.keyboard-instructions strong{color:var(--accent)}
+.modal .eyebrow,.stats-row strong,.theme-preview svg{color:var(--accent)}
 .theme-preview svg{stroke:var(--accent)}
 .theme-option{background:var(--surface-soft);border-color:var(--stroke)}
 .theme-option.active{background:var(--accent-soft);border-color:var(--accent)}

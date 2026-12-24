@@ -67,10 +67,10 @@ html body .word-shell .word-board.crossword-grid{background:transparent;box-shad
 .word-item.found .word-check{background:var(--mint-soft);border-color:var(--mint-ink)}
 .direction-note,.direction-note>span{border-color:var(--stroke);color:var(--muted)}
 .clue-group h3,.clue-number{color:var(--accent)}
-:is(.clue-item,.clue-button){color:var(--muted)}
-:is(.clue-item,.clue-button):hover{background:var(--surface-soft)}
-:is(.clue-item,.clue-button).active{background:var(--accent-soft);color:var(--accent)}
-:is(.clue-item,.clue-button).solved,:is(.clue-item,.clue-button).solved .clue-number{color:var(--mint-ink)}
+.clue-button{color:var(--muted)}
+.clue-button:hover{background:var(--surface-soft)}
+.clue-button.active{background:var(--accent-soft);color:var(--accent)}
+.clue-button.solved,.clue-button.solved .clue-number{color:var(--mint-ink)}
 .theme-note{background:var(--citrus);border-color:var(--citrus);border-radius:19px 19px 36px}
 .theme-note .eyebrow,.theme-note h3,.theme-note p{color:var(--citrus-ink)}
 .theme-note h3{letter-spacing:-.8px;max-width:170px;font-size:23px}
@@ -78,7 +78,6 @@ html body .word-shell .word-board.crossword-grid{background:transparent;box-shad
 #theme-note-icon{color:#90b63c;opacity:.6}
 .theme-note button{color:#344019;background:#f4ffd7;border-color:#b6d761}
 .theme-note button:hover{background:#fff}
-.word-footer{border-color:var(--stroke);color:var(--muted)}
 .secondary-button{background:var(--surface-soft);border-color:var(--stroke);color:var(--ink)}
 .secondary-button:hover{background:var(--accent-soft)}
 [data-appearance=dark] .letter-cell.found{background:color-mix(in srgb,var(--found-color,var(--mint-ink)) 90%,var(--surface));color:#1b1814}
