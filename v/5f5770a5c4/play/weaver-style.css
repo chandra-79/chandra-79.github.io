@@ -257,7 +257,9 @@ html body .type-hint{font-size:17px}
 }
 @media(width<=650px){html #weave-sky:not(:has(.cloud)),html[data-play-focus] #weave-sky:not(:has(.cloud)){min-height:min(474px,58vh)!important}}
 @media (width>=651px) and (height>520px){
-#weave-sky{--sky-t:clamp(0px, var(--room) - 472px, 240px);min-height:min(600px, max(360px, var(--room) - 112px));align-content:space-evenly;row-gap:calc(6px + var(--sky-t) * .083);padding:calc(12px + var(--sky-t) * .075) 22px}
+.weave-card>.weave-tools{margin:10px 0 0;min-height:44px;align-items:center}
+.weave-card>.sparks-meter{align-items:center;gap:10px;width:max-content;min-height:40px;margin:-42px 0 12px auto;padding:4px 14px}
+#weave-sky{--sky-t:clamp(0px, var(--room) - 422px, 240px);min-height:min(600px, max(360px, var(--room) - 62px));align-content:space-evenly;row-gap:calc(6px + var(--sky-t) * .083);padding:calc(12px + var(--sky-t) * .075) 22px}
 #weave-sky .cloud-face{min-height:calc(64px + var(--sky-t) * .175);padding:calc(12px + var(--sky-t) * .058) 24px calc(10px + var(--sky-t) * .058)}
 #weave-sky .word-cloud{padding:calc(16px + var(--sky-t) * .092) 30px calc(12px + var(--sky-t) * .075)}
 #weave-sky .word-cloud-body{gap:calc(3px + var(--sky-t) * .021)}
@@ -313,12 +315,12 @@ html[data-play-keyboard] .weave-keys{display:none}
 @media (width<=650px) and (orientation:portrait){
 html[data-cloud-keys][data-focused][data-play-focus] body .weave-top{display:none!important}
 html[data-cloud-keys][data-play-focus] body .weave-tools :is(#reveal-clue,#clear-guess){display:none!important}
-html[data-cloud-keys][data-play-focus] body .weave-tools{justify-content:flex-start!important;margin:6px 96px 0 0!important}
-html[data-cloud-keys][data-play-focus] body .sparks-meter{width:max-content;margin:-42px 0 0 auto!important;padding:0 4px!important;background:none!important;align-items:center;gap:6px;min-height:40px}
+html[data-cloud-keys][data-play-focus] body .weave-tools{justify-content:flex-start!important;margin:0 96px 0 0!important}
+html[data-cloud-keys][data-play-focus] body .sparks-meter{width:max-content;margin:-40px 0 8px auto!important;padding:0 4px!important;background:none!important;align-items:center;gap:6px;min-height:40px}
 html[data-cloud-keys][data-play-focus] body .sparks-meter span{clip:rect(0 0 0 0);white-space:nowrap;width:1px;height:1px;position:absolute;overflow:hidden}
 html[data-cloud-keys][data-play-focus] body .sparks-meter:before{content:"✦";color:var(--accent);font-size:16px}
 }
-@media (width<=650px) and (orientation:portrait) and (height<=660px){.weave-keys{gap:3px;margin-top:4px}.weave-keys .key-row{gap:3px}.weave-keys .key{min-height:38px}html[data-cloud-keys][data-play-focus]:not([data-play-keyboard]) body #weave-sky{padding-block:6px!important;gap:6px 10px!important}html[data-cloud-keys][data-play-focus] body .weave-tools{margin-top:4px!important}}
+@media (width<=650px) and (orientation:portrait) and (height<=660px){.weave-keys{gap:3px;margin-top:4px}.weave-keys .key-row{gap:3px}.weave-keys .key{min-height:38px}html[data-cloud-keys][data-play-focus]:not([data-play-keyboard]) body #weave-sky{padding-block:6px!important;gap:6px 10px!important}html[data-cloud-keys][data-play-focus] body .sparks-meter{margin-bottom:5px!important}}
 @media (max-height:520px) and (orientation:landscape) and (min-width:651px){
 html[data-play-focus][data-cloud-keys] body .weave-card{grid-template-columns:minmax(0,1fr) minmax(290px,46%)!important;grid-template-rows:auto auto auto minmax(0,1fr)!important;align-items:start!important;gap:6px 12px!important}
 html[data-play-focus][data-cloud-keys] body .weave-top{display:none!important}
@@ -330,13 +332,13 @@ html[data-play-focus][data-cloud-keys] body #weave-sky .cloud.slot-2{grid-area:3
 html[data-play-focus][data-cloud-keys] body #weave-sky .cloud.slot-3{grid-area:4/1!important}
 html[data-play-focus][data-cloud-keys] body #weave-sky .cloud.slot-4{grid-area:4/2!important}
 html[data-play-focus][data-cloud-keys] body #weave-sky .cloud-face{min-height:40px!important;padding:5px 8px!important}
-html[data-play-focus][data-cloud-keys] body .weave-keys{grid-area:2/2!important;width:100%!important;margin:0!important;gap:4px!important}
+html[data-play-focus][data-cloud-keys] body .weave-keys{grid-area:4/2!important;width:100%!important;margin:0!important;gap:4px!important}
 html[data-play-focus][data-cloud-keys] body .weave-keys .key-row{gap:3px!important}
 html[data-play-focus][data-cloud-keys] body .weave-keys .key{min-height:36px!important;font-size:14px!important}
-html[data-play-focus][data-cloud-keys] body .weave-card>.weave-message{grid-area:1/2!important;min-height:16px!important}
-html[data-play-focus][data-cloud-keys] body .weave-tools{grid-area:3/2!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}
+html[data-play-focus][data-cloud-keys] body .weave-card>.weave-message{grid-area:3/2!important;min-height:16px!important}
+html[data-play-focus][data-cloud-keys] body .weave-tools{grid-area:1/2!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}
 html[data-play-focus][data-cloud-keys] body .weave-tools button{padding:4px!important;font-size:11px!important;min-height:36px!important;line-height:1.15!important}
-html[data-play-focus][data-cloud-keys] body .sparks-meter{grid-area:4/2!important;padding:4px 10px!important;min-height:0!important}
+html[data-play-focus][data-cloud-keys] body .sparks-meter{grid-area:2/2!important;padding:4px 10px!important;min-height:0!important}
 }
 .cloud.open .cloud-front,.cloud:not(.open) .cloud-back{visibility:hidden}
 .cloud.open .cloud-face{transition:visibility 0s linear calc(var(--flip-delay,0s) + .1s)}
@@ -352,3 +354,6 @@ html[data-play-focus][data-cloud-keys] body .sparks-meter{grid-area:4/2!importan
 .word-cloud .weave-word{--slot-gap:7px}
 .word-cloud .weave-word.long{--slot-gap:2px}
 .word-cloud .slot{max-width:calc((100cqw - (var(--n) - 1) * var(--slot-gap)) / var(--n))}
+@media (width>=651px) and (width<=900px) and (height>520px){.weave-card>.sparks-meter span{clip:rect(0 0 0 0);white-space:nowrap;width:1px;height:1px;position:absolute;overflow:hidden}}
+@media (max-height:520px) and (orientation:landscape) and (max-width:650px){html[data-play-focus] body .weave-card{display:flex!important;flex-direction:column;align-items:stretch}
+html[data-play-focus] body .weave-top{order:-2}html[data-play-focus] body #weave-sky{order:-1}}
