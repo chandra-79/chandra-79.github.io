@@ -1,0 +1,41 @@
+[data-zig][hidden],[data-zig] [hidden]{display:none!important}
+html body .zig-button{--edge:6px;position:fixed;z-index:58;right:calc(var(--edge) + env(safe-area-inset-right,0px));bottom:calc(var(--edge) + var(--zig-lift,0px) + env(safe-area-inset-bottom,0px));box-sizing:border-box;display:grid;place-items:center;width:var(--zig-size,60px);height:var(--zig-size,60px);min-width:0;min-height:0;margin:0;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;cursor:pointer;touch-action:manipulation}
+html body .zig-button[data-side=left]{right:auto;left:calc(var(--edge) + env(safe-area-inset-left,0px))}
+.zig-button:focus-visible,.zig-panel :is(button,input):focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.zig-face{display:block;width:100%;height:100%}
+html body .zig-bee.zig-bee{display:block;width:100%;height:100%;margin:0;fill:currentColor;stroke:none;filter:none;overflow:visible}
+.zig-bee .look{transform:translate(calc(var(--zig-x,0)*2px),calc(var(--zig-y,0)*1.6px))}
+.zig-bee .lid{transform-origin:50px 52px}
+[data-blink] .zig-bee .lid{transform:scaleY(.1)}
+html[data-appearance=dark] body .zig-bee.zig-bee{filter:drop-shadow(0 0 .6px #f4ede0) drop-shadow(0 0 .6px #f4ede0)}
+.zig-dot{position:absolute;top:0;right:0;width:12px;height:12px;box-sizing:border-box;border:2px solid var(--surface);border-radius:50%;background:var(--accent)}
+html body .zig-button.in-more{position:relative;inset:auto;z-index:auto;flex:none;width:44px;height:44px;margin:0 8px 0 auto}
+[data-zig-dot]{position:relative}
+[data-zig-dot]:after{content:"";position:absolute;top:3px;right:3px;width:9px;height:9px;border-radius:50%;background:var(--accent)}
+html[data-zig-pad] body{padding-bottom:var(--zig-pad)!important}
+.zig-panel{position:fixed;z-index:58;right:calc(var(--zig-beside,72px) + env(safe-area-inset-right,0px));bottom:calc(8px + var(--zig-lift,0px) + env(safe-area-inset-bottom,0px));box-sizing:border-box;display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:start;width:min(340px,100vw - var(--zig-beside,72px) - 8px);max-height:min(340px,100dvh - 70px - var(--zig-lift,0px));overflow:auto;overscroll-behavior:contain;margin:0;padding:10px 12px;border:1px solid var(--stroke);border-radius:14px;background:var(--surface);box-shadow:0 6px 24px var(--shadow);color:var(--ink);font-size:15px;line-height:1.4;text-align:left}
+.zig-panel[data-side=left]{right:auto;left:calc(var(--zig-beside,72px) + env(safe-area-inset-left,0px))}
+.zig-line{margin:0;padding:5px 0;font-weight:600;text-wrap:pretty}
+.zig-panel .zig-close{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;color:var(--muted);font-size:20px;line-height:1}
+.zig-choices,.zig-extra{grid-column:1/-1}
+.zig-choices{display:flex;flex-wrap:wrap;gap:8px}
+.zig-panel .zig-act{box-sizing:border-box;width:auto;min-height:40px;margin:0;padding:6px 14px;border:1px solid var(--stroke);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.zig-panel .zig-choices[data-equal]{display:grid;grid-template-columns:1fr}
+.zig-panel .zig-act:is(.zig-first,[aria-pressed=true]){border-color:var(--accent);background:var(--accent-soft)}
+.zig-panel .zig-act:disabled{opacity:.7;cursor:default}
+.zig-steps,.zig-found{margin:0;padding:0;list-style:none}
+.zig-steps li{display:flex;align-items:center;gap:8px;padding:2px 0}
+.zig-steps li:before{content:"";box-sizing:border-box;flex:none;width:16px;height:16px;border:2px solid var(--accent);border-radius:50%}
+.zig-steps li.done:before{background:var(--accent)}
+.zig-ask{display:flex;align-items:center;gap:8px}
+.zig-ask label{flex:none;font-weight:800;font-size:14px}
+.zig-panel .zig-ask input{box-sizing:border-box;flex:1;min-width:0;min-height:40px;padding:6px 12px;border:1px solid var(--stroke);border-radius:12px;background:var(--surface-soft);color:var(--ink);font:inherit;font-size:16px}
+.zig-found li{display:grid;grid-template-columns:1fr auto;gap:0 12px;align-items:center;padding:8px 0;border-top:1px solid var(--stroke)}
+.zig-found li:first-child{margin-top:8px}
+.zig-found :is(strong,span){grid-column:1}
+.zig-found .zig-act{grid-column:2;grid-row:1/3}
+.zig-sheet{position:fixed;inset:0;z-index:2147483000;cursor:help}
+[data-zig-mark]{outline:3px solid var(--accent)!important;outline-offset:2px}
+@media (height<=520px) and (orientation:landscape){.zig-panel{padding:4px 10px;gap:4px 10px}.zig-panel .zig-act{min-height:36px;padding:3px 12px}}
+@media (width<=650px){html[data-zig-foot] body>footer{margin-bottom:78px!important} html[data-zig-foot] body>footer a{scroll-margin-bottom:74px}}
+@media print{[data-zig]{display:none!important}}

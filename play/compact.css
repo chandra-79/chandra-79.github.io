@@ -1,5 +1,4 @@
-@media (width<=650px),(height<=520px) and (orientation:landscape) and (width>=651px){.collection-header .brand .brand-wordmark{width:104px;height:32px}
-.collection-header .collection-menu>summary,.collection-header .header-button{height:38px}
+@media (width<=650px),(height<=520px) and (orientation:landscape) and (width>=651px){.collection-header .collection-menu>summary,.collection-header .header-button{height:38px}
 .collection-nav{margin-bottom:4px;padding-top:6px;padding-bottom:6px}
 .collection-nav>:is(a,button),body .collection-nav>:is(a,button){height:34px;padding:0 11px}
 .collection-page-heading{clip:rect(0 0 0 0);white-space:nowrap;width:1px;height:1px;position:absolute;overflow:hidden}
@@ -292,8 +291,7 @@ main.has-ad-rail>.ad-rail{grid-area:1/2/span 8;align-content:stretch;width:160px
 @media (height<=520px) and (orientation:landscape) and (width>=651px){.word-shell .word-board{max-width:max(160px,calc((var(--room) - 30px) * var(--cols,10)/ var(--rows,10)))}
 .cube-shell .cube-wrap{height:max(130px,calc(var(--room) - 90px));min-height:130px}
 }
-@media (height<=700px) and (height>=521px) and (width>=651px){.collection-header .brand .brand-wordmark{width:117px;height:36px}
-.collection-header .collection-menu>summary,.collection-header .header-button{height:38px}
+@media (height<=700px) and (height>=521px) and (width>=651px){.collection-header .collection-menu>summary,.collection-header .header-button{height:38px}
 .collection-nav{padding-top:6px;padding-bottom:6px}
 .collection-nav>:is(a,button),body .collection-nav>:is(a,button){height:34px}
 }
@@ -476,7 +474,6 @@ body .collection-header .collection-nav{gap:8px;margin-left:4px!important}
 .collection-header .collection-menu>summary,.collection-header .header-button{width:40px;gap:0!important;padding:0!important;font-size:0!important}
 .collection-header .header-label{clip:rect(0 0 0 0);white-space:nowrap;width:1px;height:1px;position:absolute;overflow:hidden}
 }
-@media (width>=761px) and (width<=1010px){.collection-header .brand .brand-wordmark{width:104px;height:32px}}
 @media (width>=651px) and (width<=760px){.collection-header .brand>span{display:none}
 }
 @media (width>=900px) and (width<=1279px){.collection-nav .nav-current{display:none}
