@@ -14,7 +14,6 @@ button:disabled{cursor:default}
 .round-tabs button{min-height:40px;color:var(--muted);border-radius:10px;padding:6px 8px;font-size:14px;font-weight:800}
 .round-tabs button[aria-pressed=true]{background:var(--surface);color:var(--accent);box-shadow:0 1px 0 var(--stroke)}
 .sum-board:focus{outline:none}
-.sum-board:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .sum-board{background:var(--hero);border-radius:20px;justify-items:center;gap:16px;padding:22px 16px;display:grid}
 .score-row{grid-template-columns:auto minmax(0,1fr) auto;align-items:end;gap:14px;width:min(100%,560px);display:grid}
 .pill-wrap{justify-items:center;gap:4px;display:grid}
@@ -36,6 +35,8 @@ button:disabled{cursor:default}
 .reveal[hidden]{display:none}
 .chain.empty{color:var(--muted);font-size:15px;font-weight:600}
 .ops{justify-content:center;gap:10px;display:flex}
+.ops-slot{justify-content:center;align-items:center;width:100%;display:grid}.ops-slot>*{grid-area:1/1}
+.cleared{flex-wrap:wrap;justify-content:center;align-content:center;align-items:baseline;gap:0 12px;height:0;min-height:100%;margin:0;color:var(--ink);font-size:16px;font-weight:800;white-space:nowrap;display:flex}.cleared[hidden]{display:none}.cleared strong{font:700 26px/1.2 var(--hf,var(--f0))}.cleared span{color:var(--accent)}
 .op{border:2px solid var(--stroke);background:var(--surface);width:52px;height:52px;color:var(--ink);border-radius:50%;font-size:26px;font-weight:800;line-height:1}
 .op[hidden],.ops[hidden]{display:none}
 .op[aria-pressed=true]{border-color:var(--accent);background:var(--accent);color:var(--paper)}
@@ -53,7 +54,7 @@ button:disabled{cursor:default}
 .tile.hinted{box-shadow:0 0 0 1px #ff8a3d,0 4px 0 var(--stroke);border-color:#ff8a3d;animation:.8s ease-in-out sum-nudge}
 @keyframes sum-nudge{50%{transform:translateY(-4px)}
 }
-.sum-tools{flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;display:flex}
+.sum-tools{flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;display:flex}.sum-tools [hidden]{display:none!important}
 .tool{border:1px solid var(--stroke);background:var(--surface-soft);border-radius:12px;min-height:44px;padding:8px 14px;font-size:14px;font-weight:700}
 .tool:disabled{opacity:.5}
 .tool-count{background:var(--accent);min-width:18px;color:var(--paper);text-align:center;border-radius:9px;margin-left:4px;padding:0 5px;font-size:11px;line-height:18px;display:inline-block}
@@ -61,7 +62,7 @@ button:disabled{cursor:default}
 .primary-button{background:var(--accent);color:var(--paper)}
 .primary-button:disabled{opacity:.5}
 .secondary-button{background:var(--surface);border:1px solid var(--stroke)}
-#sum-lock{margin-left:auto}
+:is(#sum-lock,#sum-go){margin-left:auto}
 #sum-lock.armed{background:var(--citrus);color:var(--citrus-ink)}
 .sum-message{min-height:22px;color:var(--ink);margin:10px 2px 0;font-size:15px}
 .sum-done{background:var(--mint-soft);border-radius:16px;margin-top:12px;padding:16px}
@@ -98,7 +99,7 @@ button:disabled{cursor:default}
 .sum-tools{flex-wrap:nowrap;gap:6px;margin-top:10px}
 .game-bar .chip-label{clip:rect(0 0 0 0);white-space:nowrap;width:1px;height:1px;position:absolute;overflow:hidden}
 .tool{padding:8px 10px}
-#sum-lock{flex:auto;padding:8px 10px}
+:is(#sum-lock,#sum-go){flex:auto;padding:8px 10px}
 }
 @media (height<=700px) and (width>=651px){.sum-card{padding:14px 18px}
 .sum-top h2{font-size:20px}
@@ -119,7 +120,7 @@ button:disabled{cursor:default}
 .sum-board{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-areas:"score tiles""chain tiles""ops tiles";align-items:center;gap:8px 18px;padding:10px 12px}
 .score-row{grid-area:score}
 .chain{grid-area:chain;font-size:17px}
-.ops{grid-area:ops}
+.ops-slot{grid-area:ops}
 .tiles{grid-area:tiles;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .tiles:empty{aspect-ratio:3.6;min-height:0}
 .tile{aspect-ratio:5/2;border-radius:14px;font-size:22px}

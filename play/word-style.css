@@ -308,3 +308,50 @@ html:not([data-letter-keys]) .word-shell .active-clue{box-sizing:border-box;min-
 #word-board[tabindex="-1"]:focus{outline:none}
 @media(width<=650px) and (max-height:600px){html[data-play-focus] body .word-shell :is(.board-toolbar,.puzzle-tools){padding-top:2px!important;padding-bottom:2px!important}html[data-play-focus] body .word-shell #puzzle-title{margin-top:0!important}html[data-play-focus] body .word-shell #game-message{margin-top:2px!important}html[data-play-focus] body .word-shell .collection-layout{gap:4px!important}}
 @media (width<=360px){.word-shell #hint-button{padding:0 8px;font-size:0!important}.word-shell #hint-button>span[aria-hidden]{font-size:15px}}
+html:root body .word-shell .word-board.word-board.search-grid{--ed:calc(var(--d) - 1px);--gp:6px;--bp:12px;--t:round(down,min(52px,(min(var(--play-w,960px),100vw - 40px) - 328px - 2*var(--bp) - (var(--cols) - 1)*var(--gp))/var(--cols),(100vh - var(--fit-top,80px) - 2*var(--bp) - 56px)/var(--rows) - var(--gp) - var(--ed)),1px);--th:var(--t);display:grid;grid-template:repeat(var(--rows),var(--th))/repeat(var(--cols),var(--t))!important;gap:calc(var(--gp) + var(--ed)) var(--gp)!important;box-sizing:border-box;width:max-content!important;max-width:none!important;height:auto!important;aspect-ratio:auto!important;margin:0!important;padding:var(--bp) var(--bp) calc(var(--bp) + var(--ed))!important;border:0;border-radius:18px;background:var(--tray);box-shadow:inset 0 0 0 1px var(--rim),inset 0 3px 6px var(--shade)}
+html:root body .word-board.word-board .letter-cell{--e:var(--side);--hl:var(--shine);aspect-ratio:auto;width:auto;height:auto;border-radius:10px!important;background:var(--face);color:var(--ink);font-size:calc(var(--t)*.44)!important;font-weight:750;line-height:1;box-shadow:inset 0 1px 0 var(--hl),0 var(--ed) 0 var(--e)!important;transition:background-color .16s,color .16s,box-shadow .16s,transform .16s}
+@media(hover:hover) and (pointer:fine){html:root body .word-board.word-board .letter-cell:not(.found,.selecting,.selected,.selection-start,.hinted):hover{background:color-mix(in srgb,var(--face) 92%,var(--ink))}}
+html:root body .word-board.word-board .letter-cell.found{--e:color-mix(in srgb,var(--found-color) 62%,#231f1a);--hl:#ffffff59;background:var(--found-color);color:#231f1a}
+html:root body .word-board.word-board .letter-cell:is(.selecting,.selected,.selection-start){--e:var(--lit-side);--hl:#ffffff59;background:var(--lit);color:var(--lit-ink);transform:translateY(1px);box-shadow:inset 0 1px 0 var(--hl),0 calc(var(--ed) - 1px) 0 var(--e)!important}
+html:root body .word-board.word-board .letter-cell.hinted{--e:#a87708;--hl:#ffffff80;background:#ffc53d;color:#3a2a00}
+html:root body .word-shell .word-list.word-list:not(:has(.clue-group)){display:block!important;padding:0!important}
+html:root body .word-shell .word-item.word-item{position:relative;display:block!important;width:max-content;min-height:0;margin:0;padding:0!important;border:0!important;background:none!important;color:var(--ink);font-size:17px!important;font-weight:700;line-height:44px;letter-spacing:.02em!important}
+html:root body .word-shell .word-item .word-check{display:none!important}
+html:root body .word-shell .word-item>span:first-child{text-decoration:none!important}
+html:root body .word-shell .word-item::after{content:"";position:absolute;left:-2px;right:-2px;top:calc(50% - 1px);height:2px;border-radius:1px;background:currentColor;transform:scaleX(0);transform-origin:0 50%;transition:transform .24s ease-out}
+html:root body .word-shell .word-item.found{color:var(--muted)}
+html:root body .word-shell .word-item.found::after{transform:none}
+html[data-stage]:root body .word-shell .collection-layout{display:grid!important;grid-template-columns:max-content minmax(0,1fr)!important;gap:32px!important;align-items:start}
+html[data-stage]:root body .word-shell:has(.crossword-grid) .collection-layout{grid-template-columns:minmax(0,1fr) 320px!important}
+html[data-wide-bar]:root body .word-shell :is(.board-toolbar,.puzzle-tools){display:none!important}
+html[data-stage]:root body .word-shell .puzzle-card{gap:0!important}
+html[data-stage]:root body .word-shell .board-frame{margin:0!important;padding:0!important}
+html[data-stage]:root body .word-list-heading{margin:0;padding:0;border:0}
+html[data-stage]:root body .words-sidebar .word-list-heading h2{margin:4px 0 0;font-size:26px;line-height:32px;font-weight:700}
+html[data-stage]:root body .word-list-heading h2::after{content:"";display:block;width:64px;height:10px;margin:8px 0 12px;background:var(--lit);-webkit-mask:var(--zigzag) 0 0/64px 10px no-repeat;mask:var(--zigzag) 0 0/64px 10px no-repeat}
+html:root body #word-list-subtitle{display:none}
+html[data-stage]:root body .word-shell .direction-note{margin:12px 0 0!important;padding:0!important;border:0;font-size:14px}
+html[data-stage]:root body .word-shell .word-item.word-item{line-height:clamp(32px,(100vh - 260px)/var(--n,8),48px)}
+html[data-stage]:root body .word-shell:has(.word-item:nth-child(11)) .word-list:not(:has(.clue-group)){display:grid!important;grid-template-columns:repeat(2,max-content);gap:0 24px}
+html[data-stage]:root body .word-shell:has(.word-item:nth-child(11)) .word-item.word-item{font-size:15px!important;line-height:36px}
+html:root body .word-shell .crossword-cell input{border:0!important;background:none!important;box-shadow:none!important}
+html:root body .word-shell .crossword-cell.crossword-cell{--e:var(--side);border-radius:9px!important;background:var(--face);background-clip:padding-box;box-shadow:inset 0 0 0 1px var(--rim),inset 0 calc(1px - var(--d)) 0 var(--e)!important;transition:background-color .16s,box-shadow .16s}
+html:root body .word-shell .crossword-cell.crossword-cell.active-word{--e:color-mix(in srgb,var(--accent) 45%,var(--side));background:color-mix(in srgb,var(--accent) 18%,var(--face));background-clip:padding-box}
+html:root body .word-shell .crossword-cell.crossword-cell:is(.active-cell,:focus-within){--e:#a87708;background:#ffc53d;background-clip:padding-box;color:#3a2a00}
+html:root body .word-shell .crossword-cell.crossword-cell:is(.active-cell,:focus-within) .cell-number{color:#3a2a00!important}
+html:root body .word-shell .crossword-cell.crossword-cell.correct:not(.active-cell){--e:color-mix(in srgb,var(--mint-ink) 55%,var(--side));background:color-mix(in srgb,var(--mint-ink) 24%,var(--face));background-clip:padding-box;color:var(--ink)}
+html:root body .word-shell .crossword-cell.crossword-cell.incorrect{--e:var(--danger)}
+html:root body .word-shell .active-clue.active-clue:not([hidden]){margin:0 0 20px!important;padding:12px 16px!important;border:0!important;border-radius:14px!important;background:var(--tray)!important;color:var(--ink)!important;box-shadow:inset 0 0 0 1px var(--rim),inset 0 2px 4px var(--shade)!important}
+html:root body .word-shell .clue-group .clue-button.clue-button{padding:8px 12px;border-radius:12px;color:var(--ink);font-size:15px;line-height:20px}
+html:root body .word-shell .clue-group .clue-button.clue-button.active{background:color-mix(in srgb,var(--accent) 16%,var(--surface));color:var(--ink)}
+html:root body .word-shell .clue-group h3{color:var(--muted)}
+@media (width<=650px){html:root body>main.word-shell.word-shell{padding-inline:16px!important}
+html:root body .word-shell .word-board.word-board.search-grid{--gp:4px;--bp:8px;--t:round(down,(100vw - 32px - 2*var(--bp) - (var(--cols) - 1)*var(--gp))/var(--cols),1px);--th:round(down,min(var(--t)*1.12,(var(--focus-board-height,999px) - 2*var(--bp))/var(--rows) - var(--gp) - var(--ed)),1px);margin:0 auto!important}
+html:root body .word-board.word-board .letter-cell{border-radius:8px!important;font-size:calc(var(--t)*.56)!important}
+html:root body .word-shell .board-frame.board-frame{margin:0!important;padding:0!important}
+html:root body .word-shell .word-list.word-list:not(:has(.clue-group)){display:grid!important;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:12px 8px;padding:0 8px!important}
+html:root body .word-shell .word-item.word-item{font-size:15px!important;line-height:24px}
+html:root body .word-shell .word-item:nth-child(3n+2){justify-self:center}html:root body .word-shell .word-item:nth-child(3n){justify-self:end}
+html:root body .word-shell .word-list-card{padding:0!important}}
+@media (width<=370px){html:root body .word-shell .word-board.word-board.search-grid{--gp:3px;--bp:6px}html:root body .word-shell .word-list.word-list:not(:has(.clue-group)){gap:10px 6px;padding:0!important}html:root body .word-shell .word-item.word-item{font-size:12px!important;letter-spacing:0!important}}
+@media (width<=370px){html:root body .word-shell .cross-keys.cross-keys{width:100%!important}html:root body .word-shell .cross-keys .key-row.key-row{gap:4px!important}html:root body .word-shell .cross-keys .key{min-width:24px}}

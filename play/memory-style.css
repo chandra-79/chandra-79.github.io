@@ -60,7 +60,7 @@ h1,h2,h3,p{margin:0}
 .trail-bead.next{border:2px solid var(--accent)}
 .game-actions{justify-content:center;align-items:center;gap:10px;min-height:62px;padding:7px 18px 17px;display:flex}
 .primary-action{background:var(--accent);min-height:45px;color:var(--paper);border-radius:14px;padding:12px 23px;font-size:15px;font-weight:800;transition:transform .15s;box-shadow:0 3px #0003}
-.primary-action>span{margin-left:17px}
+.game-actions #mm-next>span{margin-left:8px}.primary-action>span{margin-left:17px}
 .primary-action:hover{transform:translateY(-2px)}
 .secondary-action{border:1px solid var(--stroke);min-height:40px;color:var(--muted);border-radius:9px;padding:9px 12px;font-size:12px;font-weight:700}
 .secondary-action:hover{background:var(--surface-soft)}
@@ -216,3 +216,14 @@ html[data-play-focus] .memory-shell .game-bar .bar-chip{display:none!important}
 .stage-tag[hidden]{display:none}
 @media (width<=650px){html[data-play-focus] .stage-tag[hidden]{display:inline-block!important;visibility:hidden}.stage-tag:empty:before{content:"\a0"}}
 @media (width>=651px) and (height>520px){html:not([data-play-focus]) .adventure{border:1px solid var(--stroke);background:var(--surface);box-shadow:0 4px 0 var(--stroke);border-radius:22px;padding:18px}html:not([data-play-focus]) .adventure>.memory-card{max-width:none;border:0;border-radius:16px;box-shadow:none}}
+html:root:root body .memory-shell .game-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px!important;width:min(100% - 40px,524px);min-height:44px!important;margin:12px auto 20px!important;padding:0!important}
+html:root:root body .memory-shell .game-actions>button{display:inline-flex;justify-content:center;align-items:center;gap:8px;width:100%;margin:0;padding:0 8px!important;white-space:nowrap}
+html:root:root body .memory-shell .game-actions>:is(#mm-start,#mm-again){grid-column:1/-1;justify-self:center;width:auto;min-width:50%;padding-inline:24px!important}
+.game-actions>button>span{margin:0!important}.game-actions small{margin:0;font-size:13px}
+@media (width<=650px){html:root:root body .memory-shell .game-actions{width:calc(100% - 24px);margin:8px auto 12px!important}}
+@media (width<=650px) and (height>700px){html:root:root[data-play-focus] body .memory-shell #memory-board{width:100%!important;aspect-ratio:1.25!important}.memory-shell .buddy-glyph{font-size:44px}}
+@media (height<=520px) and (orientation:landscape){html:root:root body .memory-shell .game-actions{grid-template-columns:minmax(0,1fr);gap:12px!important;width:100%;margin:4px 0 8px!important}}
+.game-actions svg{flex:none}html:root:root:root body .memory-shell .game-actions>#mm-next{height:44px;min-height:44px!important}
+@media (width<=400px){.game-actions #mm-replay svg{display:none}}
+@media (width>650px) and (height>520px){html:root:root body .memory-shell .recall-trail{min-height:44px;padding:4px 16px}html:root:root body .memory-shell .game-actions{margin:8px auto 16px!important}}
+@media (height<=520px) and (orientation:landscape){html:root:root body .memory-shell .memory-message{margin:4px 0 0!important;padding-block:0!important;min-height:0!important}}
