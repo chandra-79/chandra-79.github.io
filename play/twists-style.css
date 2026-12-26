@@ -11,7 +11,7 @@ a{color:inherit}
 .twist-top{justify-content:space-between;align-items:flex-start;gap:12px;display:flex}
 .twist-kicker{letter-spacing:1.2px;color:var(--accent);font-size:12px;font-weight:800}
 .twist-top h2{letter-spacing:-.5px;margin:4px 0 0;font-size:24px}
-.twist-teach{background:var(--accent-soft);color:var(--ink);border-radius:14px;margin:12px 0 0;padding:10px 14px;font-size:15px;font-weight:600}
+.twist-teach{background:var(--surface-soft);color:var(--ink);border-radius:14px;margin:12px 0 0;padding:10px 14px;font-size:15px;font-weight:600}
 .twist-teach[hidden]{display:none}
 .twist-hud{flex-wrap:wrap;align-items:center;gap:8px 14px;margin:14px 0 8px;display:flex}
 .hearts{color:var(--coral);gap:4px;font-size:20px;display:inline-flex}

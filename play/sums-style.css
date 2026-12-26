@@ -50,7 +50,7 @@ button:disabled{cursor:default}
 @media (hover:hover){.tile:not(:disabled):hover{box-shadow:0 6px 0 var(--stroke);border-color:var(--accent);transform:translateY(-2px)}
 }
 .tile:not(:disabled):active{box-shadow:0 2px 0 var(--stroke);transform:translateY(2px)}
-.tile.hinted{box-shadow:0 0 0 4px #ff8a3d59, 0 4px 0 var(--stroke);border-color:#ff8a3d;animation:.8s ease-in-out 3 sum-nudge}
+.tile.hinted{box-shadow:0 0 0 1px #ff8a3d,0 4px 0 var(--stroke);border-color:#ff8a3d;animation:.8s ease-in-out sum-nudge}
 @keyframes sum-nudge{50%{transform:translateY(-4px)}
 }
 .sum-tools{flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;display:flex}

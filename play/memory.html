@@ -14,18 +14,18 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/play/icons/apple-touch-icon.png">
-  <script type="module" src="/v/623afc22a3/play/hub.js"></script>
-  <script src="/v/623afc22a3/play/appearance.js"></script>
-  <script type="module" src="/v/623afc22a3/play/settings-boot.js"></script>
-  <link rel="stylesheet" href="/v/623afc22a3/play/appearance.css">
-  <link rel="stylesheet" href="/v/623afc22a3/play/memory-style.css">
-  <link rel="stylesheet" href="/v/623afc22a3/play/collection-shell.css">
-  <link rel="stylesheet" href="/v/623afc22a3/play/level-end.css">
-  <link rel="stylesheet" href="/v/623afc22a3/play/desktop-read.css">
-  <link rel="stylesheet" href="/v/623afc22a3/play/compact-focus.css">
-  <link rel="stylesheet" href="/v/623afc22a3/play/compact.css">
-  <!--modulepreload--><link rel="modulepreload" href="/v/623afc22a3/play/ad-slots.js"><link rel="modulepreload" href="/v/623afc22a3/play/daily-journey.js"><link rel="modulepreload" href="/v/623afc22a3/play/fit.js"><link rel="modulepreload" href="/v/623afc22a3/play/fx.js"><link rel="modulepreload" href="/v/623afc22a3/play/game-frame.js"><link rel="modulepreload" href="/v/623afc22a3/play/howto-boot.js"><link rel="modulepreload" href="/v/623afc22a3/play/howto-store.js"><link rel="modulepreload" href="/v/623afc22a3/play/hub-core.js"><link rel="modulepreload" href="/v/623afc22a3/play/level-end.js"><link rel="modulepreload" href="/v/623afc22a3/play/library.js"><link rel="modulepreload" href="/v/623afc22a3/play/memory-engine.js"><link rel="modulepreload" href="/v/623afc22a3/play/memory-main.js"><link rel="modulepreload" href="/v/623afc22a3/play/play-assist.js"><link rel="modulepreload" href="/v/623afc22a3/play/progress.js"><!--/modulepreload-->
-  <script src="/v/623afc22a3/play/collection-shell.js"></script>
+  <script type="module" src="/v/2321ee2d83/play/hub.js"></script>
+  <script src="/v/2321ee2d83/play/appearance.js"></script>
+  <script type="module" src="/v/2321ee2d83/play/settings-boot.js"></script>
+  <link rel="stylesheet" href="/v/2321ee2d83/play/appearance.css">
+  <link rel="stylesheet" href="/v/2321ee2d83/play/memory-style.css">
+  <link rel="stylesheet" href="/v/2321ee2d83/play/collection-shell.css">
+  <link rel="stylesheet" href="/v/2321ee2d83/play/level-end.css">
+  <link rel="stylesheet" href="/v/2321ee2d83/play/desktop-read.css">
+  <link rel="stylesheet" href="/v/2321ee2d83/play/compact-focus.css">
+  <link rel="stylesheet" href="/v/2321ee2d83/play/compact.css">
+  <!--modulepreload--><link rel="modulepreload" href="/v/2321ee2d83/play/ad-slots.js"><link rel="modulepreload" href="/v/2321ee2d83/play/daily-journey.js"><link rel="modulepreload" href="/v/2321ee2d83/play/fit.js"><link rel="modulepreload" href="/v/2321ee2d83/play/fx.js"><link rel="modulepreload" href="/v/2321ee2d83/play/game-frame.js"><link rel="modulepreload" href="/v/2321ee2d83/play/howto-boot.js"><link rel="modulepreload" href="/v/2321ee2d83/play/howto-store.js"><link rel="modulepreload" href="/v/2321ee2d83/play/hub-core.js"><link rel="modulepreload" href="/v/2321ee2d83/play/level-end.js"><link rel="modulepreload" href="/v/2321ee2d83/play/library.js"><link rel="modulepreload" href="/v/2321ee2d83/play/memory-engine.js"><link rel="modulepreload" href="/v/2321ee2d83/play/memory-main.js"><link rel="modulepreload" href="/v/2321ee2d83/play/play-assist.js"><link rel="modulepreload" href="/v/2321ee2d83/play/progress.js"><!--/modulepreload-->
+  <script src="/v/2321ee2d83/play/collection-shell.js"></script>
   <!-- Ziggle sharing -->
   <meta property="og:title" content="Memory Mischief — free daily memory game | Ziggle">
   <meta property="og:description" content="A free daily memory game: remember the trail while little friends swap places. A few short rounds, three difficulties. Play in your browser, no sign-up.">
@@ -66,14 +66,14 @@
           <div class="game-actions"><button id="mm-start" class="primary-action">Let’s make mischief <span aria-hidden="true">→</span></button><button id="mm-replay" class="secondary-action" hidden>↻ Replay trail <small>−20 sparks</small></button><button id="mm-pause" class="secondary-action" hidden>Ⅱ Pause</button></div>
           <div class="game-bottom"><span id="keyboard-note">Tap a friend<span class="keys-note"> · or use keys 1–6</span></span><button id="mm-new" class="quiet-button">↻ New game</button></div>
         </div>
-        <p id="mm-message" class="memory-message" role="status" aria-live="polite">No lives to lose. Just little wins to find.</p>
+        <p id="mm-message" class="memory-message" role="status" aria-live="polite"></p>
       </section>
       <aside class="memory-sidebar frame-drawer" id="game-drawer" aria-label="Adventure options and progress"><div class="drawer-head"><h2 class="drawer-title" id="drawer-title">Modes</h2><button type="button" class="drawer-close" data-drawer-close aria-label="Close modes">×</button></div>
         <section class="choose-card"><h2>How mischievous?</h2><div data-closes-drawer id="mode-options" class="mode-options" role="group" aria-label="Memory difficulty">
           <button data-mode="cozy" data-tip="A gentle start, with room to remember." aria-description="A gentle start, with room to remember." aria-pressed="true" class="mode-option selected"><span class="mode-icon" aria-hidden="true">☁</span><span><strong>Cozy</strong><small>A gentle start. Room to remember.</small></span><span class="mode-radio" aria-hidden="true"></span></button>
           <button data-mode="curious" data-tip="Longer trails, with a rewind or two." aria-description="Longer trails, with a rewind or two." aria-pressed="false" class="mode-option"><span class="mode-icon" aria-hidden="true">✿</span><span><strong>Curious</strong><small>Longer trails. A rewind or two.</small></span><span class="mode-radio" aria-hidden="true"></span></button>
           <button data-mode="daring" data-tip="Quick flashes and extra plot twists. The hardest of the three." aria-description="Quick flashes and extra plot twists. The hardest of the three." aria-pressed="false" class="mode-option"><span class="mode-icon" aria-hidden="true">ϟ</span><span><strong>Daring</strong><small>Quick flashes. Extra plot twists.</small></span><span class="mode-radio" aria-hidden="true"></span></button>
-        </div><p class="mode-hint" id="mode-hint">Start anywhere. Curiosity has no age limit.</p><label class="story-switch" for="mm-story-switch"><input type="checkbox" id="mm-story-switch"><span><strong>Story helper</strong><small>Tells the trail as one little scene while you watch.</small></span></label></section>
+        </div><p class="mode-hint" id="mode-hint"></p><label class="story-switch" for="mm-story-switch"><input type="checkbox" id="mm-story-switch"><span><strong>Story helper</strong><small>Tells the trail as one little scene while you watch.</small></span></label></section>
         <section class="memory-stats"><div class="stat-pair"><p><strong id="mm-best">0</strong><span id="best-label">Cozy best of 500</span></p><p><strong id="mm-sessions">0</strong><span>adventures finished</span></p></div><div id="memory-badges" class="memory-badges"><span title="Finish an adventure" data-badge="first">✦ First spark</span><span title="Finish a round without mistakes or replays" data-badge="perfect">✿ Perfect trail</span><span title="Finish a reverse-order round" data-badge="reverse">↶ Plot twister</span></div></section>
       </aside>
     </div>
@@ -82,6 +82,6 @@
   </main>
   <footer class="memory-footer"><a class="footer-motto" href="/"><img src="/play/art/still/ziggle.webp" alt="" width="28" height="28"><img class="brand-wordmark" src="/play/wordmark.svg" alt="Ziggle" width="83" height="28"></a><p class="footer-more"><a href="mailto:info@ajnacs.com?subject=Ziggle%20feedback">Send feedback</a><a href="mailto:info@ajnacs.com?subject=Thank%20you%20for%20Ziggle">Say thanks</a><button type="button" data-share-page aria-live="polite">Share this page</button></p><span class="legal-links"><a href="/play/blog.html">Blog</a><a href="/about.html">About</a><a href="/about.html#credits">Credits</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/accessibility.html">Accessibility</a></span><small><a href="/about.html#maker"><img data-art="ajnacs" src="/play/art/still/ajnacs.svg" alt="" width="20" height="20">AjnaCS</a> · v1.1</small><span class="footer-note" hidden><span id="mm-save-status">Progress saves in this browser</span></span><p class="footer-copy">© 2026 Ajna Consulting Services. Work by others belongs to them, under its own license.</p></footer>
   <dialog id="memory-dialog" aria-labelledby="memory-help-title"><button id="mm-close-help" class="circle-button dialog-close" aria-label="Close how to play">×</button><span class="memory-eyebrow">A LITTLE PLAY. A LOT OF SPARK.</span><h2 id="memory-help-title">Meet the mischief.</h2><ol><li><strong>Watch.</strong> Remember the friends that light up, in order. A friend can appear more than once.</li><li><strong>Shuffle!</strong> The friends change places. Remember their faces, not just their spots.</li><li><strong>Recall.</strong> Tap the same friends in the same order. A <strong>Rewind</strong> round asks for the last one first!</li></ol><p><strong>Make it a story.</strong> As the friends light up, picture them in one little scene: the Beach, on its edge a Palm tree, just under it a Crab. A story is easier to keep than a list. Story helper (under More) tells it with you.</p><p>There’s no countdown when you answer. A wrong tap lets you try that step again. Replay the whole trail whenever you need it.</p><p>Each round starts at 100 sparks. Mistakes cost 9–20 sparks, depending on trail length; replays cost 20. An adventure has up to five rounds; the daily has three, four or five, the same for everyone that day. After any round you can keep going or finish there with the sparks you have. Scores measure this game, so compare your own best in the same mode.</p><p><strong>Play your way:</strong> tap, click, use the visible 1–6 keys, or Tab and Enter. Cozy has slower flashes and no reverse rounds. Sound is optional. New game lets you change modes.</p><button id="mm-help-done" class="primary-action">Got it. Let’s play →</button></dialog>
-  <script type="module" src="/v/623afc22a3/play/memory-main.js"></script>
+  <script type="module" src="/v/2321ee2d83/play/memory-main.js"></script>
 </body>
 </html>

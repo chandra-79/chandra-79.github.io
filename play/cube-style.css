@@ -56,13 +56,14 @@ a{color:inherit;text-decoration:none}
 .option:hover:not(:disabled){border-color:var(--accent)}
 .option.is-answer{border-color:var(--mint-ink);background:var(--mint-soft)}
 .option.is-answer:after{content:" ✓"}
-.option.is-wrong{border-color:var(--danger);background:var(--danger-soft);border-style:dashed}
+.option.is-wrong{border-color:var(--danger);background:var(--danger-soft)}
 .option.is-wrong:after{content:" ✗"}
 .feedback{min-height:22px;font-weight:700}
 .cube-card{background:var(--surface-soft);border-radius:20px;margin-top:4px;padding:10px}
 .cube-host{border-radius:16px;transition:box-shadow .2s}
-.cube-host.ok{box-shadow:0 0 0 4px var(--mint-ink)}
-.cube-host.no{box-shadow:0 0 0 4px var(--danger)}
+.cube-host.ok{box-shadow:0 0 0 3px var(--mint-ink)}
+.cube-host.no{box-shadow:0 0 0 3px var(--danger)}
+.cube-host:is(.ok,.no) .cube-wrap:focus-visible{outline-color:#0000}
 .cube-wrap{touch-action:none;user-select:none;cursor:grab;border-radius:16px;height:360px;position:relative;overflow:hidden}
 .cube-wrap:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .cube-scene{perspective:1000px;place-items:center;display:grid;position:absolute;inset:0}

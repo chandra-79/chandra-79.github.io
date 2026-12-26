@@ -44,7 +44,7 @@
 .week-card .week-tile.pop{animation:week-pop .45s ease-out}
 .week-card .week-form.shake{animation:week-shake .35s ease-in-out}
 @keyframes week-pop{0%{transform:scale(.6)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
-@keyframes week-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes week-shake{0%,100%{transform:translateX(0)}30%{transform:translateX(-4px)}70%{transform:translateX(2px)}}
 :root[data-motion=calm] .week-card .week-tile.pop,:root[data-motion=calm] .week-card .week-form.shake{animation:none}
 @media (prefers-reduced-motion:reduce){.week-card .week-tile.pop,.week-card .week-form.shake{animation:none}}
 @media (max-width:650px){.week-card{margin-bottom:24px;padding:16px 14px 14px}.week-card .week-slots{gap:6px}.week-card .week-entry input{font-size:22px;letter-spacing:.25em}.week-card .week-go{min-width:88px;padding:0 14px}}

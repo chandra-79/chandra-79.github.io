@@ -49,7 +49,7 @@ h1,h2,h3,p{margin:0}
 .memory-board.watching .buddy{opacity:.42}
 .memory-board.watching .buddy.lit,.buddy.lit{opacity:1;box-shadow:0 0 0 4px var(--surface), 0 0 0 7px var(--accent), 0 8px 0 var(--buddy-edge);z-index:2;transform:translateY(-5px)scale(1.035)}
 .buddy.correct{box-shadow:0 0 0 4px #41846b}
-.buddy.wrong{box-shadow:0 0 0 4px var(--danger);animation:.25s wiggle}
+.buddy.wrong{box-shadow:0 0 0 3px var(--danger)}
 .garden-doodle{color:var(--accent);opacity:.4;pointer-events:none;position:absolute}
 .doodle-one{font-size:33px;top:13px;left:4px;transform:rotate(-15deg)}
 .doodle-two{color:var(--coral);font-size:24px;bottom:9px;right:1px}
@@ -87,6 +87,7 @@ h1,h2,h3,p{margin:0}
 .mode-option small{color:var(--muted);margin-top:3px;font-size:12px;line-height:1.6;display:block}
 .mode-radio{border:1px solid var(--stroke);border-radius:50%;flex-shrink:0;width:13px;height:13px}
 .mode-option.selected .mode-radio{background:var(--accent);border:3px solid var(--accent-soft);outline:1px solid var(--accent)}
+.mode-hint:empty,.memory-eyebrow:empty{display:none}
 .mode-hint{text-align:center;color:var(--muted);margin-top:13px;font-size:12px;line-height:1.6}
 .daily-card{color:#584928;background:#f5edce;border:1px solid #ded1a1;border-radius:19px;padding:19px 21px}
 .daily-card-heading{align-items:center;gap:8px;display:flex}
@@ -132,9 +133,6 @@ h1,h2,h3,p{margin:0}
 [data-appearance=dark] .daily-card{color:#f6e8b8;background:#3c3526;border-color:#685a3b}
 [data-appearance=dark] .daily-card :is(p,.memory-eyebrow),[data-appearance=dark] .daily-card>span{color:#d3c295}
 [data-appearance=dark] .daily-card button{color:#f6e8b8;background:#51442b;border-color:#75613c}
-@keyframes wiggle{25%{transform:translate(-4px)}
-75%{transform:translate(4px)}
-}
 @media (width<=1100px){
 .memory-layout{grid-template-columns:minmax(0,1fr) 260px;gap:22px}
 .memory-shell{padding:0 25px}

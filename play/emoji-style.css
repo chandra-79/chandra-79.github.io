@@ -45,7 +45,7 @@ a{color:inherit;text-decoration:none}
 .options-emoji-text .opt-emoji{font-size:28px;line-height:1.2}
 .options-flag .flag-box svg{width:auto;max-width:100%;height:64px}
 .option.is-answer{border-color:var(--mint-ink);background:var(--mint-soft)}
-.option.is-wrong{border-color:var(--danger);background:var(--danger-soft);border-style:dashed}
+.option.is-wrong{border-color:var(--danger);background:var(--danger-soft)}
 .option:disabled:not(.is-answer):not(.is-wrong){opacity:.6}
 .opt-mark{color:var(--ink);font-size:12px;font-weight:800}
 .feedback{text-align:center;min-height:24px;margin:12px 0 0;font-size:15px;line-height:1.5}

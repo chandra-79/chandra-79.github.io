@@ -33,7 +33,8 @@ a{color:inherit;text-decoration:none}
 .word-cloud-body{justify-items:center;gap:8px;display:grid}
 .weave-length{letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin:0;font-size:12px;font-weight:800}
 .slots-wrap{border-radius:14px;padding:8px 6px;position:relative}
-.slots-wrap:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.slots-wrap:focus-within{outline:2px solid #0000}
+.slots-wrap:focus-within .slot{border-bottom-color:var(--accent)}
 .weave-word{--n:6;justify-content:center;gap:clamp(3px,1vw,7px);display:flex}
 .slot{width:clamp(22px, calc((min(100vw - 64px, 400px) - 60px) / var(--n) - 6px), 40px);border-bottom:3px solid var(--cloud-edge);height:clamp(34px,7vw,46px);color:var(--ink);place-items:center;font-size:clamp(19px,4.6vw,28px);font-weight:800;line-height:1;display:grid}
 .slot.filled{border-bottom-color:var(--ink)}
@@ -45,9 +46,6 @@ a{color:inherit;text-decoration:none}
 #weave-input:disabled{cursor:default}
 .type-hint{color:var(--muted);margin:0;font-size:12px}
 .weave-go{min-width:140px}
-.word-cloud.ready .weave-go{animation:1.4s ease-in-out infinite go-glow}
-@keyframes go-glow{50%{box-shadow:0 0 0 6px color-mix(in srgb, var(--accent) 22%, transparent)}
-}
 .word-cloud.won .cloud-shape path{fill:color-mix(in srgb, var(--citrus) 60%, var(--cloud));stroke:color-mix(in srgb, var(--citrus-ink,var(--ink)) 40%, var(--citrus))}
 .word-cloud.won .slot,.word-cloud.shown .slot{border-bottom-color:#0000}
 .word-cloud.shown .cloud-shape path{fill:var(--cloud-shut)}
@@ -156,10 +154,10 @@ to{opacity:1;scale:1}
 .cloud-text{font-size:15px}
 .weave-footer{padding:18px 16px 24px}
 }
-@media (prefers-reduced-motion:reduce){.sky .cloud,.sky .word-cloud,.sky-far i,.slot.caret,.wisp.fresh,.word-cloud.ready .weave-go{animation:none!important}
+@media (prefers-reduced-motion:reduce){.sky .cloud,.sky .word-cloud,.sky-far i,.slot.caret,.wisp.fresh{animation:none!important}
 .cloud-inner{transition:none!important}
 }
-:root[data-motion=calm] :is(.sky .cloud,.sky .word-cloud,.sky-far i,.wisp.fresh,.word-cloud.ready .weave-go){animation:none!important}
+:root[data-motion=calm] :is(.sky .cloud,.sky .word-cloud,.sky-far i,.wisp.fresh){animation:none!important}
 :root[data-motion=calm] .cloud-inner{transition:none!important}
 @media (height<=520px) and (orientation:landscape),(height<=700px) and (width>=651px){.weave-card{padding:12px 16px}
 .weave-top h2{font-size:18px}
@@ -207,7 +205,7 @@ to{scale:1}
 to{scale:1}
 }
 .word-cloud.won .cloud-shape{animation:1.6s ease-in-out 2 word-glow}
-@keyframes word-glow{50%{filter:drop-shadow(0 0 18px color-mix(in srgb, var(--citrus) 70%, transparent)) drop-shadow(0 5px 0 var(--cloud-shadow));scale:1.04}
+@keyframes word-glow{50%{scale:1.04}
 }
 @media (prefers-reduced-motion:reduce){.cloud,.cloud-inner,.cloud-back,.word-cloud .cloud-shape,.cloud-front{transition:none!important;animation:none!important;rotate:none!important}
 }
@@ -297,9 +295,8 @@ html[data-play-focus][data-daily-run] body .weave-card{padding-top:6px!important
 @media (width<=650px) and (orientation:portrait) and (prefers-reduced-motion:no-preference){
 html[data-play-focus]:not([data-motion=calm]):not([data-play-keyboard]) body #weave-sky .cloud{animation:cloud-bob var(--dur,7s) ease-in-out var(--delay,0s) infinite alternate!important}
 }
-html[data-play-focus] body .word-cloud .slots-wrap:focus-within{outline-width:2px;outline-offset:0;border-radius:12px}
 #weave-form:focus-visible{outline:none}
-#weave-form:focus-visible .slots-wrap{outline:2px solid var(--accent);outline-offset:0;border-radius:12px}
+#weave-form:focus-visible .slot{border-bottom-color:var(--accent)}
 .weave-keys{gap:6px;width:min(100%,520px);margin:8px auto 2px;display:grid}
 .weave-keys[hidden]{display:none}
 .weave-keys .key-row{justify-content:center;gap:5px;display:flex}

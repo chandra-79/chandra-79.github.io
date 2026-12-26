@@ -111,7 +111,7 @@ a{color:inherit;text-decoration:none}
 .option{border:2px solid var(--stroke);background:var(--surface);border-radius:14px;min-height:56px;padding:10px;font-size:18px;font-weight:700}
 .option:hover:not(:disabled){border-color:var(--accent)}
 .option.is-answer{border-color:var(--mint-ink);background:var(--mint-soft)}
-.option.is-wrong{border-color:var(--danger);background:var(--danger-soft);border-style:dashed}
+.option.is-wrong{border-color:var(--danger);background:var(--danger-soft)}
 .major-form{justify-content:center;gap:8px;margin-top:12px;display:flex}
 .major-form input{text-align:center;width:110px;font-size:22px}
 .feedback{text-align:center;min-height:24px;margin:12px 0 0;font-size:15px}
