@@ -109,28 +109,16 @@ kbd{color:var(--muted);background:var(--surface-soft);border:1px solid var(--str
 .new-day-button{color:var(--accent);background:var(--accent-soft);border-radius:13px;width:100%;margin-bottom:20px;padding:13px;font-size:12px;font-weight:700}
 .new-day-button[hidden]{display:none}
 .arrow-group{cursor:pointer;outline:none}
-.arrow-ink{fill:none;stroke-width:3.8px;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;transition:filter .2s,opacity .2s}
+.arrow-ink{fill:none;stroke-width:3.8px;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 .arrow-hit{fill:none;stroke:#0000;stroke-width:14px;stroke-linecap:round;stroke-linejoin:round;pointer-events:stroke}
 .arrow-head{fill:none;stroke-width:3.8px;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
-@media (hover:hover){.arrow-group:hover .arrow-ink{stroke-width:5px;filter:drop-shadow(0 1px 2px #32240c2b)}
-}
-.arrow-group:focus-visible .arrow-ink{stroke-width:5px;filter:drop-shadow(0 1px 2px #32240c2b)}
-.arrow-group:focus-visible .arrow-head{stroke-width:5px}
-.arrow-group.hinted{filter:drop-shadow(0 0 5px var(--accent));animation:.9s infinite alternate hint-pulse}
-.arrow-group.blocked{animation:.36s ease-in-out blocked}
-.arrow-group.blocked :is(.arrow-ink,.arrow-head){stroke:#dc4971!important}
 .arrow-group.escaping{pointer-events:none}
 .board-dot{fill:var(--stroke);opacity:.45}
 .theme-border .arrow-ink{stroke-width:6px}
 .theme-border .arrow-inner{fill:none;stroke:#fff;stroke-width:2px;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 .theme-snakes .arrow-ink{stroke-width:7px}
 .theme-snakes .arrow-head{stroke-width:5px}
-@media (hover:hover){.theme-snakes .arrow-group:hover .arrow-ink{stroke-width:8px}
-}
 .snake-eye{fill:#fff;pointer-events:none}
-.arrow-selection{fill:none;stroke:var(--accent);stroke-width:11px;stroke-linecap:round;stroke-linejoin:round;opacity:0;pointer-events:none}
-.arrow-group.selected .arrow-selection{opacity:.38}
-.arrow-group.selected .arrow-ink{filter:drop-shadow(0 0 2px #32240c33)}
 .arrow-label{pointer-events:none;display:none!important}
 @media (hover:hover) and (pointer:fine){.show-labels .arrow-label,.arrow-group.selected .arrow-label,.arrow-group:focus-visible .arrow-label,.arrow-group.hinted .arrow-label{display:block!important}}
 .arrow-label rect{fill:#fff;fill-opacity:.98;stroke:var(--stroke);stroke-width:.7px}
@@ -138,16 +126,8 @@ kbd{color:var(--muted);background:var(--surface-soft);border:1px solid var(--str
 .arrow-group.selected .arrow-label rect{fill:var(--accent);stroke:var(--accent);stroke-width:2px}
 .arrow-group.selected .arrow-label text{fill:#fff}
 .arrow-group:focus-visible{outline:none}
-.arrow-group:focus-visible .arrow-selection{opacity:.65;stroke-width:13px}
 .board-axis{fill:var(--muted);text-anchor:middle;font:500 12px ui-monospace,SFMono-Regular,Consolas,monospace}
 .arrow-group.escaping .arrow-selection{opacity:0}
-@keyframes hint-pulse{0%{opacity:.6}
-to{opacity:1}
-}
-@keyframes blocked{0%,to{transform:translate(0)}
-25%,75%{transform:translate(-3px)}
-50%{transform:translate(3px)}
-}
 .modal-root{z-index:10;backdrop-filter:blur(9px);background:#32240c60;justify-content:center;align-items:center;padding:20px;display:flex;position:fixed;inset:0}
 .modal-root[hidden]{display:none}
 .modal{position:relative}

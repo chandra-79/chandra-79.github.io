@@ -192,3 +192,4 @@ html body .post+.ad-banner{margin:28px auto 36px}
 .sq-fig svg{max-width:400px;margin:0 auto}.fig .sq-box{fill:none;stroke:var(--ink);stroke-width:2.5}.fig .sq-hl{fill:var(--accent);opacity:.18}.fig .sq-scan{stroke:var(--accent);stroke-width:4;stroke-linecap:round;opacity:.55}.fig .sq-given{fill:var(--ink);font:700 20px/1 system-ui,sans-serif}.fig .sq-new{fill:var(--accent);font:800 22px/1 system-ui,sans-serif}.fig .sq-pen{fill:var(--muted);font:600 13px/1 system-ui,sans-serif}.fig .sq-pen.gone{opacity:.6}.fig .sq-cross{stroke:var(--accent);stroke-width:2;stroke-linecap:round}
 .fig .ws-band{stroke:var(--accent);stroke-width:30;stroke-linecap:round;opacity:.28}
 @media (width<=480px){.stat-row li:last-child:nth-child(odd){grid-column:1/-1}}
+.fig .xw-sq{fill:var(--surface);stroke:var(--ink);stroke-width:2}.fig .xw-x{fill:var(--accent);fill-opacity:.2}.fig .xw-num{fill:var(--muted);font:700 11px/1 system-ui,sans-serif}
