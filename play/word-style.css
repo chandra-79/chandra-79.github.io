@@ -72,9 +72,6 @@ h1 em{color:var(--accent);font-style:normal}
 .cell-number{font-size:clamp(8px,32cqw,11px)}
 .crossword-cell.active-word{background:var(--accent-soft)}
 .crossword-cell.active-cell,.crossword-cell:focus-within{z-index:1;background:var(--accent-soft);box-shadow:inset 0 0 0 2px var(--shadow)}
-.crossword-cell.correct{color:#20745a;background:#e4f4e9}
-.crossword-cell.incorrect{color:#b53152;background:#ffe6ec;box-shadow:inset 0 -3px #d75073}
-.crossword-cell.correct.active-cell,.crossword-cell.incorrect.active-cell{box-shadow:inset 0 0 0 2px var(--shadow)}
 .crossword-cell input:disabled{opacity:1;-webkit-text-fill-color:currentColor}
 .pause-overlay{backdrop-filter:blur(10px);text-align:center;z-index:3;background:#32240cf5;flex-direction:column;justify-content:center;align-items:center;padding:20px;display:flex;position:absolute;inset:0}
 .pause-overlay>span{margin-bottom:12px;font-size:35px}
@@ -112,9 +109,6 @@ h1 em{color:var(--accent);font-style:normal}
 .word-list{flex-direction:column;gap:5px;display:flex}
 .word-item{letter-spacing:1px;color:var(--muted);background:var(--surface-soft);border:1px solid var(--stroke);border-radius:8px;justify-content:space-between;align-items:center;padding:11px 12px;font-size:12px;font-weight:650;display:flex}
 .word-check{color:#38886e;border:1px solid var(--stroke);border-radius:50%;place-items:center;width:15px;height:15px;font-size:12px;line-height:1;display:grid}
-.word-item.found{color:#3b8468;background:#e8f5ec;border-color:#dbede1}
-.word-item.found>span:first-child{text-decoration:line-through #82b59b}
-.word-item.found .word-check{background:#cbe7d6;border-color:#cbe7d6}
 .direction-note{color:var(--muted);border-top:1px solid var(--stroke);align-items:center;gap:8px;margin-top:17px;padding-top:15px;font-size:12px;line-height:1.5;display:flex}
 .direction-note[hidden]{display:none!important}
 .direction-note>span{color:var(--muted);white-space:nowrap;font-size:15px}
@@ -308,19 +302,19 @@ html:not([data-letter-keys]) .word-shell .active-clue{box-sizing:border-box;min-
 #word-board[tabindex="-1"]:focus{outline:none}
 @media(width<=650px) and (max-height:600px){html[data-play-focus] body .word-shell :is(.board-toolbar,.puzzle-tools){padding-top:2px!important;padding-bottom:2px!important}html[data-play-focus] body .word-shell #puzzle-title{margin-top:0!important}html[data-play-focus] body .word-shell #game-message{margin-top:2px!important}html[data-play-focus] body .word-shell .collection-layout{gap:4px!important}}
 @media (width<=360px){.word-shell #hint-button{padding:0 8px;font-size:0!important}.word-shell #hint-button>span[aria-hidden]{font-size:15px}}
-html:root body .word-shell .word-board.word-board.search-grid{--ed:calc(var(--d) - 1px);--gp:6px;--bp:12px;--t:round(down,min(52px,(min(var(--play-w,960px),100vw - 40px) - 328px - 2*var(--bp) - (var(--cols) - 1)*var(--gp))/var(--cols),(100vh - var(--fit-top,80px) - 2*var(--bp) - 56px)/var(--rows) - var(--gp) - var(--ed)),1px);--th:var(--t);display:grid;grid-template:repeat(var(--rows),var(--th))/repeat(var(--cols),var(--t))!important;gap:calc(var(--gp) + var(--ed)) var(--gp)!important;box-sizing:border-box;width:max-content!important;max-width:none!important;height:auto!important;aspect-ratio:auto!important;margin:0!important;padding:var(--bp) var(--bp) calc(var(--bp) + var(--ed))!important;border:0;border-radius:18px;background:var(--tray);box-shadow:inset 0 0 0 1px var(--rim),inset 0 3px 6px var(--shade)}
+html:root body .word-shell .word-board.word-board.search-grid{--ed:calc(var(--d) - 1px);--gp:6px;--bp:12px;--t:round(down,min(52px,(min(var(--play-w,960px),100vw - 40px) - 328px - 2*var(--bp) - (var(--cols) - 1)*var(--gp))/var(--cols),(100vh - var(--fit-top,80px) - 2*var(--bp) - 88px)/var(--rows) - var(--gp) - var(--ed)),1px);--th:var(--t);display:grid;grid-template:repeat(var(--rows),var(--th))/repeat(var(--cols),var(--t))!important;gap:calc(var(--gp) + var(--ed)) var(--gp)!important;box-sizing:border-box;width:max-content!important;max-width:none!important;height:auto!important;aspect-ratio:auto!important;margin:0!important;padding:var(--bp) var(--bp) calc(var(--bp) + var(--ed))!important;border:0;border-radius:18px;background:var(--tray);box-shadow:inset 0 0 0 1px var(--rim),inset 0 3px 6px var(--shade)}
 html:root body .word-board.word-board .letter-cell{--e:var(--side);--hl:var(--shine);aspect-ratio:auto;width:auto;height:auto;border-radius:10px!important;background:var(--face);color:var(--ink);font-size:calc(var(--t)*.44)!important;font-weight:750;line-height:1;box-shadow:inset 0 1px 0 var(--hl),0 var(--ed) 0 var(--e)!important;transition:background-color .16s,color .16s,box-shadow .16s,transform .16s}
 @media(hover:hover) and (pointer:fine){html:root body .word-board.word-board .letter-cell:not(.found,.selecting,.selected,.selection-start,.hinted):hover{background:color-mix(in srgb,var(--face) 92%,var(--ink))}}
 html:root body .word-board.word-board .letter-cell.found{--e:color-mix(in srgb,var(--found-color) 62%,#231f1a);--hl:#ffffff59;background:var(--found-color);color:#231f1a}
 html:root body .word-board.word-board .letter-cell:is(.selecting,.selected,.selection-start){--e:var(--lit-side);--hl:#ffffff59;background:var(--lit);color:var(--lit-ink);transform:translateY(1px);box-shadow:inset 0 1px 0 var(--hl),0 calc(var(--ed) - 1px) 0 var(--e)!important}
 html:root body .word-board.word-board .letter-cell.hinted{--e:#a87708;--hl:#ffffff80;background:#ffc53d;color:#3a2a00}
-html:root body .word-shell .word-list.word-list:not(:has(.clue-group)){display:block!important;padding:0!important}
-html:root body .word-shell .word-item.word-item{position:relative;display:block!important;width:max-content;min-height:0;margin:0;padding:0!important;border:0!important;background:none!important;color:var(--ink);font-size:17px!important;font-weight:700;line-height:44px;letter-spacing:.02em!important}
-html:root body .word-shell .word-item .word-check{display:none!important}
+html:root body .word-shell .word-list.word-list:not(:has(.clue-group)){display:grid!important;grid-template-columns:minmax(0,1fr);gap:8px;padding:0!important}
+html:root body .word-shell .word-item.word-item{position:relative;display:flex!important;align-items:center;justify-content:space-between;box-sizing:border-box;width:100%;min-height:0;margin:0;padding:0 12px!important;border:0!important;border-radius:10px;background:color-mix(in srgb,var(--tray) 50%,var(--surface))!important;box-shadow:inset 0 0 0 1px var(--rim);color:var(--ink);font-size:16px!important;font-weight:700;line-height:36px;transition:background-color .2s;letter-spacing:.02em!important}
+html:root body .word-shell .word-item .word-check{flex:none;width:18px;height:18px;border:0;background:none;opacity:0}
+html:root body .word-shell .word-item.found .word-check{opacity:1}
 html:root body .word-shell .word-item>span:first-child{text-decoration:none!important}
-html:root body .word-shell .word-item::after{content:"";position:absolute;left:-2px;right:-2px;top:calc(50% - 1px);height:2px;border-radius:1px;background:currentColor;transform:scaleX(0);transform-origin:0 50%;transition:transform .24s ease-out}
-html:root body .word-shell .word-item.found{color:var(--muted)}
-html:root body .word-shell .word-item.found::after{transform:none}
+html:root body .word-shell .word-item.found{background:var(--found-color,var(--mint-soft))!important;color:#231f1a;box-shadow:inset 0 1px 0 #ffffff59,0 calc(var(--d) - 2px) 0 color-mix(in srgb,var(--found-color,var(--mint-ink)) 62%,#231f1a)}
+html:root body .word-shell .word-item.found>span:first-child{text-decoration:line-through 2px!important}
 html[data-stage]:root body .word-shell .collection-layout{display:grid!important;grid-template-columns:max-content minmax(0,1fr)!important;gap:32px!important;align-items:start}
 html[data-stage]:root body .word-shell:has(.crossword-grid) .collection-layout{grid-template-columns:minmax(0,1fr) 320px!important}
 html[data-wide-bar]:root body .word-shell :is(.board-toolbar,.puzzle-tools){display:none!important}
@@ -331,27 +325,38 @@ html[data-stage]:root body .words-sidebar .word-list-heading h2{margin:4px 0 0;f
 html[data-stage]:root body .word-list-heading h2::after{content:"";display:block;width:64px;height:10px;margin:8px 0 12px;background:var(--lit);-webkit-mask:var(--zigzag) 0 0/64px 10px no-repeat;mask:var(--zigzag) 0 0/64px 10px no-repeat}
 html:root body #word-list-subtitle{display:none}
 html[data-stage]:root body .word-shell .direction-note{margin:12px 0 0!important;padding:0!important;border:0;font-size:14px}
-html[data-stage]:root body .word-shell .word-item.word-item{line-height:clamp(32px,(100vh - 260px)/var(--n,8),48px)}
-html[data-stage]:root body .word-shell:has(.word-item:nth-child(11)) .word-list:not(:has(.clue-group)){display:grid!important;grid-template-columns:repeat(2,max-content);gap:0 24px}
-html[data-stage]:root body .word-shell:has(.word-item:nth-child(11)) .word-item.word-item{font-size:15px!important;line-height:36px}
+html[data-stage]:root body .word-shell .word-item.word-item{line-height:clamp(30px,(100vh - 330px)/var(--n,8) - 8px,40px)}
+html[data-stage]:root body .word-shell:has(.word-item:nth-child(11)) .word-list:not(:has(.clue-group)){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+html[data-stage]:root body .word-shell:has(.word-item:nth-child(11)) .word-item.word-item{font-size:14px!important;line-height:32px;padding:0 10px!important}
 html:root body .word-shell .crossword-cell input{border:0!important;background:none!important;box-shadow:none!important}
 html:root body .word-shell .crossword-cell.crossword-cell{--e:var(--side);border-radius:9px!important;background:var(--face);background-clip:padding-box;box-shadow:inset 0 0 0 1px var(--rim),inset 0 calc(1px - var(--d)) 0 var(--e)!important;transition:background-color .16s,box-shadow .16s}
 html:root body .word-shell .crossword-cell.crossword-cell.active-word{--e:color-mix(in srgb,var(--accent) 45%,var(--side));background:color-mix(in srgb,var(--accent) 18%,var(--face));background-clip:padding-box}
-html:root body .word-shell .crossword-cell.crossword-cell:is(.active-cell,:focus-within){--e:#a87708;background:#ffc53d;background-clip:padding-box;color:#3a2a00}
-html:root body .word-shell .crossword-cell.crossword-cell:is(.active-cell,:focus-within) .cell-number{color:#3a2a00!important}
-html:root body .word-shell .crossword-cell.crossword-cell.correct:not(.active-cell){--e:color-mix(in srgb,var(--mint-ink) 55%,var(--side));background:color-mix(in srgb,var(--mint-ink) 24%,var(--face));background-clip:padding-box;color:var(--ink)}
-html:root body .word-shell .crossword-cell.crossword-cell.incorrect{--e:var(--danger)}
-html:root body .word-shell .active-clue.active-clue:not([hidden]){margin:0 0 20px!important;padding:12px 16px!important;border:0!important;border-radius:14px!important;background:var(--tray)!important;color:var(--ink)!important;box-shadow:inset 0 0 0 1px var(--rim),inset 0 2px 4px var(--shade)!important}
+html:root body .word-shell .crossword-cell.crossword-cell:is(.active-cell,:focus-within){--e:var(--accent);background:color-mix(in srgb,var(--accent) 38%,var(--face));background-clip:padding-box;color:var(--ink);outline:3px solid var(--accent);outline-offset:-2px;z-index:1}
+html:root body .word-shell .crossword-cell.crossword-cell.correct:not(.active-cell){--e:color-mix(in srgb,var(--mint-ink) 55%,var(--side));background:color-mix(in srgb,var(--mint-ink) 20%,var(--face));background-clip:padding-box}
+html:root body .word-shell .crossword-cell.crossword-cell.correct:not(.active-cell) input{color:color-mix(in srgb,var(--mint-ink) 72%,var(--ink))!important}
+html:root body .word-shell .crossword-cell.crossword-cell.incorrect{--e:var(--danger);background:color-mix(in srgb,var(--danger) 13%,var(--face));background-clip:padding-box}
+html:root body .word-shell .crossword-cell.crossword-cell.incorrect input{color:color-mix(in srgb,var(--danger) 62%,var(--ink))!important}
+html:root body .word-shell .active-cell .cell-number{color:var(--ink)}
+html:root body .word-shell .active-clue.active-clue:not([hidden]){margin:0 0 20px!important;padding:12px 16px!important;border:0!important;border-radius:14px!important;background:var(--accent-soft)!important;color:var(--ink)!important;box-shadow:inset 0 0 0 1px var(--rim),inset 0 2px 4px var(--shade)!important}
 html:root body .word-shell .clue-group .clue-button.clue-button{padding:8px 12px;border-radius:12px;color:var(--ink);font-size:15px;line-height:20px}
 html:root body .word-shell .clue-group .clue-button.clue-button.active{background:color-mix(in srgb,var(--accent) 16%,var(--surface));color:var(--ink)}
-html:root body .word-shell .clue-group h3{color:var(--muted)}
+html:root body .word-shell .clue-group .clue-button.clue-button.solved{color:var(--mint-ink)}
+html:root body .word-shell .clue-group h3{color:var(--accent)}
 @media (width<=650px){html:root body>main.word-shell.word-shell{padding-inline:16px!important}
 html:root body .word-shell .word-board.word-board.search-grid{--gp:4px;--bp:8px;--t:round(down,(100vw - 32px - 2*var(--bp) - (var(--cols) - 1)*var(--gp))/var(--cols),1px);--th:round(down,min(var(--t)*1.12,(var(--focus-board-height,999px) - 2*var(--bp))/var(--rows) - var(--gp) - var(--ed)),1px);margin:0 auto!important}
 html:root body .word-board.word-board .letter-cell{border-radius:8px!important;font-size:calc(var(--t)*.56)!important}
 html:root body .word-shell .board-frame.board-frame{margin:0!important;padding:0!important}
-html:root body .word-shell .word-list.word-list:not(:has(.clue-group)){display:grid!important;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:12px 8px;padding:0 8px!important}
-html:root body .word-shell .word-item.word-item{font-size:15px!important;line-height:24px}
-html:root body .word-shell .word-item:nth-child(3n+2){justify-self:center}html:root body .word-shell .word-item:nth-child(3n){justify-self:end}
+html:root body .word-shell .word-list.word-list:not(:has(.clue-group)){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0!important}
+html:root body .word-shell .word-item.word-item{padding:0 8px!important;font-size:13px!important;line-height:30px;letter-spacing:0!important}
+html:root body .word-shell .word-item .word-check{width:12px;height:12px}
 html:root body .word-shell .word-list-card{padding:0!important}}
-@media (width<=370px){html:root body .word-shell .word-board.word-board.search-grid{--gp:3px;--bp:6px}html:root body .word-shell .word-list.word-list:not(:has(.clue-group)){gap:10px 6px;padding:0!important}html:root body .word-shell .word-item.word-item{font-size:12px!important;letter-spacing:0!important}}
+@media (width<=370px){html:root body .word-shell .word-board.word-board.search-grid{--gp:3px;--bp:6px}html:root body .word-shell .word-list.word-list:not(:has(.clue-group)){gap:6px;padding:0!important}html:root body .word-shell .word-item.word-item{font-size:12px!important;letter-spacing:0!important}}
 @media (width<=370px){html:root body .word-shell .cross-keys.cross-keys{width:100%!important}html:root body .word-shell .cross-keys .key-row.key-row{gap:4px!important}html:root body .word-shell .cross-keys .key{min-width:24px}}
+html:root body .word-shell .puzzle-progress.puzzle-progress{display:flex!important;align-items:center;gap:12px;min-height:0!important;margin:16px 0 0!important;padding:0!important;border:0!important;font-size:14px;color:var(--muted)}
+html:root body .word-shell #progress-label strong{color:var(--ink)}
+html:root body .word-shell #puzzle-kicker,html:root body .word-shell #game-type-badge{display:none}
+html[data-stage]:root body .word-shell .puzzle-heading{display:none!important}
+html[data-play-focus]:root body .word-shell .puzzle-heading.puzzle-heading{display:flex!important;min-height:0!important;margin:0!important}
+html[data-play-focus]:root body .word-shell #puzzle-title#puzzle-title{margin:0 0 10px!important;font-size:16px!important;line-height:24px}
+@media (width<=650px) and (height<700px){html[data-play-focus]:root body .word-shell .puzzle-heading.puzzle-heading{display:none!important}}
+@media (width<=650px) and (height<740px),(height<=520px){html[data-play-focus]:root body .word-shell .puzzle-progress.puzzle-progress{display:none!important}}

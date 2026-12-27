@@ -140,3 +140,5 @@ html body #sum-hint#sum-hint{display:inline-flex;align-items:center;justify-cont
 @media (width>=651px) and (height>520px){.sum-top{flex-wrap:wrap;row-gap:8px;margin-bottom:12px}.sum-top>div{order:-1;flex:1 0 100%}}
 @media (height<=520px) and (orientation:landscape) and (width>=651px){html body .sum-top.sum-top{display:flex!important}.sum-top>div{display:none}}
 @media (width<=650px) and (height<=680px){html[data-play-focus] .sum-top>div{display:none}html[data-play-focus] .focus-round-picker.focus-round-picker{width:min(192px,calc(100% - 122px))}}
+html[data-wide-bar]:root body .sum-shell .sum-top.sum-top{position:absolute;margin:0!important}
+html:root body .sum-shell .tile.hinted .tile-key{color:#3a2a00}

@@ -227,3 +227,4 @@ html:root:root body .memory-shell .game-actions>:is(#mm-start,#mm-again){grid-co
 @media (width<=400px){.game-actions #mm-replay svg{display:none}}
 @media (width>650px) and (height>520px){html:root:root body .memory-shell .recall-trail{min-height:44px;padding:4px 16px}html:root:root body .memory-shell .game-actions{margin:8px auto 16px!important}}
 @media (height<=520px) and (orientation:landscape){html:root:root body .memory-shell .memory-message{margin:4px 0 0!important;padding-block:0!important;min-height:0!important}}
+html:root:root body .memory-shell .game-actions .secondary-action.secondary-action:not(#_){--face:var(--accent-soft);--side:color-mix(in srgb,var(--game) 45%,var(--accent-soft));color:var(--accent)!important}

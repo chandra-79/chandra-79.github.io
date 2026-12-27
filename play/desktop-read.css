@@ -90,3 +90,7 @@ html[data-play-focus] body .sudoku-shell .timer-chip{height:32px;padding:0 10px 
 html[data-play-focus] body .sum-tools .primary-button{padding-inline:16px!important}}
 html body .game-shell .board-hud .timer{padding:4px 10px!important;border-radius:9px;flex:none}
 @media (pointer:coarse){html body .game-shell :is(#lanes-button,#grid-button):not(.frame-drawer *){justify-content:center;width:auto!important;min-width:36px}}
+html[data-stage]:root:root body .game-bar.game-bar.game-bar>h1::before{display:inline-block;width:32px;height:32px;margin-right:8px;vertical-align:-9px}
+@media (width<=340px){html:root:root:root body main .restart-key.restart-key{width:44px!important;min-width:0!important;padding:0!important}html:root:root:root body main :is(#hint-button,#hint-top,#reveal-letter,#give-up):not(#_){padding:0 8px!important}}
+@media (width<=385px){html:root:root:root body .word-shell:has(.crossword-grid) #hint-button>[aria-hidden]:first-child{display:none!important}html:root:root:root body .word-shell:has(.crossword-grid) #hint-button{padding:0 12px!important}}
+@media (width<=340px){html:root:root:root body .word-shell:has(.crossword-grid) :is(.timer,.timer-chip,.game-timer,#pause-button,#timer){display:none!important}}
