@@ -321,8 +321,7 @@ html[data-wide-bar]:root body .word-shell :is(.board-toolbar,.puzzle-tools){disp
 html[data-stage]:root body .word-shell .puzzle-card{gap:0!important}
 html[data-stage]:root body .word-shell .board-frame{margin:0!important;padding:0!important}
 html[data-stage]:root body .word-list-heading{margin:0;padding:0;border:0}
-html[data-stage]:root body .words-sidebar .word-list-heading h2{margin:4px 0 0;font-size:26px;line-height:32px;font-weight:700}
-html[data-stage]:root body .word-list-heading h2::after{content:"";display:block;width:64px;height:10px;margin:8px 0 12px;background:var(--lit);-webkit-mask:var(--zigzag) 0 0/64px 10px no-repeat;mask:var(--zigzag) 0 0/64px 10px no-repeat}
+html[data-stage]:root body .words-sidebar .word-list-heading h2{margin:4px 0 16px;font-size:26px;line-height:32px;font-weight:700}
 html:root body #word-list-subtitle{display:none}
 html[data-stage]:root body .word-shell .direction-note{margin:12px 0 0!important;padding:0!important;border:0;font-size:14px}
 html[data-stage]:root body .word-shell .word-item.word-item{line-height:clamp(30px,(100vh - 330px)/var(--n,8) - 8px,40px)}

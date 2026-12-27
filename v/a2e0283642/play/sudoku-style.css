@@ -223,3 +223,24 @@ html body .sudoku-shell .board-side .tool-row.tool-row{grid-template-columns:rep
 #restart-button::before{content:"↻";margin-right:5px;font-size:16px;line-height:1}html body .top-tools #restart-button{background:var(--surface);font-weight:700}
 @media (width<=650px){html body .top-tools #restart-button{width:40px;padding:0!important;font-size:0!important}#restart-button::before{margin:0;font-size:18px}}
 @media (width<=380px){html[data-play-focus] .sudoku-shell .board-top.board-top{margin-bottom:0!important}}
+html:root body .fill-row{display:flex;align-items:center;gap:12px;margin:24px 0 0;color:var(--muted);font-size:14px;white-space:nowrap}
+@media (width<=650px) and (height<740px),(height<=520px){html:root body .fill-row{display:none}}
+html:root body .sudoku-shell .cell.selected.selected :is(.value,.notes,.cage-sum){color:var(--ink)}
+html:root:root body .sudoku-shell .cell.cell:is(.conflict,.wrong) .value{color:color-mix(in srgb,var(--danger) 62%,var(--ink))}
+html:root:root body .sudoku-shell .fill-row #progress-label#progress-label{display:block!important;position:static;width:auto;height:auto;clip-path:none;font-size:14px}
+html:root:root body .sudoku-shell .sudoku-board.sudoku-board{--line:#111;--cage-inset:0px;--gp:1px;--bx:3px;--bp:4px;border-radius:10px;background:var(--line);overflow:hidden;box-shadow:0 4px 0 color-mix(in srgb,var(--line) 62%,var(--side)),0 12px 18px -8px var(--shade)!important}
+html[data-appearance=dark]:root body .sudoku-shell .sudoku-board.sudoku-board{--line:#f4efe4}
+html:root:root body .sudoku-shell .sudoku-board .cell.cell{border-radius:0;box-shadow:none!important;padding-bottom:0;outline-offset:-3px!important}
+html:root:root body .sudoku-shell .sudoku-board .cell.cell:is(.conflict,.wrong){box-shadow:inset 0 -3px 0 var(--danger)!important}
+html:root:root body .sudoku-shell .sudoku-board .cell[data-tint]{--t0:#fff;--t1:44%;--t2:62%}
+html[data-appearance=dark]:root body .sudoku-shell .sudoku-board .cell[data-tint]{--t0:#14120f;--t1:40%;--t2:50%}
+html:root:root body .sudoku-shell .sudoku-board .cell.cell[data-tint]:not(.selected,.conflict,.wrong){--c:color-mix(in srgb,var(--tint) var(--t1),var(--t0));background-color:var(--c)}
+html:root:root body .sudoku-shell .sudoku-board .cell.cell.related[data-tint]:not(.selected,.conflict,.wrong){--c:color-mix(in srgb,var(--tint) var(--t2),var(--t0))}
+html:root:root body .sudoku-shell .sudoku-board .cell .cage{border:1.5px solid var(--line);z-index:3}
+html:root:root body .sudoku-shell .sudoku-board .cage-sum{font-size:clamp(10px,calc(var(--t)*.24),14px);letter-spacing:-.02em;top:4px;left:5px;background:none;z-index:3}
+html:root:root body .sudoku-shell .sudoku-board .cell:has(.cage-sum) .value{translate:.17em .15em;font-size:.88em}
+html:root:root body .sudoku-shell .sudoku-board .cell[data-tint].valid-entry:not(.selected,.conflict,.wrong) .value{color:color-mix(in srgb,var(--mint-ink) 50%,var(--line))}
+html:root:root body .sudoku-shell .sudoku-board .cell.same.valid-entry:not(.selected,.conflict,.wrong) .value{color:color-mix(in srgb,var(--mint-ink) 46%,var(--line))}
+html:root:root body .sudoku-shell .sudoku-board .cell[data-tint]:not(.selected,.conflict,.wrong) .cage-sum,html:root:root body .sudoku-shell .sudoku-board .cell.given[data-tint]:not(.selected,.conflict,.wrong) .value{color:var(--line)}
+@container (width<=300px){html:root:root body .sudoku-shell .sudoku-board .cell:has(.cage-sum) .value{translate:.36em .24em;font-size:.72em}html:root:root body .sudoku-shell .sudoku-board .cage-sum{font-size:9px;top:3px;left:4px}}
+@media (width<=340px){html:root:root:root body .sudoku-shell #hint-button::before{content:none!important}}

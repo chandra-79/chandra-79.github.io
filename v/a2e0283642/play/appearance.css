@@ -166,4 +166,6 @@ html:is([data-immersive],[data-focused])[data-play-focus]:root:has([data-nav][ar
 :root{--d:4px;--face:color-mix(in srgb,var(--surface) 60%,#fff);--side:color-mix(in srgb,var(--ink) 24%,var(--surface-soft));--tray:color-mix(in srgb,var(--ink) 7%,var(--surface-soft));--rim:color-mix(in srgb,var(--ink) 13%,transparent);--shine:#fff;--shade:color-mix(in srgb,var(--ink) 16%,transparent);--veil:color-mix(in srgb,color-mix(in srgb,var(--ink) 72%,var(--side)) 54%,transparent);--lit:var(--gd,#ff7a4d);--lit-side:color-mix(in srgb,var(--lit) 60%,#3a1000);--lit-ink:#231f1a}
 :root[data-appearance=dark]{--face:color-mix(in srgb,var(--ink) 11%,var(--surface));--side:color-mix(in srgb,var(--paper) 45%,#000);--tray:color-mix(in srgb,var(--paper) 80%,#000);--rim:#ffffff0f;--shine:#ffffff21;--shade:#0006;--veil:#0000009e}
 :root[data-depth=soft]{--d:2px}
+:root[data-look]:not([data-look=contrast],:has([data-nav][aria-current]:not([data-nav=blog]))){--lit:var(--accent);--lit-ink:var(--citrus-ink);--lit-side:color-mix(in srgb,var(--lit) 62%,#000)}
+:root[data-look=swiss]:not([data-appearance=dark],:has([data-nav][aria-current]:not([data-nav=blog]))){--lit-side:#6f6f6a}
 :root[data-look=contrast]{--rim:var(--ink);--shine:transparent;--shade:transparent;--side:var(--ink);--face:var(--surface);--lit:var(--accent);--lit-ink:var(--surface);--lit-side:var(--ink);--veil:#000c}

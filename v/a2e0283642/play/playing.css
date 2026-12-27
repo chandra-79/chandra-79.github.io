@@ -54,13 +54,11 @@ html[data-play-focus] .game-bar .mode-switch button{min-height:40px!important;fo
 html[data-play-focus] .game-bar .bar-brand{position:relative}
 html[data-play-focus] .game-bar .bar-brand::after{content:"";position:absolute;inset:-7px}
 }
-@media(pointer:coarse) and (min-height:780px) and (orientation:portrait){
-}
 html[data-letter-window][data-play-focus]:not([data-play-keyboard]) body .word-shell .word-board.crossword-grid{width:max(var(--keyboard-board-width,196px),min(calc(100vw - 42px),var(--focus-board-width,280px)))!important;max-width:none!important}
 html[data-stage]{--header-h:0px;--play-w:960px}
 html[data-stage]:has(.crossword-grid),html[data-stage]:has(.weave-shell){--play-w:1080px}
 html[data-stage]:has(:is(.lock-shell,.memory-shell,.sum-shell)){--play-w:880px}
-html[data-stage]:has(:is(.game-shell,.twist-shell)){--play-w:1000px}
+html[data-stage]:has(:is(.game-shell,.twist-shell)){--play-w:1080px}
 html[data-stage] body>.collection-header{position:fixed!important;z-index:150;inset:0 0 auto!important;margin-inline:auto!important;transform:translateY(-120%);transition:transform .2s cubic-bezier(.2,.8,.2,1)}
 html[data-stage] body>.collection-header:is(:focus-within,:has(details[open])){transform:none}
 @media(hover:hover) and (pointer:fine){html[data-stage] body>.collection-header::after{content:"";position:absolute;top:120%;left:-100vw;right:-100vw;height:6px}
@@ -75,19 +73,19 @@ html:root body .game-bar.game-bar.game-bar>.game-bar-items{flex:none!important;m
 html:root body .game-bar .bar-brand{flex:none;align-items:center;justify-content:center;width:44px;height:44px;margin:0!important}
 html:root body .game-bar .bar-brand img{display:block;width:42px;height:42px}
 html:root:root:root:root:root body .game-bar.game-bar{box-shadow:none!important;border-image:none}
-html[data-stage]:root body .game-bar.game-bar.game-bar>h1 :is(img,svg),html[data-stage]:root body .game-bar.game-bar.game-bar>h1::before{display:none!important}
+html[data-stage]:root body .game-bar.game-bar.game-bar>h1 :is(img,svg){display:none!important}
 html:root body .game-bar .dots-button svg,html:root body .game-bar .dots-button svg *{stroke:currentColor!important;stroke-width:3.4!important}
 html:root body .game-bar :is(.sound-toggle,.dots-button)::after,html:root body .game-bar :is(.sound-toggle,.dots-button) .key-hint{display:none!important}
 html:root body .bar-status .sparks-meter>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .bar-tools,.bar-status{display:flex;flex:none;align-items:center;gap:12px}
 .bar-tools [hidden],.bar-status [hidden]{display:none!important}
-html:root body .game-bar.game-bar.game-bar :is(.mode-menu-button,.sound-toggle,.dots-button,.assist-open,.bar-tools button),html:root body .game-bar~* :is(#hint-button,#hint-top,#check-button,#clear-button,#lock-hint,#reveal-letter,#reveal-clue,#give-up,#sum-hint,#twist-hint):not(#game-drawer *){position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px!important;box-sizing:border-box;flex:none;width:auto!important;min-width:44px!important;height:44px!important;min-height:44px!important;margin:0 0 var(--d)!important;padding:0 16px!important;border:0!important;border-radius:12px!important;background:var(--face);color:var(--ki,var(--ink))!important;font-size:15px!important;font-weight:700!important;line-height:20px;white-space:nowrap;box-shadow:inset 0 0 0 1px var(--rim),inset 0 1px 0 var(--shine),0 var(--d) 0 var(--side),0 calc(var(--d) + 6px) 12px -4px var(--shade)!important;transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s cubic-bezier(.2,.8,.2,1);cursor:pointer}
+html:root body .game-bar.game-bar.game-bar :is(.mode-menu-button,.sound-toggle,.dots-button,.assist-open,.bar-tools button),html:root body .game-bar~* :is(#hint-button,#hint-top,#check-button,#restart-button,#twist-restart,#clear-button,#lock-hint,#reveal-letter,#reveal-clue,#give-up,#sum-hint,#twist-hint):not(#game-drawer *){position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px!important;box-sizing:border-box;flex:none;width:auto!important;min-width:44px!important;height:44px!important;min-height:44px!important;margin:0 0 var(--d)!important;padding:0 16px!important;border:0!important;border-radius:12px!important;background:var(--face);color:var(--ki,var(--ink))!important;font-size:15px!important;font-weight:700!important;line-height:20px;white-space:nowrap;box-shadow:inset 0 0 0 1px var(--rim),inset 0 1px 0 var(--shine),0 var(--d) 0 var(--side),0 calc(var(--d) + 6px) 12px -4px var(--shade)!important;transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s cubic-bezier(.2,.8,.2,1);cursor:pointer}
 html:root body .game-bar.game-bar.game-bar :is(.sound-toggle,.dots-button){width:44px!important;padding:0!important}
 html:root body .game-bar.game-bar.game-bar>:is(.sound-toggle,.dots-button){margin-left:0!important}
 html:root body .game-bar.game-bar.game-bar>.bar-status,html:root body .game-bar.game-bar.game-bar:not(:has(>.bar-status))>.sound-toggle,html:root body .game-bar.game-bar.game-bar:not(:has(>:is(.bar-status,.sound-toggle)))>.dots-button{margin-left:auto!important}
 html:root body main :is(#hint-button,#hint-top,#lock-hint,#reveal-letter,#sum-hint,#twist-hint):is(button):not(#game-drawer *){--face:#ffc53d;--side:#a87708;--shine:#ffffff80;--rim:transparent;--ki:#3a2a00;background:#ffc53d!important;color:#3a2a00!important}
 html[data-look=contrast]:root body main :is(#hint-button,#hint-top,#lock-hint,#reveal-letter,#sum-hint,#twist-hint):is(button):not(#game-drawer *){--rim:#000;--side:#000}
-html:root body main :is(#hint-count,#hint-top-count,#twist-hints,#sum-hints):not(#game-drawer *){display:inline;min-width:0;height:auto;margin:0!important;padding:0;background:none!important;color:inherit!important;font-size:15px;font-weight:700;line-height:20px}
+html:root body main :is(#hint-count,#hint-top-count,#twist-hints,#sum-hints):not(#game-drawer *){display:inline-grid;place-items:center;min-width:22px;height:22px;margin:0!important;padding:0 6px;box-sizing:border-box;border-radius:11px;background:#3a2a00!important;color:#ffdc85!important;font-size:13px;font-weight:800;line-height:1}
 html:root body main :is(#hint-button,#hint-top,#lock-hint,#reveal-letter,#sum-hint,#twist-hint,#check-button,#clear-button,.mode-menu-button,.sound-toggle,.dots-button,#give-up):not(:disabled):active{transform:translateY(calc(var(--d) - 1px))!important;box-shadow:inset 0 0 0 1px var(--rim),inset 0 1px 0 var(--shine),0 1px 0 var(--side)!important;transition-duration:.06s!important}
 @media(hover:hover){html:root body main :is(.mode-menu-button,.sound-toggle,.dots-button,#check-button,#clear-button,#give-up):not(:disabled):hover{background:color-mix(in srgb,var(--face) 94%,var(--ink))!important}}
 html:root body main :is(.timer-button,.timer-chip,.board-hud,.bar-status .timer,.sparks-meter,#lock-lives):not(#game-drawer *){display:inline-flex!important;align-items:center;gap:8px;position:static;width:auto!important;height:auto;min-height:0!important;margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;color:var(--muted);font-size:16px;font-weight:700;line-height:24px;font-variant-numeric:tabular-nums;transform:none}
@@ -108,19 +106,19 @@ html:root body .game-bar.game-bar.game-bar :is(.mode-menu-button,.sound-toggle,.
 html[data-stage]:root body main :is(.collection-layout,.sudoku-layout,.weave-card,.lock-card,.game-panel,.memory-card,.sum-card){box-sizing:border-box;width:100%!important;max-width:none!important;margin:0 0 calc(24px + var(--d))!important;padding:24px!important;border:0!important;border-radius:24px!important;background:var(--surface)!important;box-shadow:inset 0 0 0 1px var(--rim),inset 0 1px 0 var(--shine),0 var(--d) 0 var(--side),0 calc(var(--d) + 14px) 28px -10px var(--shade)!important}
 html[data-play-focus]:root body main :is(.collection-layout,.sudoku-layout,.weave-card,.lock-card,.game-panel,.memory-card,.sum-card,.word-list-card,.sudoku-main,.board-card){border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important}
 html[data-stage]:root body main :is(.puzzle-card,.word-list-card,.board-card,.sudoku-main,.puzzle-area,.words-sidebar){max-width:none;max-height:none;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;position:static;overflow:visible}
-html:root body main :is(.puzzle-progress,.puzzle-heading,.play-instructions,.how-it-works,.ad-side,.theme-note):not(#game-drawer *){position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap}
+html:root body main :is(.play-instructions,.how-it-works,.ad-side,.theme-note):not(#game-drawer *){position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap}
 @media (width<=650px){html:root body .game-bar.game-bar.game-bar.game-bar{padding-inline:0!important}}
 html:root body main :is(.keyboard .key,.weave-keys .key,.number-pad .pad-key,.tool-row .tool,.sum-tools>button,.op,.zoom-keys button):not([hidden]){--e:var(--side);--hl:var(--shine);--kd:calc(var(--d) - 1px);border:0!important;border-radius:10px!important;background:var(--face);color:var(--ink);box-shadow:inset 0 0 0 1px var(--rim),inset 0 1px 0 var(--hl),0 var(--kd) 0 var(--e)!important;font-weight:700;opacity:1;transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s cubic-bezier(.2,.8,.2,1),background-color .16s,color .16s}
 html:root body main :is(.keyboard .key,.weave-keys .key,.number-pad .pad-key,.tool-row .tool,.sum-tools>button,.op):not(:disabled):active{transform:translateY(calc(var(--kd) - 1px));box-shadow:inset 0 0 0 1px var(--rim),inset 0 1px 0 var(--hl),0 1px 0 var(--e)!important;transition-duration:.06s}
 @media(hover:hover) and (pointer:fine){html:root body main :is(.keyboard .key,.weave-keys .key,.number-pad .pad-key,.tool-row .tool,.op):not(:disabled,[data-mark=c],[data-mark=p],[data-key=ENTER],[aria-pressed=true]):hover{background:color-mix(in srgb,var(--face) 92%,var(--ink))}}
 html:root body main :is(.keyboard,.weave-keys){gap:9px!important;margin-bottom:var(--d)!important}
 html:root body main :is(.keyboard,.weave-keys) .key-row{gap:5px!important;margin:0!important}
-html:root body main :is(.keyboard,.weave-keys) .key[data-mark=c]{--e:#0f5a37;--hl:#ffffff4d;background:#1f8a57;color:#fff}
+html:root body main :is(.keyboard,.weave-keys) .key[data-mark=c]{--e:#0f5a37;--hl:#ffffff4d;background:#1b7f4f;color:#fff}
 html:root body main :is(.keyboard,.weave-keys) .key[data-mark=p]{--e:#a87708;--hl:#ffffff80;background:#ffc53d;color:#3a2a00}
-html:root body main .keyboard .key[data-mark=a]{--rim:transparent;background:var(--tray);color:var(--muted);box-shadow:none!important;text-decoration:none}
+html:root body main .keyboard .key[data-mark=a]{--rim:transparent;background:var(--tray);color:var(--muted);box-shadow:none!important;text-decoration:line-through}
 html:root body main .weave-keys .key[data-key=ENTER]{--e:var(--lit-side);--hl:#ffffff66;background:var(--lit);color:var(--lit-ink)}
 html:root body main :is(.tool-row .tool,.sum-tools>button):disabled{color:color-mix(in srgb,var(--ink) 42%,var(--surface));background:color-mix(in srgb,var(--face) 45%,transparent)}
-html:root body main .clue-keys .key:is([data-key=TURN]){background:var(--tray)!important;color:var(--ink)!important;border-radius:12px!important;box-shadow:inset 0 0 0 1px var(--rim),inset 0 2px 4px var(--shade)!important;transform:none!important}
+html:root body main .clue-keys .key:is([data-key=TURN]){background:var(--accent-soft)!important;color:var(--ink)!important;border-radius:12px!important;box-shadow:inset 0 0 0 1px var(--rim),inset 0 2px 4px var(--shade)!important;transform:none!important}
 html:root body main :is(.primary-action,.weave-go,#sum-lock,#sum-go):not(#game-drawer *,:disabled){border:0!important;border-radius:14px!important;background:var(--lit)!important;color:var(--lit-ink)!important;box-shadow:inset 0 1px 0 #ffffff6b,0 var(--d) 0 var(--lit-side),0 calc(var(--d) + 6px) 12px -4px var(--shade)!important;font-weight:750}
 html:root body main :is(.primary-action,.weave-go,#sum-lock,#sum-go):not(#game-drawer *,:disabled):active{transform:translateY(calc(var(--d) - 1px));box-shadow:inset 0 1px 0 #ffffff6b,0 1px 0 var(--lit-side)!important}
 html:root body .sudoku-shell .sudoku-board.sudoku-board{--gp:3px;--bx:6px;--bp:10px;--t:round(down,min(54px,(100vh - var(--fit-top,104px) - 2*var(--bp) - 2*var(--bx) - 56px)/var(--size) - var(--gp)),1px);--c3:var(--t) var(--t) calc(var(--t) + var(--bx));grid-template:var(--c3) var(--c3) var(--t) var(--t) var(--t)/var(--c3) var(--c3) var(--t) var(--t) var(--t);gap:var(--gp);width:max-content!important;max-width:none!important;height:auto!important;aspect-ratio:auto;margin:0 auto;padding:var(--bp);border:0!important;border-radius:18px;background:var(--tray);box-shadow:inset 0 0 0 1px var(--rim),inset 0 3px 6px var(--shade)!important;overflow:visible}
@@ -132,14 +130,13 @@ html:root body .sudoku-shell .sudoku-board .cell.diagonal.given{--c:color-mix(in
 html:root body .sudoku-shell .sudoku-board .cell.related{--c:color-mix(in srgb,var(--accent) 13%,var(--face));--e:color-mix(in srgb,var(--accent) 22%,var(--side))}
 html:root body .sudoku-shell .sudoku-board .cell.given.related{--c:color-mix(in srgb,var(--accent) 13%,color-mix(in srgb,var(--tray) 55%,var(--face)))}
 html:root body .sudoku-shell .sudoku-board .cell.same{--c:color-mix(in srgb,var(--accent) 32%,var(--face));--e:color-mix(in srgb,var(--accent) 50%,var(--side))}
-html:root body .sudoku-shell .sudoku-board .cell.selected.selected.selected{--c:#ffc53d;--e:#a87708;color:#3a2a00}
-html:root body .sudoku-shell .sudoku-board .cell:is(.conflict,.wrong){--c:color-mix(in srgb,var(--danger) 18%,var(--face));--e:color-mix(in srgb,var(--danger) 60%,var(--side))}
+html:root body .sudoku-shell .sudoku-board .cell.selected.selected.selected{--c:color-mix(in srgb,var(--lit) 33%,var(--face));--e:var(--lit-side);color:var(--ink)!important;outline:3px solid var(--accent);outline-offset:-1px;z-index:1}
+html:root body .sudoku-shell .sudoku-board .cell.cell.cell:is(.conflict,.wrong){--c:color-mix(in srgb,var(--danger) 13%,var(--face));--e:var(--danger);color:var(--danger);outline-color:var(--danger)}
 html:root body .sudoku-shell .sudoku-board .cell.wrong::after{display:none}
 html:root body .sudoku-shell .sudoku-board .cell:focus-visible{outline:2px solid var(--ink);outline-offset:-2px!important}
 html:root body .sudoku-shell .sudoku-board .cell .notes{inset:3px 3px calc(var(--d) + 1px)}
 html:root body .sudoku-shell .sudoku-board .cage-sum{background:none;top:3px;left:5px}
-html:root body .sudoku-shell .cell.selected :is(.cage-sum,.notes){color:#3a2a00}
-html:root body .sudoku-shell :is(#progress-label,.progress-track,.puzzle-head):not(#game-drawer *){display:none!important}
+html:root body .sudoku-shell .puzzle-head:not(#game-drawer *){display:none!important}
 html[data-stage]:root body .sudoku-layout{display:block!important}
 html[data-stage]:root body .sudoku-shell .board-card{display:grid!important;grid-template-columns:max-content minmax(0,1fr)!important;gap:0 32px!important;align-items:start}
 html[data-stage]:root body .sudoku-shell .board-card>*{max-width:none;margin:0!important}
@@ -151,10 +148,10 @@ html[data-stage]:root body .sudoku-shell .tool-row{grid-template-columns:repeat(
 html[data-stage]:root body .sudoku-shell .tool-row .tool{grid-column:span 2;min-height:44px!important;padding:0 6px!important;font-size:14px;line-height:18px}
 html[data-stage]:root body .sudoku-shell .tool-row .tool:nth-child(n+4){grid-column:span 3}
 html:root body .sudoku-shell .number-pad .pad-key.done{background:none;box-shadow:inset 0 0 0 1px var(--rim)!important;color:var(--muted)}
-html:root body .sudoku-shell .tool-row .tool[aria-pressed=true]{--e:#a87708;--hl:#ffffff80;background:#ffc53d;color:#3a2a00}
+html:root body .sudoku-shell .tool-row .tool[aria-pressed=true]{--e:var(--lit-side);--hl:#ffffff80;background:var(--lit);color:var(--lit-ink)}
 @media (width<=650px){html:root body>main.sudoku-shell.sudoku-shell{padding-inline:12px!important}
-html:root body .sudoku-shell .sudoku-board.sudoku-board{--gp:2px;--bx:4px;--bp:8px;--t:round(down,min((100vw - 24px - 2*var(--bp) - 2*var(--bx) - 8*var(--gp))/9,(var(--focus-board-height,999px) - 2*var(--bp) - 2*var(--bx))/9 - var(--gp)),1px)}
-html:root body .sudoku-shell .sudoku-board.sudoku-board[style*="size: 6"]{--t:round(down,min((100vw - 24px - 2*var(--bp) - var(--bx) - 5*var(--gp))/6,(var(--focus-board-height,999px) - 2*var(--bp) - 2*var(--bx))/6 - var(--gp)),1px)}
+html:root body .sudoku-shell .sudoku-board.sudoku-board{--gp:2px;--bx:4px;--bp:8px;--t:round(down,min((100vw - 30px - 2*var(--bp) - 2*var(--bx) - 8*var(--gp))/9,(var(--focus-board-height,999px) - 2*var(--bp) - 2*var(--bx))/9 - var(--gp)),1px)}
+html:root body .sudoku-shell .sudoku-board.sudoku-board[style*="size: 6"]{--t:round(down,min((100vw - 32px - 2*var(--bp) - var(--bx) - 5*var(--gp))/6,(var(--focus-board-height,999px) - 2*var(--bp) - 2*var(--bx))/6 - var(--gp)),1px)}
 html:root body .sudoku-shell .sudoku-board .cell.cell{border-radius:7px;font-size:calc(var(--t)*.56);padding-bottom:2px;box-shadow:inset 0 1px 0 var(--shine),inset 0 calc(2px - var(--d)) 0 var(--e)!important}
 html:root body .sudoku-shell .number-pad{gap:6px!important;margin-top:20px!important}
 html:root body .sudoku-shell .number-pad .pad-key{min-height:48px!important}
@@ -163,28 +160,30 @@ html:root body .sudoku-shell .tool-row .tool{min-height:44px!important;padding:0
 html:root body .lock-shell .lock-board.lock-board{box-sizing:border-box;margin:0 auto;padding:10px 10px 12px;border:0;border-radius:18px;background:var(--tray);box-shadow:inset 0 0 0 1px var(--rim),inset 0 3px 6px var(--shade)}
 html:root body .lock-shell .lock-tile.lock-tile{--e:var(--side);border:0!important;border-radius:10px;background:color-mix(in srgb,var(--ink) 6%,var(--tray));color:var(--ink);box-shadow:inset 0 0 0 1px var(--rim)!important}
 html:root body .lock-shell .lock-tile.lock-tile:is(.filled,[data-mark]){background:var(--face);box-shadow:inset 0 1px 0 var(--shine),inset 0 calc(0px - var(--d)) 0 var(--e)!important;padding-bottom:3px}
-html:root body .lock-shell .lock-tile.lock-tile[data-mark=c]{--e:#0f5a37;--shine:#ffffff4d;background:#1f8a57;color:#fff}
+html:root body .lock-shell .lock-tile.lock-tile[data-mark=c]{--e:#0f5a37;--shine:#ffffff4d;background:#1b7f4f;color:#fff}
 html:root body .lock-shell .lock-tile.lock-tile[data-mark=p]{--e:#a87708;--shine:#ffffff80;background:#ffc53d;color:#3a2a00}
 html:root body .lock-shell .lock-tile.lock-tile[data-mark=a]{background:color-mix(in srgb,var(--ink) 16%,var(--tray));color:var(--ink);--e:color-mix(in srgb,var(--ink) 30%,var(--tray))}
-html:root body .lock-shell :is(#lock-kicker,#lock-title,#lock-help){position:absolute;width:1px;height:1px;margin:0;padding:0;min-height:0;min-width:0;overflow:hidden;clip-path:inset(50%)}
+html:root body .lock-shell :is(#lock-kicker,#lock-help){position:absolute;width:1px;height:1px;margin:0;padding:0;min-height:0;min-width:0;overflow:hidden;clip-path:inset(50%)}
 html:root body .lock-shell .lock-level-note{margin:0;color:var(--ink);font-size:16px!important;line-height:24px;font-weight:700}
 html[data-stage]:root body .lock-shell .lock-top{margin:0 0 16px!important;min-height:0;justify-content:center;text-align:center}
 html[data-stage]:root body .lock-shell .lock-layout{display:block}
 html:root body .sum-shell .sum-top>div,html:root body .sum-shell #sum-help{position:absolute;width:1px;height:1px;min-width:0;min-height:0;overflow:hidden;clip-path:inset(50%)}
 html:root body .sum-shell .round-tabs{margin:0 0 20px!important;padding:4px 4px calc(4px + var(--d) - 1px)!important;gap:4px!important;border:0!important;border-radius:14px;background:var(--tray)!important;box-shadow:inset 0 0 0 1px var(--rim),inset 0 2px 4px var(--shade)!important}
 html:root body .sum-shell .round-tabs button{min-height:40px;border:0!important;border-radius:10px;background:none;color:var(--ink);box-shadow:none!important;font-weight:700}
-html:root body .sum-shell .round-tabs button[aria-pressed=true]{background:var(--face);color:var(--ink);box-shadow:inset 0 1px 0 var(--shine),0 calc(var(--d) - 1px) 0 var(--side)!important}
-html:root body .sum-shell .sum-board.sum-board{padding:0!important;border:0;border-radius:0;background:none;box-shadow:none!important}
+html:root body .sum-shell .round-tabs button[aria-pressed=true]{background:var(--face);color:color-mix(in srgb,var(--accent) 66%,var(--ink));box-shadow:inset 0 1px 0 var(--shine),0 calc(var(--d) - 1px) 0 var(--side)!important}
+html:root body .sum-shell .sum-board.sum-board{padding:20px 16px!important;border:0;border-radius:18px;background:var(--tray);box-shadow:inset 0 0 0 1px var(--rim),inset 0 3px 6px var(--shade)!important}
+html:root body .sum-shell :is(.now,.meter,.tile){--tray:var(--well)}
 html:root body .sum-shell :is(.target,.now){border:0!important;border-radius:18px!important;font-weight:750}
 html:root body .sum-shell .target{background:var(--lit);color:var(--lit-ink);box-shadow:inset 0 1px 0 #ffffff6b,0 var(--d) 0 var(--lit-side)!important}
 html:root body .sum-shell .now{background:var(--tray);box-shadow:inset 0 0 0 1px var(--rim),inset 0 3px 6px var(--shade)!important}
-html:root body .sum-shell .sum-board.is-exact .now{background:#1f8a57;color:#fff;box-shadow:inset 0 1px 0 #ffffff4d,0 var(--d) 0 #0f5a37!important}
+html:root body .sum-shell .sum-board.is-exact .now{background:#1b7f4f;color:#fff;box-shadow:inset 0 1px 0 #ffffff4d,0 var(--d) 0 #0f5a37!important}
 html:root body .sum-shell .meter{height:12px;background:var(--tray);box-shadow:inset 0 0 0 1px var(--rim),inset 0 2px 3px var(--shade)}
 html:root body .sum-shell .tile.tile{border:0!important;border-radius:16px!important;background:var(--face);margin-bottom:var(--d);box-shadow:inset 0 0 0 1px var(--rim),inset 0 1px 0 var(--shine),0 var(--d) 0 var(--side),0 calc(var(--d) + 6px) 12px -4px var(--shade)!important;font-weight:750}
 html:root body .sum-shell .tile.tile.used{opacity:1;background:var(--tray);color:color-mix(in srgb,var(--ink) 38%,var(--tray));transform:none;box-shadow:inset 0 0 0 1px var(--rim),inset 0 2px 4px var(--shade)!important}
 html:root body .sum-shell .tile.hinted{--side:#a87708;background:#ffc53d;color:#3a2a00}
-html:root body .sum-shell .op{border-radius:14px!important;margin-bottom:var(--d)}
-html:root body .sum-shell .op[aria-pressed=true]{--e:var(--lit-side);background:var(--lit);color:var(--lit-ink)}
+html:root body main.sum-shell .op.op:not(#_){width:56px;height:56px;margin-bottom:var(--d);border-radius:50%!important;font-size:28px}
+html:root body main.sum-shell .op.op[aria-pressed=true]:not(#_){--e:var(--lit-side);--hl:#ffffff6b;background:var(--lit);color:var(--lit-ink)}
+html:root body main.sum-shell .op.op:disabled:not(#_){background:color-mix(in srgb,var(--face) 45%,transparent);color:color-mix(in srgb,var(--ink) 40%,var(--tray))}
 html:root body .sum-shell .sum-tools{margin-top:20px!important;padding-bottom:var(--d)}
 html:root body .sum-shell .sum-tools>button{min-height:48px!important;padding-inline:20px!important;border-radius:14px!important;font-size:16px}
 html:root:root body main :is(.tool-row .tool,.sum-tools>button,.secondary-action:not(#game-drawer *)):disabled{box-shadow:inset 0 0 0 1px var(--rim),0 var(--d) 0 color-mix(in srgb,var(--side) 45%,transparent)!important}
@@ -197,7 +196,7 @@ html:root body .weave-shell :is(#reveal-clue,#clear-guess){display:none!importan
 html:root body .weave-shell #weave-sky{margin:0!important;border:0!important;border-radius:18px!important;box-shadow:inset 0 0 0 1px var(--rim),inset 0 3px 6px var(--shade)!important}
 html[data-stage]:root body main .weave-card{padding:12px!important}
 html[data-wide-bar]:root body .weave-shell .weave-tools{display:none!important}
-html[data-stage]:root body .game-shell .board-progress,html[data-play-focus]:root body .game-shell .board-hud .timer{display:none!important}
+html[data-play-focus]:root body .game-shell .board-hud .timer{display:none!important}
 html[data-stage]:root:not(:has(#board-labels-button[aria-pressed=true])) body .game-shell .keyboard-panel:not(:focus-within){clip-path:inset(50%);pointer-events:none}
 html[data-play-focus]:root:not(:has(#board-labels-button[aria-pressed=true])) body .game-shell .keyboard-panel{display:none!important}
 html:root body main #lanes-button#lanes-button:not(#game-drawer *){margin-bottom:var(--d)!important;min-width:44px!important;width:44px!important;padding:0!important}
@@ -207,7 +206,7 @@ html:root body main :is(.weave-card,.lock-card,.sum-card,.memory-card){padding:0
 html:root body main :is(.puzzle-tools,.weave-tools){margin:0!important;padding:0!important}
 html:root body main :is(.puzzle-card,.board-toolbar){margin:0!important;padding:0!important}
 html:root body main :is(.puzzle-tools,.lock-top,.sum-top,.board-top,.weave-tools){margin-bottom:12px!important}
-html:root body main #reveal-letter .cost{display:none}}
+}
 html[data-stage]:root:root body main :is(.puzzle-column,.adventure,.weave-layout,.sum-layout,.memory-layout,.play-layout){margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important}
 html[data-stage]:root body main :is(.memory-layout,.play-layout,.weave-layout,.sum-layout){display:block!important}
 html:root body main .bar-tools :is(#hint-button,#lock-hint,#reveal-letter,#sum-hint,#twist-hint){order:-1}
@@ -223,7 +222,6 @@ html[data-stage]:root body .sudoku-shell .board-side{display:flex!important;flex
 html[data-stage]:root body .sudoku-shell #game-message{order:9;min-height:22px;margin:20px 0 0;text-align:center}
 html[data-stage]:root body .sudoku-shell .tool-row .tool{white-space:nowrap}
 html[data-stage]:root body .sudoku-shell .tool-row .tool[data-key-hint]::after{display:none}
-html:root body .sudoku-shell .sudoku-board .cell.selected.selected:focus-visible{outline:2px solid #3a2a00!important}
 html[data-stage]:root body .lock-shell .lock-card{display:grid!important;grid-template-columns:max-content minmax(0,1fr)!important;grid-template-rows:auto auto auto 1fr;justify-content:stretch!important;align-items:start!important;gap:0 32px!important}
 html[data-stage]:root body .lock-shell .lock-card>*{grid-area:auto/2!important;margin-inline:0!important;max-width:none!important}
 html[data-stage]:root body .lock-shell .lock-card>.lock-board{grid-area:1/1/span 6!important;width:min(436px,(100vh - 176px)*5/6)!important;margin:0!important}
@@ -239,7 +237,7 @@ html[data-stage]:root body .game-shell .board-zoom-controls>button{min-width:40p
 html[data-stage]:root body .game-shell .board-zoom-controls>output{min-width:44px;text-align:center;font-size:13px;color:var(--muted)}
 html[data-stage]:root body .game-shell .board-view{grid-column:1/-1!important;width:100%!important;margin:0!important;padding:0!important}
 html[data-stage]:root body .game-shell .keyboard-panel{position:absolute!important;z-index:3;right:16px;top:76px;width:200px;margin:0!important}
-html:root body .game-shell .board-progress{display:none!important}
+html[data-stage]:root body .game-shell .board-progress.board-progress{position:absolute;z-index:2;left:20px;top:20px;display:grid!important;gap:8px;width:180px!important;margin:0!important;padding:0!important;border:0!important;font-size:14px}
 html[data-play-focus]:root body .game-shell .board-hud .timer:not(#_){display:none!important}
 @media (width<=650px){html:root body .game-shell .game-panel .board-view-controls{padding:0 0 12px 16px!important;gap:8px!important}
 html:root body .game-shell .game-panel .board-hud:not(#_):not(#_){margin:0 20px 12px 0!important}
@@ -285,7 +283,7 @@ html[data-stage]:root body .game-shell #arrow-address:focus-visible{outline:2px 
 html:root body .frame-drawer .board-zoom-controls>button{border:0!important;box-shadow:inset 0 0 0 1px var(--rim),inset 0 1px 0 var(--shine),0 var(--d) 0 var(--side)!important;background:var(--face)!important}
 @media (width>=880px){html[data-stage]:root body .game-bar.game-bar.game-bar>h1{position:static!important;display:block!important;width:auto!important;height:auto!important;clip:auto!important;clip-path:none!important}}
 @media (width<880px){html[data-stage]:root body .game-bar.game-bar.game-bar:has(.bar-tools)>h1{position:absolute!important;width:1px!important;height:1px!important;margin:0!important;clip-path:inset(50%)!important}}
-@media (width<760px){html[data-stage]:root body .game-bar.game-bar.game-bar{gap:8px!important}
+@media (width<800px){html[data-stage]:root body .game-bar.game-bar.game-bar{gap:8px!important}
 html[data-stage]:root body .bar-tools{gap:8px}
 html[data-stage]:root body .bar-tools :is(button):not(#lanes-button){padding:0 12px!important}
 html[data-stage]:root body .bar-tools :is(#check-button,#clear-button):not(#_){width:44px!important;padding:0!important;font-size:0!important}
@@ -302,8 +300,8 @@ html[data-stage]:root:root body .sudoku-shell .number-pad{grid-template-columns:
 html[data-stage]:root:root body .sudoku-shell .tool-row{grid-template-columns:repeat(5,minmax(0,1fr))!important}
 html[data-stage]:root:root body .sudoku-shell .tool-row .tool.tool{grid-column:auto!important}
 html[data-stage]:root:root body .sudoku-shell .sudoku-board.sudoku-board{--t:round(down,min(66px,(100vw - 120px)/var(--size) - var(--gp)),1px)}}
-@media (height<=520px) and (orientation:landscape){html[data-play-focus]:root:root body .sudoku-shell #sudoku-board.sudoku-board,html[data-play-focus]:root:root body .sudoku-shell #sudoku-board.sudoku-board[style*="size: 6"]{--gp:2px;--bx:3px;--bp:6px;--t:round(down,(100vh - 60px - 2*var(--bp) - 2*var(--bx))/var(--size) - var(--gp),1px);margin:0;min-width:max-content!important}
-html[data-play-focus]:root:root body .sudoku-shell .sudoku-board .cell.cell{border-radius:6px;font-size:calc(var(--t)*.58)}
+@media (height<=520px) and (orientation:landscape){html[data-play-focus]:root:root body .sudoku-shell #sudoku-board.sudoku-board,html[data-play-focus]:root:root body .sudoku-shell #sudoku-board.sudoku-board[style*="size: 6"]{--gp:1px;--bx:2px;--bp:3px;--t:round(down,(100vh - 60px - 2*var(--bp) - 2*var(--bx))/var(--size) - var(--gp),1px);margin:0;min-width:max-content!important}
+html[data-play-focus]:root:root body .sudoku-shell .sudoku-board .cell.cell{font-size:calc(var(--t)*.58)}
 html[data-play-focus]:root:root body .word-shell .word-board.word-board.search-grid{--gp:3px;--bp:6px;--ed:2px;--t:var(--th);--th:round(down,(100vh - 60px - 2*var(--bp))/var(--rows) - var(--gp) - var(--ed),1px);width:max-content!important;max-width:none!important;margin:0!important}
 html[data-play-focus]:root:root body .word-board.word-board .letter-cell{border-radius:6px!important;font-size:calc(var(--t)*.6)!important}
 html[data-play-focus]:root body :is(.weave-tools,.puzzle-tools,.sum-shell) :is(#reveal-letter,#give-up,#hint-top,#sum-hint):not(#_){height:36px!important;min-height:36px!important}
@@ -326,7 +324,7 @@ html[data-play-focus]:root:root body .game-shell .board-hud #pause-button:not(#_
 html:root body .weave-shell .weave-card>.weave-tools{gap:6px!important}
 html:root body .weave-shell .weave-card>.sparks-meter{font-size:15px}}
 html[data-wide-bar]:root body .game-shell :is(#hint-top,.game-panel>.tools):not(#_){display:none!important}
-@media (width<760px){html[data-stage]:root body .bar-tools :is(#check-button,#clear-button)>[aria-hidden]{font-size:18px}}
+@media (width<800px){html[data-stage]:root body .bar-tools :is(#check-button,#clear-button)>[aria-hidden]{font-size:18px}}
 @media (width<=650px){html:root body .sum-shell .sum-top .focus-round-picker.focus-round-picker{margin-left:12px!important}}
 @media (pointer:coarse){html:root body>.collection-header.collection-header .collection-menu>summary::before{right:0!important}}
 @media (width>650px) and (height<=520px){html:root body .weave-shell .weave-card>.weave-tools{flex-wrap:wrap!important}}
@@ -343,3 +341,11 @@ html:root:root body .word-shell .puzzle-tools.puzzle-tools :is(#check-button,#cl
 @media (width>650px) and (height>520px){html[data-stage]:root body .weave-shell .weave-card #weave-sky{grid-template-rows:minmax(0,1fr) auto minmax(0,1fr)!important;align-content:stretch!important}
 html[data-stage]:root body .weave-shell .weave-card #weave-sky>.cloud{align-self:center!important}
 html[data-stage]:root:root body .word-shell .active-clue.active-clue:not([hidden]){box-sizing:border-box;min-height:60px;padding-block:8px!important;line-height:22px}}
+html:root:not([data-look=contrast]) body>main{--tray:color-mix(in srgb,var(--game,var(--accent)) 19%,var(--surface));--well:color-mix(in srgb,var(--game,var(--accent)) 32%,var(--surface))}
+html[data-appearance=dark]:root:not([data-look=contrast]) body>main{--tray:color-mix(in srgb,var(--game,var(--accent)) 17%,color-mix(in srgb,var(--paper) 88%,#000));--well:color-mix(in srgb,var(--game,var(--accent)) 9%,color-mix(in srgb,var(--paper) 70%,#000))}
+html:root body main{--well:var(--tray)}
+html:root:root body main .progress-track:not(#game-drawer *){display:block!important;flex:1;box-sizing:border-box;height:10px;margin:0;padding:0;overflow:hidden;border:0;border-radius:5px;background:var(--tray);box-shadow:inset 0 0 0 1px var(--rim),inset 0 1px 2px var(--shade)}
+html:root:root body main #progress-fill{display:block;height:100%;border-radius:5px;background:var(--lit)}
+html:root:root body main .restart-key.restart-key::before{content:none!important}
+html:root:root body main .bar-tools .restart-key{order:3}
+@media (width<1080px),(height<=520px){html:root:root body main .restart-key.restart-key:not(.quick-row *,#_){width:44px!important;padding:0!important}html:root:root body main .restart-key.restart-key:not(.quick-row *)>span{display:none}}
