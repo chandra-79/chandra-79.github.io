@@ -120,3 +120,6 @@ html body #lock-level-note{font-size:18px;line-height:1.4}
 html body #lock-hint#lock-hint{display:inline-flex;align-items:center;justify-content:center;gap:0;flex:none;min-height:40px;padding:0 12px;font-size:14px;font-weight:700;white-space:nowrap}#lock-hint::before{content:"💡";margin-right:5px;font-size:15px;font-weight:400}
 .lock-top{align-items:center}.lock-top>div:not(.lock-top-actions){min-width:0;flex:1}.lock-top-actions{margin-left:auto}
 @media (width>=651px) and (height>520px){.lock-top{flex-wrap:wrap;row-gap:8px;margin-bottom:12px}.lock-top>div:not(.lock-top-actions){order:-1;flex:1 0 100%}}
+html:root body .lock-shell #lock-title#lock-title{margin:0;font-size:26px;line-height:32px}
+html:root:root body .lock-shell .lock-tile.lock-tile.filled:not([data-mark]){box-shadow:inset 0 0 0 2px var(--accent),inset 0 calc(0px - var(--d)) 0 var(--e)!important}
+@media (width<=650px){html:root body .lock-shell #lock-title#lock-title{font-size:17px;line-height:22px}html:root:root body .lock-shell .lock-level-note{font-size:14px!important;line-height:18px}}

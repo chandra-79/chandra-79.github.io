@@ -37,11 +37,6 @@ html body .word-shell .word-board.crossword-grid{background:transparent;box-shad
 .crossword-cell.active-word{background:var(--cw-word)}
 .crossword-cell.active-cell,.crossword-cell:focus-within{background:color-mix(in srgb,var(--accent) 30%,var(--surface));box-shadow:inset 0 0 0 2px var(--accent)}
 :root[data-appearance="dark"] :is(.crossword-cell.active-cell,.crossword-cell:focus-within){background:color-mix(in srgb,var(--accent) 40%,var(--surface))}
-.crossword-cell.correct{background:var(--mint-soft);color:var(--mint-ink)}
-.crossword-cell.incorrect{color:var(--danger);background:var(--danger-soft);box-shadow:inset 0 -3px 0 var(--danger)}
-.crossword-cell.correct.active-cell,.crossword-cell.incorrect.active-cell{box-shadow:inset 0 0 0 2px var(--accent)}
-:root[data-appearance="dark"] .crossword-cell.correct{background:color-mix(in srgb,var(--mint-ink) 22%,var(--cw-cell));color:var(--ink)}
-:root[data-appearance="dark"] .crossword-cell.incorrect{background:color-mix(in srgb,var(--danger) 22%,var(--cw-cell));color:var(--ink)}
 .pause-overlay{background:var(--surface)}
 .active-clue{background:var(--accent-soft);color:var(--ink)}
 .active-clue strong{color:var(--accent)}
@@ -63,8 +58,6 @@ html body .word-shell .word-board.crossword-grid{background:transparent;box-shad
 #word-list-subtitle{color:var(--muted)}
 .word-item{background:var(--surface);border-color:color-mix(in srgb,var(--ink) 16%,var(--stroke));color:var(--ink)}
 .word-check{border-color:var(--muted);color:var(--mint-ink)}
-.word-item.found{background:var(--mint-soft);border-color:var(--mint-soft);color:var(--mint-ink)}
-.word-item.found .word-check{background:var(--mint-soft);border-color:var(--mint-ink)}
 .direction-note,.direction-note>span{border-color:var(--stroke);color:var(--muted)}
 .clue-group h3,.clue-number{color:var(--accent)}
 .clue-button{color:var(--muted)}
