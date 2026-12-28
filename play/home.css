@@ -368,3 +368,4 @@ html:root body .stats-list h3{margin:0 0 4px;font-family:inherit;font-size:16px;
 .vposter-play{width:44px;height:44px}.vposter-play:after{left:17px;top:13px;border-width:9px 0 9px 14px}}
 @media (width<=359px){#ziggle-home :is(.home-card,.today-card){padding:16px}.today-ring{width:56px;height:56px}.today-list a{font-size:12px}.week-squares,.week-card .week-slots{grid-template-columns:repeat(7,32px)}.week-squares i,.week-card .week-tile{height:32px}.train-tile{font-size:13px;gap:8px}.train-tile img{width:36px;height:36px}}
 @media (width<=300px){.games-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.week-squares,.week-card .week-slots{grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}.train-row{grid-template-columns:minmax(0,1fr)}.card-top{flex-wrap:wrap}}
+.archive-state{white-space:nowrap}
