@@ -1,8 +1,8 @@
 html:is([data-level-end=pending],[data-level-end=open],[data-level-end=leaving]) :is(#completion,#arrow-completion,#lock-done,#sum-done,#twist-done,#weave-done){display:none!important}
-html:is([data-level-end=pending],[data-level-end=open],[data-level-end=leaving]) body:has(#arrow-completion:not([hidden])) #board{opacity:0}
-html[data-level-end=done] :is(#board,#twist-board){animation:le-board-in .26s ease-out}
-html[data-motion=calm][data-level-end=done] :is(#board,#twist-board){animation:none}
-@media (prefers-reduced-motion:reduce){html[data-level-end=done] :is(#board,#twist-board){animation:none}}
+html:is([data-level-end=pending],[data-level-end=open]) body:has(:is(#arrow-completion,#twist-done):not([hidden])) :is(#board,#twist-board){animation:le-picture .3s .12s ease-out backwards}
+html[data-motion=calm] :is(#board,#twist-board){animation:none!important}
+@media (prefers-reduced-motion:reduce){:is(#board,#twist-board){animation:none!important}}
+@keyframes le-picture{from{opacity:0}}
 html:is([data-level-end=pending],[data-level-end=open]) .ziggle-toast{visibility:hidden}
 html[data-level-end=done] body :is(#completion,#arrow-completion,#lock-done,#sum-done,#twist-done,#weave-done):not([hidden]){position:fixed;z-index:40;top:auto;right:auto;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(820px,calc(100vw - 24px));margin:0;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:10px 12px 10px 18px;border-radius:18px;background:var(--surface,#fff);color:var(--ink);border:1px solid var(--stroke);box-shadow:0 14px 34px rgb(0 0 0/.22);text-align:left;animation:le-dock .28s cubic-bezier(.2,.8,.2,1) both}
 html[data-level-end=done] body :is(#completion,#arrow-completion,#lock-done,#sum-done,#twist-done,#weave-done) :is(#completion-detail,#arrow-result-detail,#lock-done-detail,#sum-done-detail,#sum-marks,#next-sums,#done-detail,#next-weave,#twist-done-detail,#lock-coach,.share-status:empty),html body #completion>span[aria-hidden]{display:none!important}

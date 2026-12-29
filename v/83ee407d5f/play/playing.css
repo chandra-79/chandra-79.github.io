@@ -54,7 +54,6 @@ html[data-play-focus] .game-bar .mode-switch button{min-height:40px!important;fo
 html[data-play-focus] .game-bar .bar-brand{position:relative}
 html[data-play-focus] .game-bar .bar-brand::after{content:"";position:absolute;inset:-7px}
 }
-html[data-letter-window][data-play-focus]:not([data-play-keyboard]) body .word-shell .word-board.crossword-grid{width:max(var(--keyboard-board-width,196px),min(calc(100vw - 42px),var(--focus-board-width,280px)))!important;max-width:none!important}
 html[data-stage]{--header-h:0px;--play-w:960px}
 html[data-stage]:has(.crossword-grid),html[data-stage]:has(.weave-shell){--play-w:1080px}
 html[data-stage]:has(:is(.lock-shell,.memory-shell,.sum-shell)){--play-w:880px}
