@@ -14,18 +14,18 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/play/icons/apple-touch-icon.png">
-  <script type="module" src="/v/e23d333f1d/play/hub.js"></script>
-  <script src="/v/e23d333f1d/play/appearance.js"></script>
-  <script type="module" src="/v/e23d333f1d/play/settings-boot.js"></script>
-  <link rel="stylesheet" href="/v/e23d333f1d/play/appearance.css">
-  <link rel="stylesheet" href="/v/e23d333f1d/play/memory-style.css">
-  <link rel="stylesheet" href="/v/e23d333f1d/play/collection-shell.css">
-  <link rel="stylesheet" href="/v/e23d333f1d/play/level-end.css">
-  <link rel="stylesheet" href="/v/e23d333f1d/play/desktop-read.css">
-  <link rel="stylesheet" href="/v/e23d333f1d/play/compact-focus.css">
-  <link rel="stylesheet" href="/v/e23d333f1d/play/compact.css">
-  <!--modulepreload--><link rel="modulepreload" href="/v/e23d333f1d/play/ad-slots.js"><link rel="modulepreload" href="/v/e23d333f1d/play/daily-journey.js"><link rel="modulepreload" href="/v/e23d333f1d/play/fit.js"><link rel="modulepreload" href="/v/e23d333f1d/play/fx.js"><link rel="modulepreload" href="/v/e23d333f1d/play/game-frame.js"><link rel="modulepreload" href="/v/e23d333f1d/play/howto-boot.js"><link rel="modulepreload" href="/v/e23d333f1d/play/howto-store.js"><link rel="modulepreload" href="/v/e23d333f1d/play/hub-core.js"><link rel="modulepreload" href="/v/e23d333f1d/play/level-end.js"><link rel="modulepreload" href="/v/e23d333f1d/play/library.js"><link rel="modulepreload" href="/v/e23d333f1d/play/memory-engine.js"><link rel="modulepreload" href="/v/e23d333f1d/play/memory-main.js"><link rel="modulepreload" href="/v/e23d333f1d/play/play-assist.js"><link rel="modulepreload" href="/v/e23d333f1d/play/progress.js"><!--/modulepreload-->
-  <script src="/v/e23d333f1d/play/collection-shell.js"></script>
+  <script type="module" src="/v/62a095dbfe/play/hub.js"></script>
+  <script src="/v/62a095dbfe/play/appearance.js"></script>
+  <script type="module" src="/v/62a095dbfe/play/settings-boot.js"></script>
+  <link rel="stylesheet" href="/v/62a095dbfe/play/appearance.css">
+  <link rel="stylesheet" href="/v/62a095dbfe/play/memory-style.css">
+  <link rel="stylesheet" href="/v/62a095dbfe/play/collection-shell.css">
+  <link rel="stylesheet" href="/v/62a095dbfe/play/level-end.css">
+  <link rel="stylesheet" href="/v/62a095dbfe/play/desktop-read.css">
+  <link rel="stylesheet" href="/v/62a095dbfe/play/compact-focus.css">
+  <link rel="stylesheet" href="/v/62a095dbfe/play/compact.css">
+  <!--modulepreload--><link rel="modulepreload" href="/v/62a095dbfe/play/ad-slots.js"><link rel="modulepreload" href="/v/62a095dbfe/play/daily-journey.js"><link rel="modulepreload" href="/v/62a095dbfe/play/fit.js"><link rel="modulepreload" href="/v/62a095dbfe/play/fx.js"><link rel="modulepreload" href="/v/62a095dbfe/play/game-frame.js"><link rel="modulepreload" href="/v/62a095dbfe/play/howto-boot.js"><link rel="modulepreload" href="/v/62a095dbfe/play/howto-store.js"><link rel="modulepreload" href="/v/62a095dbfe/play/hub-core.js"><link rel="modulepreload" href="/v/62a095dbfe/play/level-end.js"><link rel="modulepreload" href="/v/62a095dbfe/play/library.js"><link rel="modulepreload" href="/v/62a095dbfe/play/memory-engine.js"><link rel="modulepreload" href="/v/62a095dbfe/play/memory-main.js"><link rel="modulepreload" href="/v/62a095dbfe/play/play-assist.js"><link rel="modulepreload" href="/v/62a095dbfe/play/progress.js"><!--/modulepreload-->
+  <script src="/v/62a095dbfe/play/collection-shell.js"></script>
   <!-- Ziggle sharing -->
   <meta property="og:title" content="Memory Mischief — free daily memory game | Ziggle">
   <meta property="og:description" content="A free daily memory game: remember the trail while little friends swap places. A few short rounds, three difficulties. Play in your browser, no sign-up.">
@@ -60,7 +60,7 @@
           <div class="stage-heading"><span id="stage-tag" class="stage-tag" hidden></span><h3 id="stage-title">Six friends. A sneaky shuffle.</h3><p id="stage-detail">Watch who lights up, then find them again.</p></div>
           <div class="playground">
             <div id="memory-board" class="memory-board" role="group" aria-label="Six memory friends" aria-describedby="stage-detail"></div>
-            <div id="mm-overlay" class="memory-overlay" hidden><div class="result-symbol" id="result-symbol" aria-hidden="true">✦</div><span class="memory-eyebrow" id="result-kicker"></span><h3 id="result-title" tabindex="-1"></h3><p id="result-detail"></p><div id="result-garden" class="result-garden" aria-hidden="true"></div><button id="mm-continue" class="primary-action"></button><div class="result-more"><button id="mm-more" class="secondary-action" type="button" hidden></button><button id="mm-share" class="secondary-action" type="button" hidden>Share result</button></div><p id="mm-share-status" class="share-status" role="status" aria-live="polite"></p></div>
+            <div id="mm-overlay" class="memory-overlay" hidden><div class="result-symbol" id="result-symbol" aria-hidden="true">✦</div><span class="memory-eyebrow" id="result-kicker"></span><h3 id="result-title" tabindex="-1"></h3><p id="result-detail"></p><button id="mm-continue" class="primary-action"></button></div>
           </div>
           <div class="recall-trail" id="recall-trail" aria-label="Your remembered trail"></div>
           <div class="game-actions"><button id="mm-start" class="primary-action">Let’s make mischief <span aria-hidden="true">→</span></button><button id="mm-replay" class="secondary-action" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.300-5.200M5 4v4h4"/></svg><span>Replay trail</span> <small>−20<span class="sr-only"> sparks</span></small></button><button id="mm-pause" class="secondary-action" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M8.500 6v12M15.500 6v12"/></svg><span>Pause</span></button><button id="mm-stop" class="secondary-action" type="button" hidden>Finish here</button><button id="mm-next" class="primary-action" type="button" hidden>Next round <span aria-hidden="true">→</span></button><button id="mm-again" class="primary-action" type="button" hidden>Another adventure <span aria-hidden="true">→</span></button></div>
@@ -82,6 +82,6 @@
   </main>
   <footer class="memory-footer"><a class="footer-motto" href="/"><img src="/play/art/still/ziggle.webp" alt="" width="28" height="28"><img class="brand-wordmark" src="/play/wordmark.svg" alt="Ziggle" width="83" height="28"></a><p class="footer-more"><a href="mailto:info@ajnacs.com?subject=Ziggle%20feedback">Send feedback</a><a href="mailto:info@ajnacs.com?subject=Thank%20you%20for%20Ziggle">Say thanks</a><button type="button" data-share-page aria-live="polite">Share this page</button></p><span class="legal-links"><a href="/play/blog.html">Blog</a><a href="/about.html">About</a><a href="/about.html#credits">Credits</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/accessibility.html">Accessibility</a></span><small><a href="/about.html#maker"><img data-art="ajnacs" src="/play/art/still/ajnacs.svg" alt="" width="20" height="20">AjnaCS</a> · v1.1</small><span class="footer-note" hidden><span id="mm-save-status">Progress saves in this browser</span></span><p class="footer-copy">© 2026 Ajna Consulting Services. Work by others belongs to them, under its own license.</p></footer>
   <dialog id="memory-dialog" aria-labelledby="memory-help-title"><button id="mm-close-help" class="circle-button dialog-close" aria-label="Close how to play">×</button><h2 id="memory-help-title">How to play</h2><ol><li><strong>Watch.</strong> Friends light up in order. One can light up twice.</li><li><strong>Shuffle.</strong> They change places, so remember faces, not spots.</li><li><strong>Recall.</strong> Tap them in the same order. A <strong>Rewind</strong> round starts from the last one.</li></ol><p>Each round starts at 100 sparks. A mistake or a replay costs some. Take all the time you like.</p><p><strong>Tip:</strong> picture the friends in one little story.</p><button id="mm-help-done" class="primary-action">Got it</button></dialog>
-  <script type="module" src="/v/e23d333f1d/play/memory-main.js"></script>
+  <script type="module" src="/v/62a095dbfe/play/memory-main.js"></script>
 </body>
 </html>
