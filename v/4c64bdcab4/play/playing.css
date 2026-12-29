@@ -70,6 +70,8 @@ html:root body .game-bar.game-bar.game-bar::before,html:root body .game-bar.game
 html:root body .game-bar.game-bar.game-bar>h1{flex:0 1 auto!important;min-width:0;margin:0 8px 0 0!important;font-size:24px!important;line-height:32px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html:root body .game-bar.game-bar.game-bar :is(.bar-chip,.game-bar-items:not(:has(.mode-switch))){display:none!important}
 html:root body .game-bar.game-bar.game-bar>.game-bar-items{flex:none!important;margin:0!important;min-width:0}
+@media(width>=1000px){.game-bar:has(#check-button),.game-bar:has(#check-button) .bar-tools{gap:8px!important}.game-bar:has(#check-button)>h1{flex:none!important}}
+@media(1000px<=width<=1160px){.game-bar:has(#check-button) :is(.mode-menu-button,.bar-tools button){padding:0 11px!important}}
 html:root body .game-bar .bar-brand{flex:none;align-items:center;justify-content:center;width:44px;height:44px;margin:0!important}
 html:root body .game-bar .bar-brand img{display:block;width:42px;height:42px}
 html:root:root:root:root:root body .game-bar.game-bar{box-shadow:none!important;border-image:none}
