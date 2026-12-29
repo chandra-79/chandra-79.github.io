@@ -549,11 +549,6 @@ html[data-play-focus] .game-shell .game-panel>.tools{display:grid!important;grid
 html[data-play-focus] .game-shell .game-panel>.tools .tool-button{padding:4px!important;font-size:11px!important}
 html[data-play-focus] .game-shell .game-panel>.tools :is(.tool-icon,.tool-divider){display:none!important}
 }
-html[data-play-keyboard]:has(.crossword-grid) .collection-header{display:none!important}
-html[data-play-keyboard] .word-shell:has(.crossword-grid) .board-frame{height:var(--focus-board-height,180px)!important;overflow:auto!important;overscroll-behavior:contain;scroll-padding:6px;min-height:120px!important}
-html[data-play-keyboard] .word-shell .crossword-grid{width:max(var(--keyboard-board-width,196px),min(calc(100vw - 42px),var(--focus-board-width,280px)))!important;max-width:none!important}
-html[data-play-keyboard] body .word-shell .crossword-grid.word-board{aspect-ratio:var(--cols)/var(--rows)!important;height:auto!important}
-html[data-play-keyboard] .crossword-cell input{font-size:16px!important}
 @media(max-width:650px) and (min-height:480px){
 html[data-play-focus] .game-shell .game-panel{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:0!important}
 html[data-play-focus] .game-shell .board-hud{grid-area:1/1!important;width:auto!important;min-width:0!important;gap:6px!important;padding:6px!important}
