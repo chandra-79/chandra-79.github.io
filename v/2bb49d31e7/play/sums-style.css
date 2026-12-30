@@ -142,3 +142,11 @@ html body #sum-hint#sum-hint{display:inline-flex;align-items:center;justify-cont
 @media (width<=650px) and (height<=680px){html[data-play-focus] .sum-top>div{display:none}html[data-play-focus] .focus-round-picker.focus-round-picker{width:min(192px,calc(100% - 122px))}}
 html[data-wide-bar]:root body .sum-shell .sum-top.sum-top{position:absolute;margin:0!important}
 html:root body .sum-shell .tile.hinted .tile-key{color:#3a2a00}
+@media (height<=430px) and (orientation:landscape){html:root body .sum-shell .round-tabs>button:not(#_){min-height:32px!important;padding:2px 6px!important;font-size:11px!important;line-height:1.15!important}}
+@media (height<=520px) and (orientation:landscape){html[data-play-focus]:root:root body .sum-shell .sum-board.sum-board{padding:10px 16px!important;gap:4px 18px}
+html[data-play-focus]:root:root body main.sum-shell .op.op:not(#_){width:40px;height:40px;min-height:0!important;font-size:22px}}
+@media (width<=360px){html:root body .sum-shell .focus-round-picker.focus-round-picker{right:0;width:calc(100% - 132px)}}
+@media (width<=650px) and (height<=600px){html[data-play-focus]:root:root body .sum-shell .sum-board.sum-board{padding:10px 16px!important;gap:6px}
+html[data-play-focus]:root:root body main.sum-shell .op.op:not(#_){width:48px;height:48px}
+html[data-play-focus]:root:root body .sum-shell .sum-tools{margin-top:10px!important}}
+@media (width<=650px){html:root body .sum-shell .sum-top .focus-round-picker.focus-round-picker{margin-left:12px!important}}
