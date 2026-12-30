@@ -1,0 +1,103 @@
+html[data-stage]:has(main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell)){--play-w:960px}
+html[data-stage]:has(main.cube-shell){--play-w:1080px}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell){padding-inline:var(--shell-pad)}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) :is(.type-layout,.uni-layout,.pal-layout,.cube-layout,.vocab-layout,.atlas-layout){display:block!important}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) :is(.type-card,.uni-card,.pal-card,.cube-main,.vocab-card,.atlas-card){box-sizing:border-box;margin:0 0 calc(var(--d) + 24px)!important;padding:24px!important;border:0!important;border-radius:24px!important;background:var(--surface)!important;box-shadow:inset 0 0 0 1px var(--rim),inset 0 1px 0 var(--shine),0 var(--d) 0 var(--side),0 calc(var(--d) + 14px) 28px -12px var(--shade)!important}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) :is(.type-top,.uni-top,.pal-top,.cube-top,.vocab-top,.atlas-top){margin:0 0 16px!important;min-height:0}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) :is(.type-top,.uni-top,.pal-top,.cube-top,.vocab-top,.atlas-top)>div{display:flex;flex:1;flex-direction:row-reverse;align-items:baseline;justify-content:space-between;gap:16px;min-width:0}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) :is(.type-top,.uni-top,.pal-top,.cube-top,.vocab-top,.atlas-top) h2{margin:0 auto 0 0!important;font-size:26px;line-height:32px}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) :is(.type-kicker,.uni-kicker,.pal-kicker,.cube-kicker,.vocab-kicker,.atlas-kicker){flex:none;color:var(--muted);font-size:14px;font-weight:600;line-height:20px;letter-spacing:0;text-transform:lowercase}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) :is(.type-kicker,.uni-kicker,.pal-kicker,.cube-kicker,.vocab-kicker,.atlas-kicker)::first-letter{text-transform:uppercase}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) .circle-button[id$="-help"]{position:absolute;width:1px;height:1px;min-width:0;min-height:0;overflow:hidden;clip-path:inset(50%)}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) .mode-tabs{gap:4px!important;margin:0 0 16px!important;padding:4px 4px calc(3px + var(--d))!important;border:0!important;border-radius:14px!important;background:var(--tray)!important;box-shadow:inset 0 0 0 1px var(--rim),inset 0 2px 4px var(--shade)!important}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) .mode-tabs>button{min-width:0;min-height:40px!important;margin:0!important;padding:0 4px!important;border:0!important;border-radius:10px!important;background:none!important;color:var(--ink)!important;font-size:14px;font-weight:700;box-shadow:none!important}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) .mode-tabs>button[aria-pressed=true]{background:var(--face)!important;box-shadow:inset 0 1px 0 var(--shine),0 calc(var(--d) - 1px) 0 var(--side)!important}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) :is(.type-blurb,.uni-blurb,.pal-blurb,.cube-blurb){margin:0 0 16px!important;color:var(--muted);font-size:15px!important;line-height:24px!important}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) :is(.secondary-button,.mini-button,.chooser button,.chips button,.test-options button,.option,.choice,.pad-key,.detail-copy,.region-tile,.pool-item:where(:not(.pool-cards *)),.kc:where(:not(.key-legend *)),.drop):where(:not(#game-drawer *)){--e:var(--side);--kd:calc(var(--d) - 1px);margin-bottom:var(--kd);border:0!important;border-radius:12px;background:var(--face);color:var(--ink);box-shadow:inset 0 0 0 1px var(--rim),inset 0 1px 0 var(--shine),0 var(--kd) 0 var(--e)!important;transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s cubic-bezier(.2,.8,.2,1),background-color .16s}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) .primary-button:where(:not(#game-drawer *)){--e:var(--lit-side);--kd:var(--d);margin-bottom:var(--d);border:0!important;border-radius:14px!important;background:var(--lit)!important;color:var(--lit-ink)!important;font-weight:750;box-shadow:inset 0 1px 0 #ffffff6b,0 var(--d) 0 var(--lit-side),0 calc(var(--d) + 6px) 12px -4px var(--shade)!important;transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s cubic-bezier(.2,.8,.2,1)}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) .primary-button:disabled{opacity:.55}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) :is(.primary-button,.secondary-button,.mini-button,.chooser button,.chips button,.test-options button,.option,.choice,.pad-key,.detail-copy,.region-tile,.pool-item):not(:disabled,.pool-cards *):where(:not(#game-drawer *)):active{transform:translateY(calc(var(--kd) - 1px));box-shadow:inset 0 0 0 1px var(--rim),0 1px 0 var(--e)!important;transition-duration:.06s}
+@media(hover:hover){html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) :is(.secondary-button,.mini-button,.chooser button,.chips button,.test-options button,.option,.choice,.pad-key,.detail-copy,.region-tile):not(:disabled,[aria-pressed=true]):where(:not(#game-drawer *)):hover{background:color-mix(in srgb,var(--face) 94%,var(--ink))}}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) :is(.chooser,.chips,.test-options) button[aria-pressed=true]{--e:var(--lit-side);background:color-mix(in srgb,var(--lit) 26%,var(--face));color:var(--ink)}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) :is(.option.is-answer,.choice.right){--e:#0f5a37;--shine:#ffffff4d;--rim:transparent;background:#1f8a57!important;color:#fff!important;opacity:1}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) :is(.option.is-wrong,.choice.wrong){--e:color-mix(in srgb,var(--danger) 70%,var(--side));background:color-mix(in srgb,var(--danger) 18%,var(--face))!important;opacity:1}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) :is(.option.is-answer) :is(.opt-mark,.opt-text,.opt-key),html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) .choice.right kbd{color:#fff;background:none}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) :is(.option,.choice):disabled:not(.is-answer,.is-wrong,.right,.wrong){opacity:.6}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) :is(.options,.choices,.chooser,.region-grid,.pool:not(.pool-cards)){gap:13px 12px}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) :is(.object-row,.shape-row,.face-grid,.date-list,.recall-spots,.deck)>li,html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) .timer-stats>div{border:0!important;border-radius:12px;background:var(--tray);box-shadow:inset 0 0 0 1px var(--rim)}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) .frame-drawer .secondary-button{border:0!important;background:var(--face)!important;color:var(--ink)!important;margin-bottom:var(--d);box-shadow:inset 0 0 0 1px var(--rim),inset 0 1px 0 var(--shine),0 var(--d) 0 var(--side)!important}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) .browse-pages :is([aria-current],[aria-pressed=true]){border:0!important;background:var(--lit)!important;color:var(--lit-ink)!important}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) .atlas-kicker{display:block}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) .atlas-top .atlas-kicker{display:none}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) .atlas-meter{margin:0 0 20px}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) .atlas-status{min-height:0;margin:0 0 12px}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) .stage{min-height:0}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) .actions-row+.note,html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) .word-card+.note{margin-top:16px}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) :is(.type-stage,.rain-field,.prompt,.cube-card,.timer-display,.spot-card,.scramble-box,.coach,.round-result,.type-result,.browse-grid,.pool,.review-bar,.major-prompt,.word-detail):not([data-state^=warn]){border:0!important;border-radius:16px!important;background:var(--tray)!important;box-shadow:inset 0 0 0 1px var(--rim),inset 0 2px 4px var(--shade)!important}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) :is(.word-card,.lesson,.today-card,.atlas-meter,.mini-card){border:0!important;background:none!important;box-shadow:none!important;padding-block:0!important}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) :is(.word-card,.today-card,.atlas-meter,.mini-card){padding-inline:0!important}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) .lesson{margin:0 0 20px;padding-left:22px!important;line-height:24px}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) .today-card{margin:0 0 24px}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) .word-example{border-left:3px solid var(--lit);padding-left:16px}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) .word-pos{padding:0;background:none;color:var(--muted);font-size:14px;font-weight:600;text-transform:none;letter-spacing:0}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) :is(.meter-bar,.r-bar){border:0!important;background:var(--tray)!important;box-shadow:inset 0 0 0 1px var(--rim)}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) :is(.type-stage,.cube-wrap,.rain,.timer-display):focus-visible{outline:2px solid var(--accent)!important;outline-offset:-2px!important}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) :is(.dot,.spot-dots span):not(.now,.right,.wrong,.seen){background:var(--tray);box-shadow:inset 0 0 0 1px var(--rim)}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) .type-live strong{color:var(--ink);font-size:26px}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) .keymap{gap:8px}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) .kc.kc{border-radius:10px}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) .kc.locked{--e:transparent;background:none;box-shadow:inset 0 0 0 1px var(--rim)!important}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) .kc.next{--e:var(--lit-side);outline:0;background:var(--lit);color:var(--lit-ink)}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) .kc.next :is(b,i){color:var(--lit-ink)}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) .word-tile:not([data-lit]){border:0!important;background:var(--tray);box-shadow:inset 0 0 0 1px var(--rim)}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) .word-tile[data-lit]{border:0!important;background:color-mix(in srgb,var(--lit) 26%,var(--face));box-shadow:inset 0 1px 0 var(--shine),0 3px 0 var(--lit-side)}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) .region-tile{--kd:var(--d);border-radius:16px}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) .touch-note{margin:0 0 12px;border-radius:12px;background:var(--tray);color:var(--ink);box-shadow:inset 0 0 0 1px var(--rim)}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) :is(select,input:not([type=checkbox],[type=radio],[type=range]),textarea):where(:not(#game-drawer *)){min-height:44px;border:0!important;border-radius:12px!important;background-color:var(--tray);box-shadow:inset 0 0 0 1px var(--rim),inset 0 2px 4px var(--shade);color:var(--ink)}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) details>summary:where(:not(#game-drawer *)){color:var(--ink);font-weight:700}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) .frame-drawer .level-list{gap:0}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) .frame-drawer .level-list button{min-height:44px;margin:0 0 calc(var(--d) + 4px);border:0!important;border-radius:12px;background:var(--face);box-shadow:inset 0 0 0 1px var(--rim),inset 0 1px 0 var(--shine),0 var(--d) 0 var(--side)!important;color:var(--ink)}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) .frame-drawer .level-list button:is(.current,[aria-pressed=true],[aria-current=true]){--side:var(--lit-side);background:color-mix(in srgb,var(--lit) 24%,var(--face))}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) .frame-drawer .level-list button:disabled{background:none;box-shadow:inset 0 0 0 1px var(--rim)!important;color:var(--muted)}
+@media (width<=650px){html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell){padding-inline:12px!important}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) :is(.type-card,.uni-card,.pal-card,.cube-main,.vocab-card,.atlas-card){padding:16px!important;border-radius:20px!important}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) :is(.type-top,.uni-top,.pal-top,.cube-top,.vocab-top,.atlas-top) h2{font-size:22px!important;line-height:28px}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) .kc.kc{border-radius:7px}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) .mode-tabs>button{padding:0 2px!important;font-size:13px!important;white-space:nowrap}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) details:has(>summary):where(:not(#game-drawer *,.pad-box)){margin:0 0 16px;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) .cube-card{margin-bottom:16px}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) :is(.type-kicker,.uni-kicker,.pal-kicker,.cube-kicker,.vocab-kicker,.atlas-kicker){font-size:13px}}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) select{max-width:100%}
+@media (width<=650px) and (height<=620px){html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) :is(.type-card,.uni-card,.pal-card,.cube-main,.vocab-card,.atlas-card){padding:12px!important}
+html:root:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) .game-bar.game-bar.game-bar{padding:8px 0 calc(8px + var(--d))!important}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) :is(.type-top,.uni-top,.pal-top,.cube-top,.vocab-top,.atlas-top){margin:0 0 8px!important}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) :is(.type-top,.uni-top,.pal-top,.cube-top,.vocab-top,.atlas-top) h2{font-size:18px!important;line-height:24px!important}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) .mode-tabs,html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) :is(.type-blurb,.uni-blurb,.pal-blurb,.cube-blurb){margin:0 0 8px!important}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) :is(.type-blurb,.uni-blurb,.pal-blurb,.cube-blurb){font-size:14px!important;line-height:20px!important}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) .cube-card{margin-bottom:8px}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) .keymap{gap:6px;margin-top:8px}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) .study-foot{margin-top:8px}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) .touch-note{margin:0 0 8px}
+html[data-play-focus]:root body main.cube-shell .cube-wrap{height:112px!important}}
+@media (height<=430px) and (orientation:landscape){
+html:root:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell,.vocab-shell,.atlas-shell) :is(.type-card,.uni-card,.pal-card,.cube-main,.vocab-card,.atlas-card){padding:12px 16px!important}
+html:root:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell,.vocab-shell,.atlas-shell) :is(.mode-tabs,.type-top,.cube-top,.pal-top,.uni-top){margin-bottom:8px!important}
+html:root:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell,.vocab-shell,.atlas-shell) .mode-tabs>button{height:32px!important;min-height:32px!important}
+html:root:root body .cube-shell .cube-blurb{margin-bottom:8px!important;font-size:14px;line-height:20px}}
+@media (width<=650px) and (orientation:portrait) and (height<=760px){html:root:root body main.uni-shell :is(.mode-tabs,.uni-top){margin-bottom:8px!important}}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) .frame-drawer .level-list button:is(.current,[aria-pressed=true],[aria-current=true]) :is(.lv-goal,small){color:var(--ink)}
+@media (width<=650px) and (height<=430px) and (orientation:landscape){
+html[data-play-focus]:root body main.uni-shell #quiz-live:not([hidden]){display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,1fr);gap:4px 12px}
+html[data-play-focus]:root body main.uni-shell #quiz-live>:is(.quiz-progress,.dots){grid-column:1/-1;margin:0!important}
+html[data-play-focus]:root body main.uni-shell #quiz-live>.prompt{grid-column:1;grid-row:3/span 2;align-self:start;margin:0!important}
+html[data-play-focus]:root body main.uni-shell #quiz-live>.question{grid-column:2;grid-row:3;margin:0!important}
+html[data-play-focus]:root body main.uni-shell #quiz-live>.options{grid-column:2;grid-row:4;gap:8px}
+html[data-play-focus]:root body main.uni-shell #quiz-live>.options .option{min-height:52px!important;padding-block:4px!important}
+html[data-play-focus]:root body main.uni-shell #quiz-live>.options :is(.opt-emoji,.flag-box svg){font-size:26px!important;max-height:32px}
+html[data-play-focus]:root body main.uni-shell #quiz-live>.feedback{grid-column:2;grid-row:5;margin:0!important;min-height:20px!important}
+html[data-play-focus]:root body main.uni-shell #quiz-live>.quiz-next{grid-column:1;grid-row:4/span 2;align-self:end;margin:0 0 4px!important}
+html[data-play-focus]:root body main.uni-shell .round-result:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 12px}
+html[data-play-focus]:root body main.uni-shell .round-result>:is(h3,.round-score,#round-detail){grid-column:1}
+html[data-play-focus]:root body main.uni-shell .round-result>.result-actions{grid-column:2;grid-row:1/span 2;align-self:center}
+html[data-play-focus]:root body main.uni-shell .round-result>.missed-review{grid-column:2;grid-row:3;margin:0;padding:0;border:0}
+html[data-play-focus]:root body main.uni-shell .round-result>.share-status{grid-column:2;grid-row:4;margin:0}}
