@@ -268,6 +268,15 @@ html[data-motion=calm][data-home-ready] #ziggle-home{animation:none}
 .today-list a.just-done .today-check{animation:today-tick .5s .3s both}
 :root[data-motion=calm] .today-list.afloat .today-art,:root[data-motion=calm] .today-list a.just-done .today-check{animation:none}
 @media (prefers-reduced-motion:reduce){.today-list.afloat .today-art,.today-list a.just-done .today-check{animation:none}}
+#ziggle-home .home-riddle{box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;min-height:52px;margin:0 0 20px;padding:0;border:0;border-radius:14px;background:none;box-shadow:none;color:var(--ink);font-family:inherit;text-align:left;cursor:pointer}
+.riddle-lens{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#ffc43d;color:#231f1a;box-shadow:0 3px 0 #c9922a}
+.riddle-words{flex:1;min-width:0;color:var(--muted);font-size:14px;font-weight:400;line-height:20px}
+.riddle-words b{display:block;color:var(--ink);font-size:16px;font-weight:700;line-height:22px}
+.riddle-pips{display:grid;grid-template-columns:repeat(4,10px);gap:4px}
+.riddle-pips i{height:10px;border-radius:3px;background:var(--tray)}
+.riddle-pips .on{background:#ffc43d;box-shadow:0 1px 0 #c9922a}
+.riddle-solve{flex:none;padding:10px 16px;border-radius:12px;background:var(--face);box-shadow:inset 0 0 0 1px var(--rim),0 3px 0 var(--side);font-size:14px;font-weight:700;line-height:20px}
+@media (hover:hover){#ziggle-home .home-riddle:hover .riddle-lens{filter:brightness(1.05)}}
 #ziggle-home .home-cta{--p:0px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin:0 0 var(--d);padding:11px 16px 9px;border-radius:14px;background:var(--lit);color:var(--lit-ink);font-size:17px;font-weight:800;line-height:24px;text-align:center;transform:translateY(var(--p));transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s cubic-bezier(.2,.8,.2,1),filter .12s;box-shadow:inset 0 1px 0 #ffffff6b,0 calc(var(--d) - var(--p)) 0 var(--lit-side),0 calc(var(--d) + 1px - var(--p)) 2px var(--shade),0 calc(var(--d) + 6px - var(--p)) 12px -2px var(--shade)}
 #ziggle-home .home-cta:active{--p:var(--d);transform:translateY(var(--p))!important;transition-duration:.06s}
 @media (hover:hover){#ziggle-home .home-cta:hover{filter:brightness(1.05)}}
