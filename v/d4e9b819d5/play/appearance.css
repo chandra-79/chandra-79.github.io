@@ -110,7 +110,7 @@ html[data-kids="true"] [data-tip-link],html[data-app="true"] [data-tip-link]{dis
 :root[data-look="slate"][data-appearance="dark"]{--paper:#141716;--surface:#262b28;--surface-soft:#2f3532;--ink:#f4f1e8;--muted:#c1c9c4;--accent:#e49a66;--accent-soft:#402a1b;--stroke:#434b47;--secondary:#8fc9b0;--citrus-ink:#1c262e}
 :root[data-look]:not([data-look="contrast"]) :is(.panel,.leaderboard,.history-card,.training-card,.post-card){border-radius:var(--r-card);border-width:var(--bw);box-shadow:var(--lift)}
 :root[data-look]:not([data-look="contrast"]) :is(.primary-button,.primary-action,.secondary-button,.home-cta,.appearance-toggle){border-radius:var(--r-btn)}
-:root[data-look]:not([data-look="contrast"]) :is(.egg-card,.ad-slot,.blog-promise,.post-thumb,.game-panel,.board-card,.puzzle-card,.word-list-card,.lock-card,.memory-card,.sum-card,.sum-board,.weave-card,.loom,.twist-card,.twist-wrap,.type-card,.type-stage,.uni-card,.quiz-start,.pal-card,.cube-card,.cube-main,.lesson,.atlas-card,.atlas-meter,.vocab-card,.word-card){border-radius:min(var(--r-card),18px)!important}
+:root[data-look]:not([data-look="contrast"]) :is(.egg-card,.ad-slot,.post-thumb,.game-panel,.board-card,.puzzle-card,.word-list-card,.lock-card,.memory-card,.sum-card,.sum-board,.weave-card,.loom,.twist-card,.twist-wrap,.type-card,.type-stage,.uni-card,.quiz-start,.pal-card,.cube-card,.cube-main,.lesson,.atlas-card,.atlas-meter,.vocab-card,.word-card){border-radius:min(var(--r-card),18px)!important}
 :root[data-look]{--lift:none}
 :root[data-look="press"]{--r-card:0px;--r-btn:0px;--bw:2px;--hf:var(--f4);--ls:.02em}
 :root[data-look="storybook"]{--r-card:26px;--r-btn:999px;--bw:2px}

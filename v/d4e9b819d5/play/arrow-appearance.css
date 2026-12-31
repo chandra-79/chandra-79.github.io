@@ -23,8 +23,7 @@
 .daily-stats span:not(.stat-icon){color:var(--muted)}
 .stat-days{background:var(--surface);color:var(--accent)}
 .stat-streak{color:#9c472e;background:#ffe5dc}
-.stat-points{background:var(--citrus);color:var(--citrus-ink)}
-.stat-points span:not(.stat-icon){color:var(--citrus-ink)}
+.stat-points{color:var(--ink)}
 .stat-wins{background:var(--mint-soft);color:var(--mint-ink)}
 .theme-option.active,.level-cell.current{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
 .arrow-command input::placeholder,.email-signup input::placeholder{color:var(--muted)}
@@ -33,8 +32,9 @@
 .arrow-command button:not(:disabled):hover,.primary-button:hover{background:var(--accent);filter:brightness(.92)}
 .arrow-command button:disabled{background:var(--surface-soft);color:var(--muted)}
 .daily-invitation{background:var(--citrus);border-color:var(--citrus)}
-.invitation-icon{color:var(--citrus-ink);background:#c8e35e}
-.daily-invitation strong,.daily-invitation p,.daily-invitation small{color:var(--citrus-ink)}
+.invitation-icon{color:#35421d;background:#c8e35e}
+.daily-invitation strong{color:var(--ink)}
+.daily-invitation :is(p,small){color:var(--muted)}
 .daily-invitation button{color:#35421d;background:#f5ffd6;border-color:#a7c747}
 .daily-invitation button:hover{background:#fff}
 .board-dot{fill:var(--muted);opacity:.25}
@@ -68,8 +68,7 @@
 :root[data-appearance=dark] .arrow-ink,:root[data-appearance=dark] .arrow-head{filter:brightness(1.5)saturate(.8)}
 :root[data-appearance=dark] .theme-preview path[style*=ffffff]{stroke:var(--surface-soft)!important}
 :root[data-appearance=dark] .daily-invitation{background:#2e3725;border-color:#59693c}
-:root[data-appearance=dark] .daily-invitation strong,:root[data-appearance=dark] .daily-invitation p,:root[data-appearance=dark] .daily-invitation small{color:#e1edc6}
-:root[data-appearance=dark] .daily-invitation .invitation-icon{background:var(--citrus)}
+:root[data-appearance=dark] .daily-invitation .invitation-icon{background:var(--citrus);color:var(--citrus-ink)}
 :root[data-appearance=dark] .daily-invitation button{background:var(--citrus);border-color:var(--citrus);color:var(--citrus-ink)}
 :root[data-appearance=dark] .daily-invitation button:hover{background:#e8ff9d}
 @media (width<=360px){.tools{gap:3px}

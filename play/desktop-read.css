@@ -56,7 +56,6 @@ html[data-wide-bar] body .game-bar :is(.focus-toggle,.assist-open,.drawer-button
 :where(body){text-wrap-style:pretty}
 :where(h1,h2,h3,h4,h5,h6,legend,figcaption,button,summary,[class*=title],[class*=kicker],[class*=eyebrow],[class*=name]){text-wrap-style:balance}
 html[data-settling] body{opacity:0}@media (prefers-reduced-motion:no-preference){html:not([data-motion=calm]) body{transition:opacity .16s}}
-.promo-text strong.promo-brand{font:italic 17px/1.2 "Apple Chancery","Lucida Calligraphy","Monotype Corsiva","URW Chancery L",serif}
 @media (pointer:coarse){html:root body>.collection-header :is(.header-button,.collection-menu>summary,.nav-group>summary,.nav-link){position:relative}html:root body>.collection-header :is(.header-button,.collection-menu>summary,.nav-group>summary,.nav-link)::before{content:"";position:absolute;inset:-5px -1px}}
 html body :is(#hint-button,#hint-top,#twist-hint,#sum-hint,#lock-hint,#reveal-letter):is(button){background:var(--citrus)!important;color:var(--citrus-ink)!important;border-color:transparent!important;border-radius:12px!important}
 html body :is(#hint-count,#hint-top-count,#twist-hints,#sum-hints){box-sizing:border-box;display:inline-block;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--citrus-ink)!important;color:var(--citrus)!important;font-size:11px;font-weight:800;line-height:18px;text-align:center;text-box:normal}

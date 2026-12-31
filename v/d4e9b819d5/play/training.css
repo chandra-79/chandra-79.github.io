@@ -85,3 +85,19 @@ html:root:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell,.vocab
 html:root:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell,.vocab-shell,.atlas-shell) .mode-tabs>button{height:32px!important;min-height:32px!important}
 html:root:root body .cube-shell .cube-blurb{margin-bottom:8px!important;font-size:14px;line-height:20px}}
 @media (width<=650px) and (orientation:portrait) and (height<=760px){html:root:root body main.uni-shell :is(.mode-tabs,.uni-top){margin-bottom:8px!important}}
+html:root body main:is(.type-shell,.uni-shell,.pal-shell,.cube-shell) .frame-drawer .level-list button:is(.current,[aria-pressed=true],[aria-current=true]) :is(.lv-goal,small){color:var(--ink)}
+@media (width<=650px) and (height<=430px) and (orientation:landscape){
+html[data-play-focus]:root body main.uni-shell #quiz-live:not([hidden]){display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,1fr);gap:4px 12px}
+html[data-play-focus]:root body main.uni-shell #quiz-live>:is(.quiz-progress,.dots){grid-column:1/-1;margin:0!important}
+html[data-play-focus]:root body main.uni-shell #quiz-live>.prompt{grid-column:1;grid-row:3/span 2;align-self:start;margin:0!important}
+html[data-play-focus]:root body main.uni-shell #quiz-live>.question{grid-column:2;grid-row:3;margin:0!important}
+html[data-play-focus]:root body main.uni-shell #quiz-live>.options{grid-column:2;grid-row:4;gap:8px}
+html[data-play-focus]:root body main.uni-shell #quiz-live>.options .option{min-height:52px!important;padding-block:4px!important}
+html[data-play-focus]:root body main.uni-shell #quiz-live>.options :is(.opt-emoji,.flag-box svg){font-size:26px!important;max-height:32px}
+html[data-play-focus]:root body main.uni-shell #quiz-live>.feedback{grid-column:2;grid-row:5;margin:0!important;min-height:20px!important}
+html[data-play-focus]:root body main.uni-shell #quiz-live>.quiz-next{grid-column:1;grid-row:4/span 2;align-self:end;margin:0 0 4px!important}
+html[data-play-focus]:root body main.uni-shell .round-result:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 12px}
+html[data-play-focus]:root body main.uni-shell .round-result>:is(h3,.round-score,#round-detail){grid-column:1}
+html[data-play-focus]:root body main.uni-shell .round-result>.result-actions{grid-column:2;grid-row:1/span 2;align-self:center}
+html[data-play-focus]:root body main.uni-shell .round-result>.missed-review{grid-column:2;grid-row:3;margin:0;padding:0;border:0}
+html[data-play-focus]:root body main.uni-shell .round-result>.share-status{grid-column:2;grid-row:4;margin:0}}
