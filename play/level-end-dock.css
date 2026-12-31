@@ -1,6 +1,12 @@
 html:is([data-level-end=pending],[data-level-end=open],[data-level-end=leaving]) :is(#completion,#arrow-completion,#lock-done,#sum-done,#twist-done,#weave-done){display:none!important}
 html:is([data-level-end=pending],[data-level-end=open]) body:has(:is(#arrow-completion,#twist-done):not([hidden])) :is(#board,#twist-board){animation:le-picture .3s .12s ease-out backwards}
-html[data-motion=calm] :is(#board,#twist-board){animation:none!important}
+.le-away{opacity:0!important;transition:opacity .26s!important;pointer-events:none}
+:is(#twist-wrap.le-seat,#twist-wrap.le-seat .twist-stage,#x .le-frame,.le-frame){overflow:visible!important;background-color:transparent!important;border-color:transparent!important;box-shadow:none!important;background-image:none!important;transition:background-color .26s,border-color .26s}
+.le-lost :is(.arrow-group,.tw-arrow):not([data-met]){opacity:.28;transition:opacity .4s .5s}
+.le-seat{transition:none!important;position:relative;z-index:5;transform-origin:50% 50%;pointer-events:none}
+html[data-slide] *{scroll-behavior:auto!important}
+html[data-slide][data-level-next] :is(#board-frame,#sudoku-board,#lock-board,#weave-sky,#sum-tiles,#memory-board,#twist-board,#board-viewport){animation:none!important}
+html[data-motion=calm] :is(#board,#twist-board),html[data-motion=calm] .le-away{animation:none!important;transition:none!important}
 @media (prefers-reduced-motion:reduce){:is(#board,#twist-board){animation:none!important}}
 @keyframes le-picture{from{opacity:0}}
 html:is([data-level-end=pending],[data-level-end=open]) .ziggle-toast{visibility:hidden}

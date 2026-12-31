@@ -93,3 +93,18 @@ html[data-stage]:root:root body .game-bar.game-bar.game-bar>h1::before{display:i
 @media (width<=340px){html:root:root:root body main .restart-key.restart-key{width:44px!important;min-width:0!important;padding:0!important}html:root:root:root body main :is(#hint-button,#hint-top,#reveal-letter,#give-up):not(#_){padding:0 8px!important}}
 @media (width<=385px){html:root:root:root body .word-shell:has(.crossword-grid) #hint-button>[aria-hidden]:first-child{display:none!important}html:root:root:root body .word-shell:has(.crossword-grid) #hint-button{padding:0 12px!important}}
 @media (width<=340px){html:root:root:root body .word-shell:has(.crossword-grid) :is(.timer,.timer-chip,.game-timer,#pause-button,#timer){display:none!important}}
+html[data-slide]::view-transition-old(root){animation:slide-out .46s cubic-bezier(.22,.8,.24,1) both}
+html[data-slide]::view-transition-new(root){animation:slide-in .46s cubic-bezier(.22,.8,.24,1) both}
+html[data-slide=home]::view-transition-old(root){animation-name:slide-fade}
+html[data-slide=home]::view-transition-new(root){animation-name:slide-rise}
+html[data-slide=home] #games-grid{view-transition-name:day-tiles}
+html[data-slide=home]::view-transition-old(day-tiles),html[data-slide=home]::view-transition-new(day-tiles){height:100%}
+html[data-slide=home]::view-transition-group(day-tiles){animation-duration:.56s;animation-timing-function:cubic-bezier(.22,.8,.24,1)}
+html[data-slide][data-settling]{overflow-x:hidden}html[data-slide][data-settling] body{position:relative;overflow-x:clip}
+html[data-slide]:not([data-slide=home]) main .game-bar{view-transition-name:game-bar}
+html[data-slide][data-settling]::view-transition-group(*),html[data-slide][data-settling]::view-transition-old(*),html[data-slide][data-settling]::view-transition-new(*){animation-play-state:paused}
+@media (prefers-reduced-motion:no-preference){html[data-slide]:not([data-motion=calm]) body{transition:none}}
+@keyframes slide-fade{to{opacity:0}}
+@keyframes slide-rise{from{opacity:0;transform:translateY(24px)}}
+@keyframes slide-out{to{transform:translateX(-100%)}}
+@keyframes slide-in{from{transform:translateX(100%)}}

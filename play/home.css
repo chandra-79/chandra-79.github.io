@@ -369,3 +369,10 @@ html:root body .stats-list h3{margin:0 0 4px;font-family:inherit;font-size:16px;
 @media (width<=359px){#ziggle-home :is(.home-card,.today-card){padding:16px}.today-ring{width:56px;height:56px}.today-list a{font-size:12px}.week-squares,.week-card .week-slots{grid-template-columns:repeat(7,32px)}.week-squares i,.week-card .week-tile{height:32px}.train-tile{font-size:13px;gap:8px}.train-tile img{width:36px;height:36px}}
 @media (width<=300px){.games-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.week-squares,.week-card .week-slots{grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}.train-row{grid-template-columns:minmax(0,1fr)}.card-top{flex-wrap:wrap}}
 .archive-state{white-space:nowrap}
+html[data-day-done] .games-grid{gap:16px;align-content:center}
+html[data-day-done] .today-list a.done{position:relative;box-sizing:border-box;width:100%;min-height:0;gap:4px;padding:12px 4px 8px;border-radius:18px;background:var(--k,var(--tray));box-shadow:inset 0 1px 0 #ffffff6b,0 var(--d) 0 color-mix(in srgb,var(--k,var(--side)) 62%,#231f1a);color:#231f1a}
+html[data-day-done] .today-list li{align-items:start}
+html[data-day-done] .today-list a.done .today-ring{width:72px;height:72px}
+html[data-day-done] .today-list a.done :is(.today-name,.today-check){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.today-result{position:absolute;right:-4px;bottom:-6px;display:grid;place-items:center;width:26px;height:26px;border:3px solid #fffaf1;border-radius:50%;background:#1f7f4f;color:#fffaf1;box-sizing:border-box}
+@media (width<=650px){html[data-day-done] .games-grid{gap:12px 8px}html[data-day-done] .today-list a.done{padding:8px 4px 6px}html[data-day-done] .today-list a.done .today-ring{width:48px;height:48px}}
