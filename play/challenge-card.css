@@ -1,0 +1,10 @@
+html:root body dialog.friend-card{width:min(400px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 24px);padding:0 20px 20px;overflow:hidden auto;text-align:center}
+.friend-card canvas{display:block;width:calc(100% + 40px);height:auto;margin:0 -20px}
+.friend-card .friend-face{display:block;width:92px;height:92px;margin:-40px auto 2px;position:relative}
+html:root body dialog.friend-card h2{margin:0 0 6px;font-size:27px;line-height:32px;text-align:center}
+.friend-card p{margin:0;font-size:17px;line-height:24px;text-wrap:balance}
+.friend-card .friend-same{margin:6px 0 18px;color:var(--muted);font-size:14px;line-height:20px}
+html:root body dialog.friend-card .dialog-close{position:absolute;top:12px;right:12px}
+@media (max-height:520px) and (orientation:landscape){html:root body dialog.friend-card{display:grid;grid-template-columns:1fr 1fr;column-gap:20px;align-content:center;width:min(640px,calc(100vw - 32px));padding:0 20px 16px 0}
+html:root body dialog.friend-card:not([open]){display:none}
+.friend-card canvas{grid-row:1/6;width:100%;height:100%;object-fit:cover;margin:0;margin-bottom:-16px}.friend-card .friend-face{width:64px;height:64px;margin:12px auto 0}}
