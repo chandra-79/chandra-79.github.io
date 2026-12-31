@@ -271,6 +271,11 @@ html[data-motion=calm][data-home-ready] #ziggle-home{animation:none}
 #ziggle-home .home-cta{--p:0px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin:0 0 var(--d);padding:11px 16px 9px;border-radius:14px;background:var(--lit);color:var(--lit-ink);font-size:17px;font-weight:800;line-height:24px;text-align:center;transform:translateY(var(--p));transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s cubic-bezier(.2,.8,.2,1),filter .12s;box-shadow:inset 0 1px 0 #ffffff6b,0 calc(var(--d) - var(--p)) 0 var(--lit-side),0 calc(var(--d) + 1px - var(--p)) 2px var(--shade),0 calc(var(--d) + 6px - var(--p)) 12px -2px var(--shade)}
 #ziggle-home .home-cta:active{--p:var(--d);transform:translateY(var(--p))!important;transition-duration:.06s}
 @media (hover:hover){#ziggle-home .home-cta:hover{filter:brightness(1.05)}}
+#ziggle-home .minute-line{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;margin:8px 0 -10px;color:var(--muted);font-size:15px;line-height:20px;text-decoration:none}
+#ziggle-home .minute-line[hidden]{display:none}
+.minute-line b{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+#ziggle-home p.minute-line{color:var(--ink);font-weight:700}
+p.minute-line::before{content:"";width:16px;height:9px;margin-top:-5px;border:solid #1f8a57;border-width:0 0 3px 3px;transform:rotate(-45deg) scale(.8)}
 .perfect-day{margin:0 0 16px;color:var(--ink);font-size:16px;font-weight:700;line-height:24px;text-align:center}
 .today-players{margin:12px 0 0;font-size:13px;line-height:20px;text-align:center}
 .hero-notes{display:grid;gap:8px;margin:20px 0 0;padding:0;list-style:none}
