@@ -1,0 +1,111 @@
+html:root body :is(dialog,.modal,.ziggle-hello){box-sizing:border-box;border:0;border-radius:24px;background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--rim),inset 0 1px 0 var(--shine),0 calc(var(--d) + 1px) 0 var(--side),0 calc(var(--d) + 2px) 4px 1px var(--shade),0 28px 56px -16px var(--shade)}
+html:root body :is(dialog:not(.settings-dialog,.keys-dialog),.modal){width:min(440px,100vw - 32px);max-width:none;max-height:calc(100dvh - 32px - var(--d));padding:24px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+html:root body .modal{position:relative;margin:auto;text-align:left}
+html:root body :is(dialog,.modal) :is(ul,ol):not([role=list],.keys-rows,.distribution,.tomorrow-card *){padding-left:20px}
+html:root body .ziggle-remind .remind-actions>*{grid-column:1/-1;flex:1 0 100%}
+html body dialog::backdrop,html body .modal-root{backdrop-filter:none;background:var(--veil,#0000008a)}
+dialog[open],.modal-root .modal{animation:pop-in .28s cubic-bezier(.2,.8,.2,1)}
+dialog[open]::backdrop,.modal-root{animation:veil-in .2s ease-out}
+@keyframes pop-in{from{transform:translateY(10px) scale(.94)}}
+@keyframes veil-in{from{background-color:transparent}}
+html body dialog:focus-visible{outline:0}
+html:root body :is(dialog,.modal,.ziggle-hello) :is(.primary-button,.primary-action,.secondary-button,.secondary-action,.le-life,.answer-link,.level-cell,.theme-option,.remind-google,.vocab-key,.remind-times button,.remind-actions>button,.howto-controls button,.keys-foot button,.settings-done,[data-hello-ok],[data-hello-settings]),html:root body :is(.dialog-close,.close-dialog,.settings-close,.earlier-close,.keys-close,.drawer-close,.modal-close,.le-close){--edge:var(--side);--top:var(--shine);--line:var(--rim);--p:0px;box-sizing:border-box;border:0;background:var(--face);color:var(--ink);margin-bottom:var(--d);transform:translateY(var(--p));transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s cubic-bezier(.2,.8,.2,1),filter .12s;box-shadow:inset 0 0 0 1px var(--line),inset 0 1px 0 var(--top),0 calc(var(--d) - var(--p)) 0 var(--edge),0 calc(var(--d) + 1px - var(--p)) 2px var(--shade),0 calc(var(--d) + 6px - var(--p)) 12px -2px var(--shade)}
+html:root body :is(dialog,.modal,.ziggle-hello) :is(.primary-button,.primary-action,.secondary-button,.secondary-action,.le-life,.answer-link,.level-cell,.theme-option,.remind-google,.remind-times button,.remind-actions>button,.howto-controls button,.keys-foot button,[data-hello-ok],[data-hello-settings]):active:not(:disabled),html:root body :is(.dialog-close,.close-dialog,.settings-close,.earlier-close,.keys-close,.drawer-close,.modal-close,.le-close):active{--p:var(--d);transition-duration:.06s}
+html:root body :is(dialog,.modal,.ziggle-hello) :is(.secondary-button,.secondary-action,.howto-controls button,.keys-foot button,.remind-times button,.remind-actions>button,[data-hello-settings]){min-height:44px;padding:8px 12px;border-radius:12px;font-family:inherit;font-size:14px;line-height:20px;font-weight:700;cursor:pointer}
+html:root:root body :is(dialog,.modal,.ziggle-hello) :is(.primary-button,.primary-action,.le-life,.remind-google,[data-hello-ok]){--edge:var(--lit-side);--top:#ffffff6b;--line:transparent;background:var(--lit);color:var(--lit-ink);min-height:52px;border-radius:14px;padding:11px 16px 9px;font-family:inherit;font-size:17px;line-height:24px;font-weight:800;cursor:pointer}
+html:root body :is(dialog,.modal) :is(.primary-button,.primary-action):not(.le-actions *){width:100%}
+@media (hover:hover){html:root body :is(dialog,.modal,.ziggle-hello) :is(.primary-button,.primary-action,.secondary-button,.secondary-action,.le-life,.answer-link,.level-cell,.theme-option,.remind-google,.remind-times button,.remind-actions>button,.howto-controls button,.keys-foot button,[data-hello-ok],[data-hello-settings]):hover:not(:disabled),html:root body :is(.dialog-close,.close-dialog,.settings-close,.earlier-close,.keys-close,.drawer-close,.modal-close,.le-close):hover{filter:brightness(1.05)}}
+html:root body :is(dialog,.modal) :is(.primary-button,.secondary-button,.le-life,.howto-controls button,.level-cell):disabled{opacity:.5;cursor:default}
+html body :is(.dialog-close,.close-dialog,.settings-close,.earlier-close,.keys-close,.drawer-close,.modal-close,.le-close){display:grid;place-items:center;flex:none;width:40px;height:40px;min-width:40px;min-height:40px;padding:0;border-radius:50%;font:400 22px/1 system-ui,sans-serif;cursor:pointer;z-index:2}
+html body :is(.dialog-close,.close-dialog,.modal-close){position:sticky;top:0;right:auto;float:right;align-self:flex-end;margin:-8px -8px 0 12px}
+html:root body dialog.level-end .le-close{position:absolute;top:16px;right:16px}
+@media (pointer:coarse){html body :is(.dialog-close,.close-dialog,.settings-close,.earlier-close,.keys-close,.drawer-close,.modal-close,.le-close){width:44px;height:44px;min-width:44px;min-height:44px}}
+html:root body :is(dialog:not(.settings-dialog),.modal) h2{margin:0 0 16px;padding:0;font-size:26px;line-height:32px;font-weight:700;letter-spacing:-.3px}
+html:root body :is(dialog,.modal) :is(.eyebrow,.lock-kicker,.howto-kicker,.modal-symbol){display:none}
+dialog :is(p,li){line-height:1.5}
+dialog:not([class]) :is(p,li){font-size:15px;margin:8px 0}
+dialog kbd,.modal kbd,.keys-rows kbd{border:0;border-radius:7px;background:var(--face);color:var(--ink);padding:3px 8px;margin-bottom:2px;font:700 13px/16px ui-monospace,Menlo,Consolas,monospace;box-shadow:inset 0 0 0 1px var(--rim),0 2px 0 var(--side)}
+html body .assist-status:empty,html:root body :is(dialog,.modal) .howto-example{display:none}
+html:root body :is(dialog,.modal,#dialog-content)>:is(.primary-button,.primary-action){margin-top:16px}
+html:root:root body dialog.level-end{position:fixed;inset:auto 0 0;width:auto;max-width:none;height:auto;max-height:min(78dvh,100dvh - 64px);margin:0;padding:20px 20px calc(16px + env(safe-area-inset-bottom,0px));overflow:visible;border-radius:30px 30px 0 0;text-align:left;box-shadow:0 -1px 0 var(--rim),0 -14px 34px -10px var(--shade),0 90px 0 var(--surface);animation:none}
+html body dialog.level-end::backdrop{background:none;animation:none}
+.le-head{display:grid;grid-template-columns:68px minmax(0,1fr) 44px;column-gap:12px;align-items:start}
+.level-end .le-symbol{width:76px;height:76px;margin:-38px 0 0 -4px}
+.level-end .le-symbol>img{display:block;width:76px;height:76px}
+.level-end .le-kicker,.level-end .le-stats:not([hidden]){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+html:root:root body dialog.level-end h2{margin:0 0 3px;font-size:27px;line-height:32px;letter-spacing:-.01em;text-align:left}
+.level-end :is(.le-line,.le-praise,.le-note){margin:0;color:var(--muted);font-size:16px;line-height:22px;font-variant-numeric:tabular-nums;white-space:pre-line}
+.level-end .le-praise{color:var(--ink);font-weight:700}
+.level-end .egg-cheer{justify-content:flex-start;margin:6px 0 0;text-align:left}
+html:root:root body dialog.level-end .le-close{position:static;width:44px;height:44px;margin:-6px -6px 0 0;border-radius:22px;background:none;box-shadow:none;color:var(--muted);transform:none}
+.le-day{display:grid;grid-template-columns:repeat(var(--n,8),minmax(0,1fr));gap:4px;margin:16px 0 0;padding:6px;border-radius:16px;background:color-mix(in srgb,var(--tray) 62%,var(--surface));box-shadow:inset 0 1px 3px var(--shade)}
+.le-day[hidden]{display:none}
+.le-day>*{position:relative;display:grid;place-items:center;min-height:44px;border-radius:12px;transition:background .15s}
+.le-day img{display:block;width:min(100%,34px);height:auto;aspect-ratio:1;filter:grayscale(1);opacity:.36;transition:filter .35s,opacity .35s}
+.le-day :is(.le-done,.le-next) img{filter:none;opacity:1}
+.le-day .le-done::after{content:"";position:absolute;right:1px;bottom:2px;width:16px;height:16px;border-radius:8px;background:#1f7f4f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4.6 8.3 2.4 2.4 4.5-5'/%3E%3C/svg%3E")}
+.le-day .le-next{box-shadow:inset 0 0 0 2px var(--ink)}
+@media (hover:hover) and (pointer:fine){.le-day a:hover{background:var(--face)}.le-day a:hover img{filter:none;opacity:1}}
+.level-end .le-actions{display:flex;gap:10px;margin-top:16px}
+.level-end .le-actions>*{flex:none}
+html:root:root body dialog.level-end .le-actions :is(.primary-button,.le-life){flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:52px;padding:6px 12px 4px}
+.level-end .le-actions .primary-button img{width:28px;height:28px;flex:none}
+html:root:root body dialog.level-end .le-actions>*{height:auto;align-self:stretch;margin:0 0 var(--d,4px)}
+html:root:root body dialog.level-end .le-actions .secondary-button{width:auto;min-height:52px;border-radius:14px;padding:8px 14px;font-size:15px}
+html:root:root body dialog.level-end .le-square{display:grid;place-items:center;width:52px;padding:0;letter-spacing:1px}
+.level-end .le-square[hidden]{display:none}
+.level-end .le-lives{margin:12px 0 0;color:var(--muted);font-size:14px;line-height:20px;text-align:center}
+.level-end :is(.le-lives,.le-note,.le-line,.le-praise,.le-more)[hidden]{display:none}
+.level-end .le-more{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:14px;max-height:min(46dvh,340px);overflow:auto;overscroll-behavior:contain;padding:1px}
+.level-end .le-more>*{width:100%;margin-top:0}
+.level-end .le-status{margin:10px 0 0;color:var(--muted);font-size:14px;line-height:20px;white-space:pre-line}
+.level-end .le-status:empty{display:none}
+html:root body dialog.level-end .tomorrow-card{margin:12px 0 0;padding:0;background:none;color:var(--muted);text-align:center;font-size:14px;line-height:20px}
+.level-end .tomorrow-card :is(strong,ul,li){display:inline;margin:0;padding:0}
+.level-end .tomorrow-card strong{color:inherit;font-size:inherit;letter-spacing:0;text-transform:none}
+.level-end .tomorrow-card strong::after{content:": "}
+@media (width<=379px){html:root:root body dialog.level-end{padding-inline:16px}html:root:root body dialog.level-end h2{font-size:23px;line-height:28px}.le-head{column-gap:8px}.le-day{gap:2px;padding:5px}}
+@media (width>=700px){html:root:root body dialog.level-end{inset:0 clamp(16px,4vw,72px) 0 auto;width:min(400px,44vw);height:max-content;max-height:calc(100dvh - 24px);margin:auto 0;padding:24px;border-radius:30px;box-shadow:inset 0 0 0 1px var(--rim),inset 0 1px 0 var(--shine),0 calc(var(--d) + 1px) 0 var(--side),0 28px 56px -16px var(--shade)}}
+.share-peek{position:fixed;z-index:99;inset:auto;width:132px;height:165px;margin:0;padding:0;border:0;border-radius:12px;pointer-events:none;outline:4px solid #fffaf1;box-shadow:0 0 0 5px #231f1a30,0 18px 34px -8px #32240c66}
+html:root body dialog .answer-link{gap:12px;min-height:52px;margin-top:12px;padding:8px 12px;border-radius:12px}
+html:root body dialog .answer-link .answer-play{background:var(--lit);color:var(--lit-ink)}
+.assist-note{margin:0 0 16px;color:var(--muted);font-size:15px}
+.assist-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+html:root body .assist-actions button{width:100%;margin-top:0}
+.assist-actions :is(.assist-leave,.primary-button,:last-child:nth-child(odd)){grid-column:1/-1}
+html:root body dialog .howto-scene{margin:0 0 16px;border-radius:14px;background:var(--tray);box-shadow:inset 0 0 0 1px var(--rim),inset 0 2px 4px var(--shade)}
+html:root body dialog .howto-tile{border-radius:8px;background:var(--face);box-shadow:inset 0 1px 0 var(--shine),0 calc(var(--d) - 1px) 0 var(--side)}
+html:root body dialog .howto-tile.howto-marked{outline:0;background:var(--lit);color:var(--lit-ink);box-shadow:inset 0 1px 0 #ffffff6b,0 calc(var(--d) - 1px) 0 var(--lit-side)}
+html:root body dialog :is(.howto-controls,.howto-finish){gap:12px;margin:12px 0 0}
+html:root body dialog .howto-counter{margin:4px 0 0}
+html:root body dialog #howto-caption{min-height:46px;margin:0}
+dialog summary:not(.settings-more *,.le-more *){min-height:44px;display:flex;align-items:center;cursor:pointer}
+html:root body dialog :is(.key-legend,.pieces-help,.legend-card){padding:12px 16px;border-radius:14px;background:var(--tray);box-shadow:inset 0 0 0 1px var(--rim),inset 0 2px 4px var(--shade)}
+html:root body dialog .key-legend p{color:var(--ink)}
+html:root body .earlier-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0}
+html:root body .earlier-head h2{margin:4px 0 12px}
+html:root body :is(.earlier-close,.keys-close){margin:-8px -8px 0 0}
+.stats-grid{gap:12px}
+html:root body dialog .stats-grid>div{padding:12px 4px;border-radius:14px;background:var(--tray);box-shadow:inset 0 0 0 1px var(--rim),inset 0 2px 4px var(--shade)}
+html:root body dialog .stats-grid :is(strong,small){color:var(--ink)}
+.keys-dialog[open]{display:flex;flex-direction:column}
+html:root body .keys-dialog{width:min(440px,100vw - 32px);max-height:calc(100dvh - 32px - var(--d));padding:0;overflow:hidden}
+.keys-head{padding:24px 24px 0}.keys-body{padding:0 24px 8px}.keys-foot{padding:12px 24px 24px}
+html:root body .keys-body h3{margin:16px 0 8px;color:var(--ink);font-size:15px;letter-spacing:0;text-transform:none}
+.keys-rows{gap:8px}
+.milestone-dialog[open]{display:flex;flex-direction:column;overflow:hidden}
+html:root body .milestone-dialog>.dialog-close{margin-bottom:-32px!important}
+html:root body .milestone-dialog section{margin:0 0 16px}
+html:root body .milestone-dialog h3{margin:0 0 4px;font-size:17px;line-height:24px}
+html:root body .milestone-dialog p{margin:0;font-size:15px;line-height:22px}
+html:root body .milestone-dialog .primary-button{flex:none;margin-top:4px}
+@media (max-height:520px) and (orientation:landscape){html:root:root body dialog.level-end{padding:14px 18px;width:min(360px,44vw)}
+html:root:root body dialog.level-end h2{font-size:21px;line-height:26px}.level-end .le-symbol,.level-end .le-symbol>img{width:56px;height:56px}.level-end .le-symbol{margin-top:-6px}.le-head{grid-template-columns:52px minmax(0,1fr) 44px}.le-day{margin-top:10px;padding:3px}.level-end .le-actions{margin-top:10px}
+html:root body dialog.howto-dialog.howto-dialog{width:min(720px,100vw - 24px);padding:16px 20px!important}
+html:root body .howto-dialog>.dialog-close{position:absolute;top:12px;right:12px;margin:0 0 var(--d)}
+html:root body dialog .howto-scene{margin:0 0 var(--d)}
+html:root body dialog #howto-caption{min-height:0}
+html:root:root body dialog:is(.level-end,.howto-dialog) :is(.primary-button,.le-life){min-height:44px;padding:9px 12px 7px;font-size:15px;line-height:20px}}
+@media (forced-colors:active){html:root body :is(dialog,.modal,.ziggle-hello),html:root body :is(dialog,.modal,.ziggle-hello) button{border:1px solid}}
+@media (prefers-reduced-motion:reduce){dialog[open],.modal-root .modal,dialog[open]::backdrop,.modal-root{animation:none}}
+:root[data-motion=calm] :is(dialog[open],.modal-root .modal,.modal-root),:root[data-motion=calm] dialog[open]::backdrop{animation:none}
