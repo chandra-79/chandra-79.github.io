@@ -35,3 +35,5 @@
 :root[data-motion=calm] .week-card .week-tile.pop,:root[data-motion=calm] .week-dialog .week-form.shake{animation:none}
 @media (prefers-reduced-motion:reduce){.week-card .week-tile.pop,.week-dialog .week-form.shake{animation:none}}
 .week-dialog .week-status:empty{min-height:0;margin:0}
+.week-dialog .week-share{margin:4px 0 calc(var(--d) + 12px)}
+.week-dialog .week-share[hidden]{display:none}
