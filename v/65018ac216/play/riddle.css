@@ -29,6 +29,7 @@ html:root:root body dialog.day-done .rd-quiet button{min-height:44px;height:auto
 .rd-end{align-items:center;gap:4px}
 .rd-art{display:grid;place-items:center;width:min(46vw,30vh,200px);aspect-ratio:1;margin:12px 0 18px;border-radius:32px;background:var(--surface);box-shadow:0 5px 0 var(--side);font-size:min(27vw,17.5vh,118px);line-height:1}
 .rd-end .day-keys{margin-top:18px}
+.rd-keys{display:flex;flex-wrap:wrap;justify-content:center}.rd-keys .primary-button:not(:last-child){flex:1 0 100%}.rd-keys .secondary-button{flex:1 1 0}
 .day-done .day-keys .day-square{flex:none;display:grid;place-items:center;width:52px;padding:0!important}
 .day-done .day-keys :is(.primary-button,.secondary-button){white-space:nowrap}
 @media (max-width:379px){.day-done .day-keys{gap:8px}html:root:root body dialog.day-done .day-keys :is(.primary-button,.secondary-button){padding-inline:14px}}
