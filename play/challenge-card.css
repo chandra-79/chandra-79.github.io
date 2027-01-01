@@ -7,4 +7,4 @@ html:root body dialog.friend-card h2{margin:0 0 6px;font-size:27px;line-height:3
 html:root body dialog.friend-card .dialog-close{position:absolute;top:12px;right:12px}
 @media (max-height:520px) and (orientation:landscape){html:root body dialog.friend-card{display:grid;grid-template-columns:1fr 1fr;column-gap:20px;align-content:center;width:min(640px,calc(100vw - 32px));padding:0 20px 16px 0}
 html:root body dialog.friend-card:not([open]){display:none}
-.friend-card canvas{grid-row:1/6;width:100%;height:100%;object-fit:cover;margin:0;margin-bottom:-16px}.friend-card .friend-face{width:64px;height:64px;margin:12px auto 0}}
+.friend-card canvas{grid-row:1/6;align-self:stretch;min-height:0;width:100%;height:100%;object-fit:cover;margin:0;margin-bottom:-16px}.friend-card .friend-face{width:64px;height:64px;margin:12px auto 0}}
