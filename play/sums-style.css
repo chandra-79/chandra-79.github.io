@@ -33,6 +33,7 @@ button:disabled{cursor:default}
 .chain{min-height:28px;color:var(--ink);text-align:center;font-variant-numeric:tabular-nums;margin:0;font-size:20px;font-weight:700}
 .reveal{background:var(--surface);color:var(--muted);text-align:center;border-radius:10px;margin:-6px 0 0;padding:6px 12px;font-size:14px;font-weight:700}
 .reveal[hidden]{display:none}
+html[data-level-end=open] .reveal{display:none}
 .chain.empty{color:var(--muted);font-size:15px;font-weight:600}
 .ops{justify-content:center;gap:10px;display:flex}
 .ops-slot{justify-content:center;align-items:center;width:100%;display:grid}.ops-slot>*{grid-area:1/1}
