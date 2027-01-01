@@ -1,4 +1,16 @@
 {
+ "2027-01-03": {
+  "video": "Ry0OmiTo_Uk",
+  "from": "2027-01-02T10:00:00.000Z",
+  "at": {
+   "search": 3,
+   "crossword": 63,
+   "weaver": 105,
+   "lock": 141,
+   "sudoku": 182,
+   "sums": 231
+  }
+ },
  "2027-01-02": {
   "video": "cZLqgoSc-mA",
   "from": "2027-01-01T10:00:00.000Z",
