@@ -92,12 +92,6 @@ h1 em{color:var(--accent);font-style:normal}
 .game-message{color:var(--muted);text-align:center;min-height:20px;margin:7px 8px 0;font-size:12px;line-height:1.6}
 .game-message.success{color:#2d8066}
 .game-message.error,.game-message.warning{color:#b2445f}
-.completion{background:#e8f5ed;border:1px solid #d3e9da;border-radius:18px;align-items:center;gap:13px;margin-top:15px;padding:20px;display:flex}
-.completion>span{color:#6aaa86;font-size:30px}
-.completion>div{flex:1}
-.completion h3{color:#34785d;margin:0 0 5px;font-size:17px}
-.completion p{color:#54866f;margin:0;font-size:12px;line-height:1.5}
-.completion button{white-space:nowrap;padding:11px 12px;font-size:12px}
 .words-sidebar{flex-direction:column;gap:18px;padding-top:82px;display:flex}
 .word-list-card{background:#fff;border:1px solid var(--stroke);border-radius:19px;padding:20px}
 .word-list-heading{justify-content:space-between;align-items:center;gap:8px;display:flex}
@@ -213,9 +207,6 @@ h1{letter-spacing:-1.3px;margin:9px 0 10px;font-size:31px;line-height:1.15}
 .theme-note .eyebrow{font-size:12px}
 #theme-note-icon{font-size:50px;top:9px;right:23px}
 .theme-note button{padding:11px 13px;font-size:12px}
-.completion{flex-wrap:wrap;gap:9px;padding:17px 15px}
-.completion h3{font-size:16px}
-.completion button{margin-left:38px}
 }
 @media (width<=360px){
 .word-shell{padding:0 12px}
@@ -347,7 +338,6 @@ html[data-letter-keys][data-play-focus]:not(#_#_) body .word-shell .words-sideba
 html[data-letter-keys][data-play-focus]:not(#_#_) body .word-shell .word-list-card{min-height:0!important;padding:0!important}
 html[data-letter-keys][data-play-focus]:not(#_#_) body .word-shell #game-message{grid-area:clues/1/auto/-1!important;align-self:end;display:flex;align-items:center;min-height:0;height:40px;margin:0 60px 0 116px!important;font-size:13px;line-height:18px}
 html[data-letter-keys][data-play-focus]:not(#_#_) body .word-shell .puzzle-progress{display:none!important}
-html[data-letter-keys][data-play-focus]:not(#_#_) body .word-shell #completion{grid-column:1/-1}
 html[data-letter-keys][data-play-focus]:not(#_#_) body .word-shell .focus-clues:not([open])>summary{display:flex;align-items:center;justify-content:center;min-height:40px;padding:0;border-radius:12px;background:var(--face);font-size:14px;box-shadow:inset 0 0 0 1px var(--rim),inset 0 1px 0 var(--shine),0 var(--d) 0 var(--side)}
 html[data-letter-window]:not(#_#_) body .word-shell .board-frame{padding:6px!important;overflow:auto;overscroll-behavior:contain;border-radius:12px;box-shadow:0 0 0 1px var(--rim)}
 html[data-letter-window]:not(#_#_) body .word-shell .board-frame:has(.pause-overlay:not([hidden])){overflow:hidden}
@@ -366,8 +356,7 @@ html[data-letter-keys][data-play-focus]:not(#_#_) body .word-shell .collection-l
 html[data-letter-keys][data-play-focus]:not(#_#_) body .word-shell .puzzle-heading{display:none!important}
 html[data-letter-keys][data-play-focus]:not(#_#_) body .word-shell .cross-keys{margin:0!important}
 html[data-letter-keys][data-play-focus]:not(#_#_) body .word-shell :is(.words-sidebar,#game-message){grid-area:clues!important;align-self:start;margin-top:12px!important}
-html[data-letter-keys][data-play-focus]:not(#_#_) body .word-shell .board-frame{align-self:stretch!important}
-html[data-letter-keys][data-play-focus]:not(#_#_) body .word-shell #completion{grid-column:2/-1}}
+html[data-letter-keys][data-play-focus]:not(#_#_) body .word-shell .board-frame{align-self:stretch!important}}
 @media (width<800px) and (orientation:landscape),(width<1090px) and (height<=520px){html[data-letter-keys][data-play-focus]:not(#_#_) body .word-shell :is(#check-button,#clear-button){width:44px!important;padding:0!important;font-size:0!important}
 html[data-letter-keys][data-play-focus]:not(#_#_) body .word-shell :is(#check-button,#clear-button)>span:first-child{display:inline-flex!important;font-size:18px}}
 html[data-letter-keys][data-play-focus]:not(#_#_) body .word-shell .puzzle-tools svg{flex:none}

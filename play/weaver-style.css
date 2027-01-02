@@ -100,8 +100,6 @@ to{opacity:1;scale:1}
 .wisp.fresh{animation:.6s cubic-bezier(.2,.8,.3,1.2) wisp-in}
 @keyframes wisp-in{0%{opacity:0;translate:0 -30px;scale:.7}
 }
-.next-weave{font-weight:700}
-.next-weave[hidden]{display:none}
 .primary-button,.secondary-button{border-radius:14px;min-height:46px;padding:10px 18px;font-size:15px;font-weight:800}
 .primary-button{background:var(--accent);color:var(--paper)}
 .secondary-button{background:var(--surface);border:1px solid var(--stroke)}
@@ -112,11 +110,6 @@ to{opacity:1;scale:1}
 .tool.quiet{color:var(--muted);background:0 0}
 .sparks-meter{background:var(--surface-soft);color:var(--muted);border-radius:14px;justify-content:space-between;align-items:baseline;margin-top:14px;padding:12px 14px;font-size:14px;display:flex}
 .sparks-meter strong{color:var(--accent);font-size:24px}
-.weave-done{background:var(--mint-soft);border-radius:18px;margin-top:14px;padding:18px}
-.weave-done[hidden]{display:none}
-.weave-done h3{margin:0 0 4px;font-size:20px}
-.weave-done p{color:var(--ink);margin:0 0 12px;font-size:15px}
-.done-actions{flex-wrap:wrap;gap:8px;display:flex}
 .share-status{color:var(--muted);white-space:pre-line;margin:8px 0 0;font-size:13px}
 .weave-side{gap:14px;display:grid}
 .side-stats{grid-template-columns:1fr 1fr;gap:10px;display:grid}

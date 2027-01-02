@@ -14,19 +14,19 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/play/icons/apple-touch-icon.png">
-  <script type="module" src="/v/97e34f4847/play/hub.js"></script>
-  <script src="/v/97e34f4847/play/appearance.js"></script>
-  <script type="module" src="/v/97e34f4847/play/settings-boot.js"></script>
-  <link rel="stylesheet" href="/v/97e34f4847/play/word-style.css">
-  <link rel="stylesheet" href="/v/97e34f4847/play/appearance.css">
-  <link rel="stylesheet" href="/v/97e34f4847/play/word-appearance.css">
-  <link rel="stylesheet" href="/v/97e34f4847/play/collection-shell.css">
-  <link rel="stylesheet" href="/v/97e34f4847/play/level-end.css">
-  <link rel="stylesheet" href="/v/97e34f4847/play/desktop-read.css">
-  <link rel="stylesheet" href="/v/97e34f4847/play/compact-focus.css">
-  <link rel="stylesheet" href="/v/97e34f4847/play/compact.css">
-  <!--modulepreload--><link rel="modulepreload" href="/v/97e34f4847/play/ad-slots.js"><link rel="modulepreload" href="/v/97e34f4847/play/daily-journey.js"><link rel="modulepreload" href="/v/97e34f4847/play/fit.js"><link rel="modulepreload" href="/v/97e34f4847/play/fx.js"><link rel="modulepreload" href="/v/97e34f4847/play/game-frame.js"><link rel="modulepreload" href="/v/97e34f4847/play/howto-boot.js"><link rel="modulepreload" href="/v/97e34f4847/play/howto-store.js"><link rel="modulepreload" href="/v/97e34f4847/play/hub-core.js"><link rel="modulepreload" href="/v/97e34f4847/play/level-end.js"><link rel="modulepreload" href="/v/97e34f4847/play/library.js"><link rel="modulepreload" href="/v/97e34f4847/play/play-assist.js"><link rel="modulepreload" href="/v/97e34f4847/play/progress.js"><link rel="modulepreload" href="/v/97e34f4847/play/word-engine.js"><link rel="modulepreload" href="/v/97e34f4847/play/word-main.js"><link rel="modulepreload" href="/v/97e34f4847/play/word-progress.js"><!--/modulepreload-->
-  <script src="/v/97e34f4847/play/collection-shell.js"></script>
+  <script type="module" src="/v/a474c8e387/play/hub.js"></script>
+  <script src="/v/a474c8e387/play/appearance.js"></script>
+  <script type="module" src="/v/a474c8e387/play/settings-boot.js"></script>
+  <link rel="stylesheet" href="/v/a474c8e387/play/word-style.css">
+  <link rel="stylesheet" href="/v/a474c8e387/play/appearance.css">
+  <link rel="stylesheet" href="/v/a474c8e387/play/word-appearance.css">
+  <link rel="stylesheet" href="/v/a474c8e387/play/collection-shell.css">
+  <link rel="stylesheet" href="/v/a474c8e387/play/level-end.css">
+  <link rel="stylesheet" href="/v/a474c8e387/play/desktop-read.css">
+  <link rel="stylesheet" href="/v/a474c8e387/play/compact-focus.css">
+  <link rel="stylesheet" href="/v/a474c8e387/play/compact.css">
+  <!--modulepreload--><link rel="modulepreload" href="/v/a474c8e387/play/ad-slots.js"><link rel="modulepreload" href="/v/a474c8e387/play/daily-journey.js"><link rel="modulepreload" href="/v/a474c8e387/play/fit.js"><link rel="modulepreload" href="/v/a474c8e387/play/fx.js"><link rel="modulepreload" href="/v/a474c8e387/play/game-frame.js"><link rel="modulepreload" href="/v/a474c8e387/play/howto-boot.js"><link rel="modulepreload" href="/v/a474c8e387/play/howto-store.js"><link rel="modulepreload" href="/v/a474c8e387/play/hub-core.js"><link rel="modulepreload" href="/v/a474c8e387/play/level-end.js"><link rel="modulepreload" href="/v/a474c8e387/play/library.js"><link rel="modulepreload" href="/v/a474c8e387/play/play-assist.js"><link rel="modulepreload" href="/v/a474c8e387/play/progress.js"><link rel="modulepreload" href="/v/a474c8e387/play/word-engine.js"><link rel="modulepreload" href="/v/a474c8e387/play/word-main.js"><link rel="modulepreload" href="/v/a474c8e387/play/word-progress.js"><!--/modulepreload-->
+  <script src="/v/a474c8e387/play/collection-shell.js"></script>
   <!-- Ziggle sharing -->
   <meta property="og:title" content="Crossword — free daily puzzle, easy to hard | Ziggle">
   <meta property="og:description" content="Free online crossword, fresh every day in Easy, Medium and Hard, with short, playful clues and hundreds more to practice on. No sign-up.">
@@ -64,7 +64,7 @@
           <div class="difficulty-control" role="group" aria-label="Difficulty"><button data-difficulty="easy" class="active" aria-pressed="true">Easy</button><button data-difficulty="medium" aria-pressed="false">Medium</button><button data-difficulty="hard" aria-pressed="false">Hard</button></div>
           <div class="puzzle-stepper"><button id="previous-puzzle" aria-label="Previous puzzle">‹</button><label for="puzzle-number">Puzzle</label><select id="puzzle-number" aria-label="Puzzle number"></select><button id="next-puzzle" aria-label="Next puzzle">›</button></div>
         </div>
-        <section id="completion" class="completion" hidden aria-labelledby="completion-title"><span aria-hidden="true">✦</span><div><h3 id="completion-title">A lovely little win!</h3><p id="completion-detail"></p></div><div class="completion-actions"><button id="review-word" class="secondary-button" type="button" aria-expanded="false" aria-controls="board-frame word-list">Review puzzle</button><button id="share-word" class="secondary-button" type="button" hidden>Share result</button><button id="play-next" class="primary-button">Next puzzle →</button></div><p id="share-word-status" class="share-status" role="status" aria-live="polite"></p></section>
+        <section id="completion" class="finished" hidden><h2>A lovely little win!</h2><button id="play-next" class="primary-button" type="button">Next puzzle →</button></section>
         <section class="puzzle-card" aria-label="Puzzle board and tools">
           <div class="board-toolbar"><span id="grid-summary">10 × 10 grid</span><button id="pause-button" class="timer-button" aria-labelledby="pause-name timer"><span id="pause-name" hidden>Pause puzzle</span><span id="pause-symbol" aria-hidden="true">Ⅱ</span><span id="timer">00:00</span></button></div>
           <div id="board-frame" class="board-frame"><div id="word-board" class="word-board" role="group" aria-label="Crossword grid" aria-describedby="play-instructions"></div><div id="pause-overlay" class="pause-overlay" hidden><span aria-hidden="true">☕</span><h3>A little breather.</h3><p>Your letters will be right here.</p><button id="resume-button" class="primary-button">Keep playing</button></div></div>
@@ -86,6 +86,6 @@
   </main>
   <footer class="word-footer"><a class="footer-motto" href="/"><img src="/play/art/still/ziggle.webp" alt="" width="28" height="28"><img class="brand-wordmark" src="/play/wordmark.svg" alt="Ziggle" width="83" height="28"></a><p class="footer-more"><a href="mailto:info@ajnacs.com?subject=Ziggle%20feedback">Send feedback</a><button type="button" data-share-page aria-live="polite">Share this page</button></p><span class="legal-links"><a href="/play/blog.html">Blog</a><a href="/about.html">About</a><a href="/about.html#credits">Credits</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/accessibility.html">Accessibility</a></span><small><a href="/about.html#maker"><img data-art="ajnacs" src="/play/art/still/ajnacs.svg" alt="" width="20" height="20">AjnaCS</a> · v1.1</small><span class="footer-note" hidden><span id="save-status">Progress saves in this browser</span></span><p class="footer-copy">© 2026 Ajna Consulting Services. Work by others belongs to them, under its own license.</p></footer>
   <dialog id="word-dialog" aria-labelledby="dialog-title"><button id="close-dialog" class="close-dialog" aria-label="Close dialog">×</button><div id="dialog-content"></div></dialog>
-  <script type="module" src="/v/97e34f4847/play/word-main.js"></script>
+  <script type="module" src="/v/a474c8e387/play/word-main.js"></script>
 </body>
 </html>

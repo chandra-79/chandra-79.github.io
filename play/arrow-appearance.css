@@ -154,12 +154,6 @@ to{opacity:1;transform:none}
 to{transform:none}}
 :root[data-motion=calm] .heart.going{animation:none}
 @media (prefers-reduced-motion:reduce){.heart.going{animation:none}}
-html body #arrow-completion{grid-template-columns:1fr auto;align-items:center;gap:8px 18px;margin:8px 0;padding:10px 16px;border-radius:18px}
-html body #arrow-completion h2{margin:0;font-size:20px}
-html body #arrow-completion p{margin:2px 0 0;font-size:15px}
-html body #arrow-completion .completion-actions{flex-wrap:nowrap;gap:10px}
-html body #arrow-completion button{flex:0 1 auto;min-width:150px;min-height:44px;margin:0}
-@media (width<=650px){html body #arrow-completion{grid-template-columns:1fr;padding:10px 12px}html body #arrow-completion h2{font-size:18px}html body #arrow-completion button{flex:1;min-width:0}}
 #board[inert]{opacity:.9}
 #board[inert] :is(.gates,.ties){display:none}
 :root{--bar-art:url(/play/art/arrows.svg);--bar-still:url(/play/art/still/arrows.svg);--game:#e2584a;--gl:#b32b1d;--gls:#fcd3cf;--gd:#ea877d;--gds:#4d1e1a}

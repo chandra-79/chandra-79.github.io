@@ -78,12 +78,6 @@ html body .side-block .daily-button[aria-pressed=true]{background:var(--accent-s
 .mistakes-toggle{color:var(--muted);align-items:center;gap:8px;margin-top:12px;font-size:14px;display:flex;min-height:28px;cursor:pointer}
 .mistakes-toggle input{flex:none;width:20px;height:20px;margin:0}
 .game-message{min-height:22px;color:var(--ink);margin:10px 0 0;font-size:14px}
-.completion{background:var(--mint-soft);border-radius:16px;grid-template-columns:auto 1fr;align-items:center;gap:10px 14px;margin-top:12px;padding:16px;display:grid}
-.completion[hidden]{display:none}
-.completion>span{color:var(--mint-ink);font-size:24px}
-.completion h3{margin:0;font-size:18px}
-.completion p{color:var(--muted);margin:2px 0 0;font-size:14px}
-.completion-actions{flex-wrap:wrap;grid-column:1/-1;gap:8px;display:flex}
 .share-status{color:var(--muted);white-space:pre-line;grid-column:1/-1;margin:0;font-size:13px}
 .primary-button,.secondary-button{border-radius:12px;min-height:44px;padding:10px 16px;font-size:14px;font-weight:800}
 .primary-button{background:var(--accent);color:var(--paper)}

@@ -17,7 +17,6 @@ html[data-kids=true] [data-grownups],html[data-serverless=true] [data-grownups],
 .nickname-form input{border:1px solid var(--stroke);background:var(--surface);min-height:44px;color:var(--ink);font:inherit;border-radius:10px;padding:8px 12px;font-size:16px}
 .levels-subtitle{margin:20px 0 4px;font-size:16px}
 .tour-grid .level-cell{font-size:14px}
-.completion-actions{flex-wrap:wrap;gap:8px;display:flex}
 html[data-skin=marble] :is(.sudoku-board,.lock-board,.keyboard,.loom){--surface:#f7f6f4;--surface-soft:#e9e7e3;--stroke:#c9c5bf;--accent:#464a53;--accent-soft:#dcdee3;--ink:#1f2227;--muted:#5a5e66;--hero:#efede9}
 html[data-skin=marble][data-appearance="dark"] :is(.sudoku-board,.lock-board,.keyboard,.loom){--surface:#2a2c30;--surface-soft:#35383d;--stroke:#4c5057;--accent:#cfd2d8;--accent-soft:#40434a;--ink:#f2f3f5;--muted:#b8bbc2;--hero:#232528}
 html[data-skin=wood] :is(.sudoku-board,.lock-board,.keyboard,.loom){--surface:#f8ead2;--surface-soft:#efd8b2;--stroke:#c39258;--accent:#874814;--accent-soft:#f0cf9f;--ink:#3f2410;--muted:#6b4526;--hero:#eedab8}
@@ -161,7 +160,7 @@ html:is([data-immersive],[data-focused])[data-play-focus]:root:has([data-nav][ar
 .blog-tools select,.search-box input,#post-search,#puzzle-number{border-color:color-mix(in srgb,var(--ink) 55%,var(--surface))!important}
 ::placeholder{color:var(--muted);opacity:1}
 .progress-track div{background:var(--game,var(--accent))}
-:root:has([data-nav][aria-current]:not([data-nav=blog])):not([data-look=contrast]) :is(.primary-button,.primary-action):not(:hover,:disabled,dialog *){background:var(--gd);border-color:var(--gd);color:#231f1a}
+:root:has([data-nav][aria-current]:not([data-nav=blog])):not([data-look=contrast]) :is(.primary-button,.primary-action):not(:hover,:disabled,dialog *,.le-bar *){background:var(--gd);border-color:var(--gd);color:#231f1a}
 @media (width<=650px){html:is([data-immersive],[data-focused])[data-play-focus]:root:has([data-nav][aria-current]:not([data-nav=blog])) body .game-bar{box-shadow:0 2px 0 color-mix(in srgb,var(--game) 75%,transparent)!important}}
 :root{--d:4px;--face:color-mix(in srgb,var(--surface) 60%,#fff);--side:color-mix(in srgb,var(--ink) 24%,var(--surface-soft));--tray:color-mix(in srgb,var(--ink) 7%,var(--surface-soft));--rim:color-mix(in srgb,var(--ink) 13%,transparent);--shine:#fff;--shade:color-mix(in srgb,var(--ink) 16%,transparent);--veil:color-mix(in srgb,color-mix(in srgb,var(--ink) 72%,var(--side)) 54%,transparent);--lit:var(--gd,#ff7a4d);--lit-side:color-mix(in srgb,var(--lit) 60%,#3a1000);--lit-ink:#231f1a}
 :root[data-appearance=dark]{--face:color-mix(in srgb,var(--ink) 11%,var(--surface));--side:color-mix(in srgb,var(--paper) 45%,#000);--tray:color-mix(in srgb,var(--paper) 80%,#000);--rim:#ffffff0f;--shine:#ffffff21;--shade:#0006;--veil:#0000009e}

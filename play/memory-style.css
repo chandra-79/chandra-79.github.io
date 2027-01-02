@@ -214,7 +214,7 @@ html[data-play-focus] .memory-shell .game-bar .bar-chip{display:none!important}
 @media (width>=651px) and (height>520px){html:not([data-play-focus]) .adventure{border:1px solid var(--stroke);background:var(--surface);box-shadow:0 4px 0 var(--stroke);border-radius:22px;padding:18px}html:not([data-play-focus]) .adventure>.memory-card{max-width:none;border:0;border-radius:16px;box-shadow:none}}
 html:root:root body .memory-shell .game-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px!important;width:min(100% - 40px,524px);min-height:44px!important;margin:12px auto 20px!important;padding:0!important}
 html:root:root body .memory-shell .game-actions>button{display:inline-flex;justify-content:center;align-items:center;gap:8px;width:100%;margin:0;padding:0 8px!important;white-space:nowrap}
-html:root:root body .memory-shell .game-actions>:is(#mm-start,#mm-again){grid-column:1/-1;justify-self:center;width:auto;min-width:50%;padding-inline:24px!important}
+html:root:root body .memory-shell .game-actions>#mm-start{grid-column:1/-1;justify-self:center;width:auto;min-width:50%;padding-inline:24px!important}
 .game-actions>button>span{margin:0!important}.game-actions small{margin:0;font-size:13px}
 @media (width<=650px){html:root:root body .memory-shell .game-actions{width:calc(100% - 24px);margin:8px auto 12px!important}}
 @media (width<=650px) and (height>700px){html:root:root[data-play-focus] body .memory-shell #memory-board{width:100%!important;aspect-ratio:1.25!important}.memory-shell .buddy-glyph{font-size:44px}}

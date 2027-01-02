@@ -23,11 +23,6 @@ a{color:inherit}
 .twist-wrap{height:min(560px, max(300px, calc(var(--room,600px) - 70px)));background:var(--hero);border-radius:18px;display:block;overflow:hidden}
 #twist-board{touch-action:manipulation;width:100%;height:100%;display:block}
 .twist-message{min-height:22px;color:var(--ink);margin:10px 2px 0;font-size:15px}
-.twist-done{background:var(--mint-soft);border-radius:16px;margin-top:12px;padding:16px}
-.twist-done[hidden]{display:none}
-.twist-done h3{margin:0 0 4px}
-.twist-done p{margin:0 0 10px}
-.done-actions{flex-wrap:wrap;gap:8px;display:flex}
 .primary-button,.secondary-button{border-radius:14px;min-height:44px;padding:8px 18px;font-size:15px;font-weight:800}
 .primary-button{background:var(--accent);color:var(--paper)}
 .secondary-button{background:var(--surface);border:1px solid var(--stroke)}
@@ -118,7 +113,6 @@ html:root body main.twist-shell .twist-teach{margin:8px 0 0;padding:10px 14px;bo
 html:root body main.twist-shell .twist-hud{margin:12px 0!important}
 html:root body main.twist-shell .twist-wrap{--tray:color-mix(in srgb,var(--citrus) 12%,var(--surface));margin-top:12px;border-radius:18px;background:var(--tray);box-shadow:inset 0 0 0 1px var(--rim),inset 0 3px 6px var(--shade)}
 html:root body main.twist-shell .twist-message{margin:12px 0 0;text-align:center}
-html:root body main.twist-shell .twist-done{border-radius:16px;background:var(--tray);box-shadow:inset 0 0 0 1px var(--rim)}
 html:root body main.twist-shell .frame-drawer .level-list{gap:0}
 html:root body main.twist-shell .frame-drawer .level-list button{min-height:44px;margin:0 0 calc(var(--d) + 4px);border:0!important;border-radius:12px;background:var(--face);box-shadow:inset 0 0 0 1px var(--rim),inset 0 1px 0 var(--shine),0 var(--d) 0 var(--side)!important;color:var(--ink)}
 html:root body main.twist-shell .frame-drawer .level-list button:is(.current,[aria-pressed=true],[aria-current=true]){--side:var(--lit-side);background:color-mix(in srgb,var(--lit) 24%,var(--face))}

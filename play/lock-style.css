@@ -48,11 +48,6 @@ to{transform:rotateX(0)}
 .key[data-mark=c]{background:var(--mint-ink);color:var(--surface)}
 .key[data-mark=p]{background:var(--citrus);color:var(--citrus-ink)}
 .key[data-mark=a]{color:var(--muted);box-shadow:inset 0 0 0 1px var(--stroke);background:0 0;text-decoration:line-through}
-.lock-done{background:var(--mint-soft);text-align:center;border-radius:18px;margin-top:16px;padding:18px}
-.lock-done[hidden]{display:none}
-.lock-done h3{margin:0 0 4px;font-size:20px}
-.lock-done p{margin:0 0 12px;font-size:15px}
-.done-actions{flex-wrap:wrap;justify-content:center;gap:8px;display:flex}
 .primary-button,.secondary-button{border-radius:14px;min-height:46px;padding:10px 18px;font-size:15px;font-weight:800}
 .primary-button{background:var(--accent);color:var(--paper)}
 .secondary-button{background:var(--surface);border:1px solid var(--stroke)}
@@ -92,7 +87,7 @@ to{transform:rotateX(0)}
 }
 .lock-coach{background:var(--surface);text-align:left;border-radius:14px;max-width:340px;margin:14px auto 0;padding:12px 14px}
 .lock-coach[hidden]{display:none}
-.lock-coach h4{margin:0;font-size:15px}
+.lock-coach h3{margin:0;font-size:15px}
 .lock-coach p{color:var(--muted);margin:2px 0 8px;font-size:13px}
 .lock-coach ol{gap:4px;margin:0;padding:0;list-style:none;display:grid}
 .lock-coach li{justify-content:space-between;gap:12px;font-size:14px;font-weight:700;display:flex}
@@ -110,9 +105,6 @@ html body #lock-level-note{font-size:18px;line-height:1.4}
 .howto-lock [data-mark=present]{background:var(--citrus);color:var(--citrus-ink)}
 .howto-lock [data-mark=absent]{background:var(--stroke);color:var(--ink)}
 @media(width<320px){html body .key{min-width:0!important;padding-inline:0!important}}
-.lock-shell .done-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:440px;margin-inline:auto;display:grid}
-.lock-shell .done-actions>button{width:100%;min-height:48px;margin:0}
-.lock-shell .done-actions>button[hidden]+button{grid-column:1/-1}
 @media (max-height:520px) and (orientation:landscape) and (min-width:651px){html body .lock-shell .lock-top{grid-area:1/2}html body .lock-shell .lock-board{grid-area:1/1/span 4}}
 :root{--bar-art:url(/play/art/lock.svg);--bar-still:url(/play/art/still/lock.svg);--game:#f0b429;--gl:#7f5b09;--gls:#fcefcf;--gd:#f0b429;--gds:#4d3d1a}
 .lock-row.grow{animation:lock-row-in .28s ease-out;overflow:hidden}@keyframes lock-row-in{0%{max-height:0;margin-top:calc(-1*var(--g));opacity:0}to{max-height:70px;opacity:1}}html[data-motion=calm] .lock-row.grow{animation:none}@media (prefers-reduced-motion:reduce){.lock-row.grow{animation:none}}

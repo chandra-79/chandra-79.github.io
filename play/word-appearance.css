@@ -50,8 +50,6 @@ html body .word-shell .word-board.crossword-grid{background:transparent;box-shad
 .play-instructions,.game-message{color:var(--muted)}
 .game-message.success{color:var(--mint-ink)}
 .game-message.error,.game-message.warning{color:var(--danger)}
-.completion{background:var(--mint-soft);border-color:var(--stroke)}
-.completion>span,.completion h3,.completion p{color:var(--mint-ink)}
 .word-list-card{background:var(--surface);border-color:var(--stroke)}
 .word-list-heading>span{background:var(--accent-soft);color:var(--accent)}
 #word-list-subtitle{color:var(--muted)}
